@@ -1,0 +1,22 @@
+{
+  "name": "生徒会長の魔界予定帳",
+  "short_name": "魔界予定帳",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1e0d33",
+  "theme_color": "#2d1447",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
