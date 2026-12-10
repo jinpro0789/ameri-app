@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>生徒会長アメリの魔界予定帳</title>
+  <style>
+    :root {
+      --bg-deep: #170a28;
+      --bg-mid: #24113d;
+      --bg-plum: #361859;
+      --gold-main: #d4af37;
+      --gold-bright: #f3d06b;
+      --gold-pale: #fde68a;
+      --crimson-main: #b91c1c;
+      --crimson-bright: #dc2626;
+      --parchment-bg: #f5ede0;
+      --parchment-card: #fcf8f0;
+      --ink-dark: #140722;
+      --ink-sub: #4a3b5c;
+    }
+
+    *,
+    button,
+    div,
+    label,
+    input,
+    select,
+    textarea {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent !important;
+    }
+
+    * {
+      user-select: none;
+    }
+
+    input,
+    textarea,
+    select {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-jp {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", Georgia, serif;
+    }
+
+    /* スマホ片手操作最適化コンテナ */
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--parchment-bg);
+      border-left: 1px solid rgba(212, 175, 55, 0.45);
+      border-right: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+      position: relative;
+    }
+
+    /* ==================== 1. バビルス生徒会長室ヘッダー ==================== */
+    .ameri-header {
+      background: linear-gradient(180deg, #170a28 0%, #24113d 62%, #361859 100%);
+      color: #ffffff;
+      padding: 11px 14px 13px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      border-bottom: 2px solid var(--gold-main);
+      box-shadow: 0 8px 20px rgba(23, 10, 40, 0.36);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 静止魔法陣SVG（回転なし・モバイルWebViewフリッカー防止） */
+    .magic-circle-bg {
+      position: absolute;
+      right: -46px;
+      top: -46px;
+      width: 210px;
+      height: 210px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .magic-circle-sub {
+      position: absolute;
+      left: -38px;
+      bottom: -38px;
+      width: 136px;
+      height: 136px;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .council-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .council-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+    }
+
+    .greeting-pill {
+      background-color: #170a28;
+      border: 1px solid rgba(212, 175, 55, 0.68);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold-pale);
+    }
+
+    /* アメリ肖像＆吹き出し */
+    .ameri-stage {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .portrait-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .portrait-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .portrait-frame {
+      width: 82px;
+      height: 82px;
+      border-radius: 18px;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #fde68a 0%, #d4af37 52%, #f3d06b 100%);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      transition: box-shadow 0.35s ease;
+    }
+
+    /* ③ タスク完了時の黄金発光 */
+    .portrait-frame.glow-joy {
+      box-shadow: 0 0 20px 5px rgba(243, 208, 107, 0.92), 0 0 10px 2px rgba(220, 38, 38, 0.72);
+    }
+
+    /* ④ 触れ合い時のゴールド＆星光輝き */
+    .portrait-frame.glow-touch {
+      box-shadow: 0 0 16px 3px rgba(253, 230, 138, 0.8), 0 0 8px 2px rgba(212, 175, 55, 0.65);
+    }
+
+    .portrait-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #361859 0%, #170a28 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* ==================== 4種アニメーション層 ==================== */
+    .avatar-react-layer {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      backface-visibility: hidden;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .avatar-breathe-layer {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      backface-visibility: hidden;
+      /* ① 常時のゆったり上下呼吸モーション */
+      animation: ameriIdleBreathe 3.6s ease-in-out infinite;
+    }
+
+    .portrait-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.04);
+    }
+
+    @keyframes ameriIdleBreathe {
+      0%, 100% {
+        transform: translate3d(0, 0px, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(0, -2.5px, 0) scale(1.022);
+      }
+    }
+
+    /* ② 「うむ！」頷きモーション */
+    .avatar-react-layer.motion-nod {
+      animation: ameriProudNod 0.66s cubic-bezier(0.25, 0.8, 0.25, 1) 1;
+    }
+
+    @keyframes ameriProudNod {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      22% { transform: translate3d(0, 4px, 0) rotate(1.8deg); }
+      45% { transform: translate3d(0, -1px, 0) rotate(-0.8deg); }
+      68% { transform: translate3d(0, 3px, 0) rotate(1.3deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+
+    /* ③ タスク完了の喜び弾みモーション */
+    .avatar-react-layer.motion-joy {
+      animation: ameriJoyBounce 0.74s cubic-bezier(0.22, 1, 0.36, 1) 1;
+    }
+
+    @keyframes ameriJoyBounce {
+      0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      28% { transform: translate3d(0, -7px, 0) scale(1.07) rotate(-2deg); }
+      52% { transform: translate3d(0, 1.5px, 0) scale(0.98) rotate(1.4deg); }
+      76% { transform: translate3d(0, -3.5px, 0) scale(1.035) rotate(-0.8deg); }
+      100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    }
+
+    /* ④ 触れ合いモーション（優しい揺れ・チーク赤らみなし） */
+    .avatar-react-layer.motion-touch {
+      animation: ameriTouchSway 0.78s ease-in-out 1;
+    }
+
+    @keyframes ameriTouchSway {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      24% { transform: translate3d(-2px, 1px, 0) rotate(-2.5deg) scale(1.03); }
+      50% { transform: translate3d(2px, 1px, 0) rotate(2.4deg) scale(1.035); }
+      76% { transform: translate3d(-1px, 0px, 0) rotate(-1.2deg) scale(1.015); }
+      100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+
+    /* 黄金星キラキラ輝きオーバーレイ（全画像共通・チークなし） */
+    .avatar-sparkle-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      transition: opacity 0.35s ease;
+    }
+
+    .avatar-sparkle-overlay.sparkle-boost {
+      opacity: 1;
+    }
+
+    /* デフォルトSVG専用まばたき＆髪揺れ */
+    #ameri-eyes {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ameriNaturalBlink 4.6s ease-in-out infinite;
+    }
+
+    @keyframes ameriNaturalBlink {
+      0%, 91%, 100% { transform: scaleY(1); }
+      94% { transform: scaleY(0.06); }
+      97% { transform: scaleY(1); }
+    }
+
+    #ameri-back-hair {
+      transform-box: fill-box;
+      transform-origin: 50% 10%;
+      animation: ameriHairSway 4.2s ease-in-out infinite;
+    }
+
+    @keyframes ameriHairSway {
+      0%, 100% { transform: rotate(-1.4deg); }
+      50% { transform: rotate(1.4deg); }
+    }
+
+    .avatar-controls-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .avatar-change-label {
+      cursor: pointer;
+      background-color: #170a28;
+      border: 1px solid rgba(212, 175, 55, 0.72);
+      color: var(--gold-pale);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      white-space: nowrap;
+    }
+
+    .avatar-reset-btn {
+      background-color: #24113d;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: var(--gold-bright);
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .avatar-reset-btn.hidden {
+      display: none;
+    }
+
+    .dialogue-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .speech-bubble {
+      background-color: var(--parchment-card);
+      color: var(--ink-dark);
+      border-radius: 16px;
+      padding: 10px 12px;
+      position: relative;
+      min-height: 98px;
+      border: 1.5px solid var(--gold-main);
+      box-shadow: 0 6px 16px rgba(16, 9, 38, 0.38);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -8px;
+      top: 30px;
+      border-width: 8px 8px 8px 0;
+      border-style: solid;
+      border-color: transparent var(--parchment-card) transparent transparent;
+    }
+
+    .bubble-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.38);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .speaker-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--crimson-main);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .speaker-badge {
+      font-size: 9px;
+      font-weight: 700;
+      background-color: var(--bg-mid);
+      color: var(--gold-pale);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .dialogue-text {
+      margin: 0;
+      font-size: 12.3px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink-dark);
+      transition: opacity 0.22s ease;
+    }
+
+    /* ==================== 2. スリム1行日付セグメントナビ ==================== */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--parchment-bg);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 3px 8px rgba(23, 10, 40, 0.06);
+      padding: 8px 12px 7px;
+    }
+
+    .segment-bar {
+      display: flex;
+      align-items: center;
+      background-color: #e7dcc9;
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      height: 40px;
+      gap: 2px;
+    }
+
+    .seg-tab {
+      flex: 1;
+      height: 100%;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--bg-mid);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 0 3px;
+      white-space: nowrap;
+    }
+
+    .seg-tab.tab-overview {
+      flex: 0.85;
+    }
+
+    .seg-tab.active {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      border-color: var(--gold-main);
+      box-shadow: 0 2px 6px rgba(185, 28, 28, 0.32);
+    }
+
+    .seg-badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.1;
+      background-color: rgba(36, 17, 61, 0.14);
+      color: var(--bg-mid);
+    }
+
+    .seg-tab.active .seg-badge {
+      background-color: rgba(255, 255, 255, 0.25);
+      color: #fcf8f0;
+    }
+
+    .sub-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding: 0 3px;
+    }
+
+    .summary-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--crimson-bright);
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .btn-clear-done {
+      border: 1px solid rgba(185, 28, 28, 0.35);
+      background-color: #fde8e8;
+      color: var(--crimson-main);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-clear-done.hidden {
+      display: none;
+    }
+
+    /* ==================== 3. メインタスクリスト ==================== */
+    .task-list-area {
+      flex: 1;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-card {
+      background-color: var(--parchment-card);
+      border: 1px solid rgba(212, 175, 55, 0.62);
+      border-left-width: 5px;
+      border-radius: 16px;
+      padding: 13px 13px 11px;
+      box-shadow: 0 3px 10px rgba(23, 10, 40, 0.08);
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .task-card.cat-work { border-left-color: #dc2626; }
+    .task-card.cat-errand { border-left-color: #24113d; }
+    .task-card.cat-home { border-left-color: #d97706; }
+    .task-card.cat-other { border-left-color: #475569; }
+
+    .task-card.is-done {
+      opacity: 0.68;
+      background-color: #efe7d8;
+    }
+
+    .check-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      border: 2px solid #b89b48;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+      color: transparent;
+    }
+
+    .task-card.is-done .check-btn {
+      background: linear-gradient(135deg, #dc2626 0%, #24113d 100%);
+      border-color: var(--gold-main);
+      color: #fcf8f0;
+    }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .task-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .cat-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+    }
+
+    .cat-pill.cat-work {
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .cat-pill.cat-errand {
+      background-color: #f5f3ff;
+      color: #24113d;
+      border-color: #ddd6fe;
+    }
+
+    .cat-pill.cat-home {
+      background-color: #fffbeb;
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .cat-pill.cat-other {
+      background-color: #f1f5f9;
+      color: #334155;
+      border-color: #cbd5e1;
+    }
+
+    .task-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.4;
+      color: var(--ink-dark);
+      word-break: break-word;
+    }
+
+    .task-card.is-done .task-title {
+      text-decoration: line-through;
+      color: #6b5d7a;
+    }
+
+    .task-memo-box {
+      margin-top: 7px;
+      padding: 6px 9px;
+      background-color: #f5ede0;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #3b2d4a;
+      word-break: break-word;
+    }
+
+    .task-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 9px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-next-day {
+      background-color: #fff8ec;
+      border: 1px solid rgba(212, 175, 55, 0.85);
+      color: #24113d;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .edit-hint-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #7c6f89;
+      margin-left: auto;
+    }
+
+    /* ==================== 4. 月間カレンダーUI（「📅 一覧」タブ） ==================== */
+    .calendar-card {
+      background: linear-gradient(180deg, #1b0c2e 0%, #24113d 100%);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 18px;
+      padding: 11px 9px 10px;
+      box-shadow: 0 6px 18px rgba(23, 10, 40, 0.25);
+      color: #fcf8f0;
+    }
+
+    .cal-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      padding: 0 2px;
+      gap: 6px;
+    }
+
+    .cal-nav-btn {
+      background-color: #170a28;
+      border: 1px solid rgba(212, 175, 55, 0.72);
+      color: var(--gold-pale);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      width: 34px;
+      height: 30px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cal-title-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cal-month-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-pale);
+      letter-spacing: 0.04em;
+    }
+
+    .btn-cal-today {
+      background-color: var(--crimson-bright);
+      border: 1px solid var(--gold-main);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-bottom: 4px;
+      text-align: center;
+    }
+
+    .cal-wday {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 0;
+      color: #e2d5c1;
+    }
+
+    .cal-wday.sun { color: #fca5a5; }
+    .cal-wday.sat { color: #93c5fd; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+    }
+
+    .cal-cell {
+      background-color: var(--parchment-card);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 9px;
+      min-height: 54px;
+      padding: 3px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+      font-family: inherit;
+    }
+
+    .cal-cell.other-month {
+      background-color: #e6dccb;
+      opacity: 0.56;
+    }
+
+    .cal-cell.is-today {
+      border: 2px solid var(--gold-bright);
+      background-color: #fffbeb;
+    }
+
+    .cal-cell.is-selected {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      border: 2px solid var(--gold-pale);
+      opacity: 1;
+    }
+
+    .cal-cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+      margin-bottom: 2px;
+    }
+
+    .cal-day-num {
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--ink-dark);
+    }
+
+    .cal-cell.sun .cal-day-num { color: #b91c1c; }
+    .cal-cell.sat .cal-day-num { color: #1d4ed8; }
+    .cal-cell.is-selected .cal-day-num { color: #ffffff; }
+
+    .cal-dots {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .cal-dot.cat-work { background-color: #dc2626; }
+    .cal-dot.cat-errand { background-color: #24113d; }
+    .cal-dot.cat-home { background-color: #d97706; }
+    .cal-dot.cat-other { background-color: #475569; }
+    .cal-dot.is-done { background-color: #a8a29e; }
+    .cal-cell.is-selected .cal-dot { background-color: var(--gold-pale); }
+
+    .cal-mini-preview {
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      padding: 1px 3px;
+      border-radius: 4px;
+      background-color: #f3eadb;
+      color: var(--ink-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cal-mini-preview.is-done {
+      color: #78716c;
+      text-decoration: line-through;
+    }
+
+    .cal-cell.is-selected .cal-mini-preview {
+      background-color: rgba(23, 10, 40, 0.35);
+      color: #fcf8f0;
+    }
+
+    .cal-more-badge {
+      font-size: 8px;
+      font-weight: 800;
+      color: var(--crimson-main);
+      padding: 1px 2px 0;
+      line-height: 1;
+    }
+
+    .cal-cell.is-selected .cal-more-badge {
+      color: var(--gold-pale);
+    }
+
+    /* カレンダー下部の選択日予定パネル */
+    .cal-selected-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 2px;
+    }
+
+    .cal-selected-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 11px;
+      background-color: #ebe0ce;
+      border-left: 4px solid var(--crimson-bright);
+      border-radius: 10px;
+      gap: 8px;
+    }
+
+    .cal-selected-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .cal-selected-add-btn {
+      background: linear-gradient(90deg, #dc2626 0%, #24113d 100%);
+      border: 1px solid var(--gold-main);
+      color: #fcf8f0;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 空状態カード */
+    .empty-card {
+      background-color: var(--parchment-card);
+      border: 1.5px dashed rgba(212, 175, 55, 0.7);
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .empty-emblem {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .empty-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .empty-desc {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+    }
+
+    /* ==================== ボトムフローティング追加ボタン ==================== */
+    .bottom-fab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--parchment-bg);
+      border-top: 1px solid rgba(212, 175, 55, 0.6);
+      padding: 10px 16px;
+      box-shadow: 0 -6px 18px rgba(23, 10, 40, 0.14);
+      z-index: 30;
+    }
+
+    .btn-fab-add {
+      width: 100%;
+      background: linear-gradient(90deg, #dc2626 0%, #b91c1c 52%, #24113d 100%);
+      color: #fcf8f0;
+      border: 1px solid var(--gold-main);
+      border-radius: 16px;
+      padding: 13px 20px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(36, 17, 61, 0.28);
+    }
+
+    /* ==================== トースト通知 ==================== */
+    .toast-wrapper {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 440px;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .toast-wrapper.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .toast-box {
+      background-color: #170a28;
+      color: #fcf8f0;
+      border: 1.5px solid var(--gold-main);
+      border-radius: 15px;
+      padding: 11px 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .toast-text {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    /* ==================== 5. ボトムシートモーダル ==================== */
+    .modal-root {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+    }
+
+    .modal-root.hidden {
+      display: none;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(23, 10, 40, 0.78);
+    }
+
+    .modal-sheet {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--parchment-bg);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      border-top: 2px solid var(--gold-main);
+      padding: 16px 18px 28px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-handle {
+      width: 44px;
+      height: 5px;
+      background-color: rgba(212, 175, 55, 0.6);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-modal-close {
+      background-color: #ebe0ce;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--ink-dark);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--bg-mid);
+      margin-bottom: 6px;
+    }
+
+    .quick-date-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .qdate-btn {
+      padding: 9px 6px;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      background-color: var(--parchment-card);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qdate-btn.active {
+      background-color: var(--crimson-bright);
+      border-color: var(--crimson-bright);
+      color: #ffffff;
+    }
+
+    .date-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--parchment-card);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      border-radius: 11px;
+      padding: 8px 12px;
+    }
+
+    .date-picker-row span {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--bg-mid);
+      flex-shrink: 0;
+    }
+
+    .date-picker-row input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: var(--parchment-card);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: var(--crimson-bright);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .cat-option input {
+      display: none;
+    }
+
+    .cat-option-box {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      background-color: var(--parchment-card);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+
+    .cat-option input:checked + .cat-option-box.opt-work {
+      background-color: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .cat-option input:checked + .cat-option-box.opt-errand {
+      background-color: #24113d;
+      border-color: #24113d;
+      color: #ffffff;
+    }
+
+    .cat-option input:checked + .cat-option-box.opt-home {
+      background-color: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .cat-option input:checked + .cat-option-box.opt-other {
+      background-color: #334155;
+      border-color: #334155;
+      color: #ffffff;
+    }
+
+    .modal-footer-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-delete-task {
+      flex: 0 0 auto;
+      background-color: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      border-radius: 15px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-delete-task.hidden {
+      display: none;
+    }
+
+    .btn-submit-task {
+      flex: 1;
+      background: linear-gradient(90deg, #dc2626 0%, #24113d 100%);
+      color: #ffffff;
+      border: 1px solid var(--gold-main);
+      border-radius: 15px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(36, 17, 61, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- ==================== 1. バビルス生徒会長室ヘッダー ==================== -->
+    <header class="ameri-header">
+      <!-- 静止背景魔法陣SVG -->
+      <svg class="magic-circle-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="92" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="82" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="4 4"/>
+        <polygon points="100,12 176,144 24,144" stroke="#d4af37" stroke-width="1.2"/>
+        <polygon points="100,188 24,56 176,56" stroke="#d4af37" stroke-width="1.2"/>
+        <circle cx="100" cy="100" r="46" stroke="#fde68a" stroke-width="1"/>
+      </svg>
+
+      <svg class="magic-circle-sub" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="45" stroke="#d4af37" stroke-width="1.5"/>
+        <polygon points="50,8 88,74 12,74" stroke="#d4af37" stroke-width="1"/>
+      </svg>
+
+      <!-- 上段ブランドバー -->
+      <div class="header-top-row">
+        <div class="council-brand">
+          <!-- バビルス生徒会エンブレム（コウモリ翼・王冠・盾） -->
+          <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 34C14 26 4 27 2 35C7 34 11 36 12 40C15 38 19 39 22 42" fill="#d4af37" fill-opacity="0.88"/>
+            <path d="M42 34C50 26 60 27 62 35C57 34 53 36 52 40C49 38 45 39 42 42" fill="#d4af37" fill-opacity="0.88"/>
+            <path d="M32 14L44 21V35C44 44 32 51 32 51C32 51 20 44 20 35V21L32 14Z" fill="#dc2626" stroke="#d4af37" stroke-width="2"/>
+            <path d="M25 13L28 7L32 11L36 7L39 13H25Z" fill="#fde68a"/>
+            <path d="M32 23L34.2 28.5L40 29L35.5 32.8L36.8 38.5L32 35.4L27.2 38.5L28.5 32.8L24 29L29.8 28.5L32 23Z" fill="#fde68a"/>
+          </svg>
+          <span class="council-title font-serif-jp">生徒会長の魔界予定帳</span>
+        </div>
+
+        <span id="time-greeting-pill" class="greeting-pill">生徒会長室</span>
+      </div>
+
+      <!-- アメリ肖像（4種モーション搭載）＆吹き出し -->
+      <div class="ameri-stage">
+        <div class="portrait-col">
+          <button type="button" id="portrait-tap-btn" class="portrait-btn" aria-label="生徒会長アメリと触れ合う">
+            <div id="portrait-frame" class="portrait-frame">
+              <div class="portrait-inner">
+                <div id="avatar-react-layer" class="avatar-react-layer">
+                  <div class="avatar-breathe-layer">
+                    <!-- ユーザーアップロード画像表示枠 -->
+                    <img id="ameri-custom-img" src="" alt="生徒会長アメリ" style="display:none;">
+
+                    <!-- デフォルトSVG：鮮やかな赤髪・生徒会長ティアラ・胸元の白薔薇 -->
+                    <svg id="ameri-default-svg" width="100%" height="100%" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <linearGradient id="ameriCrimsonHair" x1="20" y1="10" x2="100" y2="115" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#f43f5e"/>
+                          <stop offset="48%" stop-color="#dc2626"/>
+                          <stop offset="100%" stop-color="#7f1d1d"/>
+                        </linearGradient>
+                        <linearGradient id="ameriHairHighlight" x1="30" y1="22" x2="90" y2="48" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#fbbf24"/>
+                          <stop offset="100%" stop-color="#f97316"/>
+                        </linearGradient>
+                        <linearGradient id="amberIris" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#b45309"/>
+                          <stop offset="55%" stop-color="#f59e0b"/>
+                          <stop offset="100%" stop-color="#fef08a"/>
+                        </linearGradient>
+                      </defs>
+
+                      <!-- 後ろ髪（ゆったり揺れる） -->
+                      <g id="ameri-back-hair">
+                        <path d="M22 52C14 74 12 98 17 119H103C108 98 106 74 98 52C94 28 80 16 60 16C40 16 26 28 22 52Z" fill="url(#ameriCrimsonHair)"/>
+                        <path d="M31 44C26 64 25 86 28 114" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
+                        <path d="M89 44C94 64 95 86 92 114" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
+                      </g>
+
+                      <!-- 生徒会長マント＆白い制服襟 -->
+                      <path d="M18 119L33 88L60 99L87 88L102 119H18Z" fill="#24113d" stroke="#d4af37" stroke-width="1.6"/>
+                      <path d="M35 88L60 106L85 88L76 83L60 95L44 83Z" fill="#fcf8f0" stroke="#d4af37" stroke-width="1"/>
+
+                      <!-- 胸元の純白の薔薇コサージュ -->
+                      <g transform="translate(60, 105)">
+                        <circle cx="0" cy="0" r="6.5" fill="#ffffff" stroke="#d4af37" stroke-width="1.1"/>
+                        <path d="M-3.5 -1C-2 -3.5 2 -3.5 3.5 -1C2.5 1.5 -2.5 1.5 -3.5 -1Z" stroke="#cbd5e1" stroke-width="1"/>
+                        <circle cx="0" cy="0" r="1.8" fill="#fde68a"/>
+                      </g>
+
+                      <!-- 首・輪郭 -->
+                      <rect x="53.5" y="75" width="13" height="15" rx="5" fill="#ffe6d5"/>
+                      <path d="M39 48C39 36 48 28 60 28C72 28 81 36 81 48V60C81 72 71 80 60 80C49 80 39 72 39 60V48Z" fill="#ffeedf"/>
+
+                      <!-- 魔族の尖り耳 -->
+                      <path d="M39 56L24 51L35 66Z" fill="#ffeedf" stroke="#d97706" stroke-width="1"/>
+                      <path d="M81 56L96 51L85 66Z" fill="#ffeedf" stroke="#d97706" stroke-width="1"/>
+
+                      <!-- 気迫と優しさのある眉 -->
+                      <path d="M43 48.5C46.5 46.8 50.5 47.4 53.5 49.5" stroke="#881337" stroke-width="1.9" stroke-linecap="round"/>
+                      <path d="M77 48.5C73.5 46.8 69.5 47.4 66.5 49.5" stroke="#881337" stroke-width="1.9" stroke-linecap="round"/>
+
+                      <!-- 琥珀色の瞳（自然なまばたき） -->
+                      <g id="ameri-eyes">
+                        <ellipse cx="48.5" cy="56" rx="5.2" ry="5.6" fill="#ffffff"/>
+                        <ellipse cx="48.8" cy="56.3" rx="4.0" ry="4.4" fill="url(#amberIris)"/>
+                        <circle cx="48.8" cy="56.5" r="2.0" fill="#451a03"/>
+                        <circle cx="47.1" cy="54.2" r="1.6" fill="#ffffff"/>
+                        <path d="M42.5 54C45 50.5 52 50.5 54.5 54" stroke="#881337" stroke-width="2.1" stroke-linecap="round"/>
+
+                        <ellipse cx="71.5" cy="56" rx="5.2" ry="5.6" fill="#ffffff"/>
+                        <ellipse cx="71.2" cy="56.3" rx="4.0" ry="4.4" fill="url(#amberIris)"/>
+                        <circle cx="71.2" cy="56.5" r="2.0" fill="#451a03"/>
+                        <circle cx="69.5" cy="54.2" r="1.6" fill="#ffffff"/>
+                        <path d="M65.5 54C68 50.5 75 50.5 77.5 54" stroke="#881337" stroke-width="2.1" stroke-linecap="round"/>
+                      </g>
+
+                      <!-- 凛々しく温かな口元 -->
+                      <path d="M55.5 69.5C58 72 62 72 64.5 69.5" stroke="#be123c" stroke-width="1.9" stroke-linecap="round"/>
+
+                      <!-- 前髪＆生徒会長ティアラ -->
+                      <path d="M36 48C37 31 47 22 60 22C73 22 83 31 84 48C81 40 77 37 73 45C70 37 65 36 60 47C55 36 50 37 47 45C43 37 39 40 36 48Z" fill="url(#ameriCrimsonHair)"/>
+                      <path d="M41 35C47 31 53 31 58 34M62 34C67 31 73 31 79 35" stroke="url(#ameriHairHighlight)" stroke-width="3.0" stroke-linecap="round" stroke-opacity="0.72"/>
+                      <!-- 頭頂部の特徴的な尖り耳風ヘア＆ゴールドティアラ -->
+                      <path d="M36 28L28 11L46 21Z" fill="#dc2626" stroke="#f59e0b" stroke-width="1.2"/>
+                      <path d="M84 28L92 11L74 21Z" fill="#dc2626" stroke="#f59e0b" stroke-width="1.2"/>
+                      <path d="M46 23L53 15L60 20L67 15L74 23H46Z" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
+                      <circle cx="60" cy="19.5" r="2" fill="#dc2626"/>
+                    </svg>
+
+                    <!-- ④ 触れ合い・完了共通の黄金星キラキラオーバーレイ（チーク赤らみなし） -->
+                    <svg id="avatar-sparkle-overlay" class="avatar-sparkle-overlay" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M16 18L18 23L23 25L18 27L16 32L14 27L9 25L14 23Z" fill="#fde68a"/>
+                      <path d="M84 16L86 21L91 23L86 25L84 30L82 25L77 23L82 21Z" fill="#fde68a"/>
+                      <path d="M14 76L15.5 80L19.5 81.5L15.5 83L14 87L12.5 83L8.5 81.5L12.5 80Z" fill="#fde68a"/>
+                      <path d="M86 74L87.5 78L91.5 79.5L87.5 81L86 85L84.5 81L80.5 79.5L84.5 78Z" fill="#fde68a"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </button>
+
+          <div class="avatar-controls-row">
+            <label for="avatar-input" class="avatar-change-label">
+              <span>📷 画像変更</span>
+            </label>
+            <button type="button" id="avatar-reset-btn" class="avatar-reset-btn hidden" title="初期イラストに戻す" aria-label="初期イラストに戻す">↺</button>
+          </div>
+          <input type="file" id="avatar-input" accept="image/*" style="display:none;">
+        </div>
+
+        <div class="dialogue-col">
+          <div id="speech-bubble" class="speech-bubble">
+            <div class="bubble-header">
+              <span class="speaker-name font-serif-jp"><span>♛</span><span>生徒会長 アメリ</span></span>
+              <span id="dialogue-tag" class="speaker-badge">生徒会長室</span>
+            </div>
+            <p id="ameri-dialogue" class="dialogue-text font-serif-jp">
+              うむ！今日も君の歩みを私がしっかり見守っているぞ！無理のない範囲で一つずつ進めていこうではないか！
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== 2. スリム1行セグメントナビゲーション ==================== -->
+    <nav class="sticky-nav">
+      <div class="segment-bar" role="tablist">
+        <button type="button" id="tab-today" data-filter="today" class="seg-tab active">
+          <span id="label-today">今日</span>
+          <span id="badge-today" class="seg-badge">0</span>
+        </button>
+        <button type="button" id="tab-tomorrow" data-filter="tomorrow" class="seg-tab">
+          <span id="label-tomorrow">明日</span>
+          <span id="badge-tomorrow" class="seg-badge">0</span>
+        </button>
+        <button type="button" id="tab-dayafter" data-filter="dayafter" class="seg-tab">
+          <span id="label-dayafter">明後日</span>
+          <span id="badge-dayafter" class="seg-badge">0</span>
+        </button>
+        <button type="button" id="tab-all" data-filter="all" class="seg-tab tab-overview">
+          <span>📅 一覧</span>
+          <span id="badge-all" class="seg-badge">0</span>
+        </button>
+      </div>
+
+      <div class="sub-summary-bar">
+        <div class="summary-title-wrap">
+          <span class="summary-dot"></span>
+          <h1 id="view-main-date" class="summary-title font-serif-jp">本日の予定</h1>
+        </div>
+        <button type="button" id="btn-clear-done" class="btn-clear-done hidden">達成済みを整理</button>
+      </div>
+    </nav>
+
+    <!-- ==================== 3. メインタスク一覧 ==================== -->
+    <main id="task-container" class="task-list-area"></main>
+
+    <!-- ==================== トースト通知 ==================== -->
+    <div id="toast-wrapper" class="toast-wrapper">
+      <div class="toast-box">
+        <span style="color:#d4af37;font-size:14px;">♛</span>
+        <p id="toast-message" class="toast-text font-serif-jp"></p>
+      </div>
+    </div>
+
+    <!-- ==================== 4. ボトムフローティング追加ボタン ==================== -->
+    <div class="bottom-fab-bar">
+      <button type="button" id="btn-add-task" class="btn-fab-add font-serif-jp">
+        <span style="font-size:18px;color:#fde68a;">＋</span>
+        <span>予定を記す</span>
+      </button>
+    </div>
+
+    <!-- ==================== 5. 予定登録・編集・削除モーダル ==================== -->
+    <div id="task-modal" class="modal-root hidden">
+      <div id="modal-backdrop" class="modal-backdrop"></div>
+
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title font-serif-jp">
+            <span style="color:#dc2626;">♛</span>
+            <span>新たな予定を記す</span>
+          </h2>
+          <button type="button" id="modal-close" class="btn-modal-close" aria-label="閉じる">✕</button>
+        </div>
+
+        <form id="task-form">
+          <input type="hidden" id="edit-task-id" value="">
+
+          <div class="form-group">
+            <label class="form-label">いつ行うか</label>
+            <div class="quick-date-grid">
+              <button type="button" id="qdate-0" data-offset="0" class="qdate-btn">今日</button>
+              <button type="button" id="qdate-1" data-offset="1" class="qdate-btn">明日</button>
+              <button type="button" id="qdate-2" data-offset="2" class="qdate-btn">明後日</button>
+            </div>
+            <div class="date-picker-row">
+              <span>日付指定:</span>
+              <input type="date" id="task-date-input" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task-title-input" class="form-label">やること</label>
+            <input type="text" id="task-title-input" class="text-input" required placeholder="例：書類の整理、スーパーで買い物...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">カテゴリー</label>
+            <div class="cat-grid">
+              <label class="cat-option">
+                <input type="radio" name="task-category" value="work" checked>
+                <div class="cat-option-box opt-work">💼 仕事・作業</div>
+              </label>
+              <label class="cat-option">
+                <input type="radio" name="task-category" value="errand">
+                <div class="cat-option-box opt-errand">🛍️ 用事・買い物</div>
+              </label>
+              <label class="cat-option">
+                <input type="radio" name="task-category" value="home">
+                <div class="cat-option-box opt-home">🏠 家のこと</div>
+              </label>
+              <label class="cat-option">
+                <input type="radio" name="task-category" value="other">
+                <div class="cat-option-box opt-other">📝 その他</div>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="task-memo-input" class="form-label">一言メモ（任意）</label>
+            <input type="text" id="task-memo-input" class="text-input" style="font-size:12.5px;font-weight:500;padding:10px 12px;" placeholder="時間や持ち物など、気楽に書き留めなさい">
+          </div>
+
+          <div class="modal-footer-actions">
+            <button type="button" id="modal-delete" class="btn-delete-task hidden">削除</button>
+            <button type="submit" id="modal-save" class="btn-submit-task font-serif-jp">この予定を決定する</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEYS = {
+        TASKS: "ameri_babyls_planner_tasks_v5",
+        AVATAR: "ameri_babyls_planner_avatar_v5"
+      };
+
+      var CATEGORIES = {
+        work: { label: "💼 仕事・作業", cls: "cat-work" },
+        errand: { label: "🛍️ 用事・買い物", cls: "cat-errand" },
+        home: { label: "🏠 家のこと", cls: "cat-home" },
+        other: { label: "📝 その他", cls: "cat-other" }
+      };
+
+      /* 原作準拠・全100パターンのセリフ */
+      var AMERI_LINES = {
+        /* 【早朝：4:00〜6:59】10個 */
+        earlyMorning: [
+          "うむ、随分と早い目覚めだな！規律正しい朝の始まりは、それだけで一日の勝利を約束するぞ！",
+          "夜明け前の静寂の中で己の予定を見つめる……そのストイックな姿勢、生徒会長として高く評価しよう！",
+          "まだ世界が眠りについている時間帯から動き出すとは、さすが私が認めた者だ。背筋を伸ばして参ろう！",
+          "早朝の空気は頭を澄み渡らせる。まずは温かい飲み物でも口にして、身体を内側から目覚めさせなさい！",
+          "この時間から活動する君の野心、実に心地よい！今日という日を思い通りに支配してやろうではないか！",
+          "朝露が光る時間だな。焦る必要はない、静かに今日の段取りを確認し、万全の態勢を整えるのだ！",
+          "ふむ、私より先に目を覚ましているとはな……！負けてはいられんな、今日も共に高みを目指そうぞ！",
+          "早起きは三文の徳というが、君の場合は三文どころか計り知れぬ成果を掴み取るに違いない！",
+          "目が覚めたばかりなら、まずは軽く肩を回して深呼吸しなさい。万全の体調こそが最強の武器である！",
+          "静かな朝だ。誰にも邪魔されず、こうして君と一日の作戦を練る時間は……悪くないものだな！"
+        ],
+        /* 【朝：7:00〜10:59】10個 */
+        morning: [
+          "うむ、良い朝だな！今日の予定はすでに整理してある。さあ、胸を張って一歩目を踏み出すのだ！",
+          "朝食はきちんと摂ったか？空腹のまま戦場へ赴くなど生徒会長が許さんぞ！腹ごしらえも重要な任務だ！",
+          "朝の光に負けぬくらい、今日の君は輝いているぞ！一つずつ確実に予定を片付けていくとしよう！",
+          "午前中の集中力は何物にも代えがたい。最も骨のある予定から片付けてしまえば、あとはこちらのものだ！",
+          "服装や持ち物の乱れはないな？外見の整えは心の規律に直結する。準備万端で出陣しなさい！",
+          "君が今日という日にどんな野心を抱いているか、私にはお見通しだ。さあ、存分に腕を振るってこい！",
+          "朝一番に予定帳を開くその習慣こそが、君を凡百の者たちから引き離す最大の強みなのだ！",
+          "もし少し眠気が残っているなら、冷たい水で顔を洗いなさい。シャキッとした顔こそ君に相応しい！",
+          "今日も君の隣で進捗を見守っているぞ。何かあればいつでもこの生徒会長を頼るがいい！",
+          "さあ、新しい一日の幕開けだ！君の力なら、並んでいる予定など造作もなく制覇できるはずだ！"
+        ],
+        /* 【昼：11:00〜14:59】10個 */
+        noon: [
+          "昼時だな！午前中の働き、見事であったぞ。ここらで一度腰を下ろし、栄養と休息を補給しなさい！",
+          "昼食は何にするか決めたか？美味いものを食べて英気を養うのも、午後を勝ち抜くための立派な戦略だ！",
+          "一日の折り返し地点である。予定通りに進んでいるなら誇りなさい、遅れていてもここから巻き返せばよい！",
+          "昼下がりは気が緩みやすい魔の時間帯だ。背筋をピンと伸ばし、午後の目標を再確認するとしよう！",
+          "しっかり噛んで食事を摂っているか？忙しさを理由に昼飯を抜くような真似は、私が断じて許さんぞ！",
+          "ふむ、午前の予定をこなした君の顔つきは精悍だな。その調子で午後の陣も鮮やかに突破しようではないか！",
+          "食後に少し眠気が来たら、数分だけ目を閉じて頭を休めるのも手だ。効率を極めるのも知性の証である！",
+          "日差しが一番高い時間だな。水分補給を忘れるなよ、喉が渇く前に一口飲むのが鉄則だ！",
+          "昼の休憩時間くらい、肩の力を抜いて私と語らうがいい。君の話を聞くのは、私にとっても楽しみなのだ！",
+          "午後の予定も私がすべて把握している。慌てず騒がず、一つずつ確実に仕留めていこうぞ！"
+        ],
+        /* 【夕方：15:00〜17:59】10個 */
+        evening: [
+          "黄昏時だな。今日ここまで積み上げてきた君の努力は、確かに形になっているぞ。あと一息だ！",
+          "そろそろ疲れが溜まってくる頃合いだろう。一度大きく伸びをして、凝り固まった肩をほぐしなさい！",
+          "夕暮れの空を見ると、不思議と心が落ち着くものだ。残りの予定を見極め、今日の着地点を定めようではないか！",
+          "ふむ、ちょうどお茶の時間だな！甘い菓子と香り高い紅茶でも用意して、一息つきたいところだ……！",
+          "日中の激務、本当にお疲れ様だ！君が真剣に取り組む姿を、私はずっと特等席で見届けていたぞ！",
+          "夕方になっても集中力を切らさぬその精神力、まさにバビルスの模範とすべき振る舞いである！",
+          "今日中に片付けるべきことと、明日に回すべきこと。夕方のうちに仕分けておけば、夜がぐっと楽になるぞ！",
+          "西日が差し込むこの時間帯は、一日の成果を振り返るのに最適だ。よくここまで戦い抜いたな、君！",
+          "外出しているなら、帰路の安全にも気を配りなさい。無事に帰宅するまでが本日の任務である！",
+          "あと少しで一日の山場を越えられるな。最後まで気を抜かず、美しく締めくろうではないか！"
+        ],
+        /* 【夜：18:00〜22:59】10個 */
+        night: [
+          "今日も一日、実によく頑張ったな！夜の帳が下りた今こそ、戦士の鎧を脱いで心を休める時間だ！",
+          "夕食は済ませたか？一日の疲れを癒やすためにも、温かく栄養のあるものをしっかり食べるのだぞ！",
+          "夜に予定帳を開くその真面目さには感服するが、今夜はもう自分を労わることを最優先にしなさい！",
+          "湯船にゆっくり浸かって身体を温めるがいい。疲れを翌日に持ち越さぬのも、一流の証である！",
+          "月が美しい夜だな……こうして一日の終わりに君と静かに向き合える時間を、私は何より大切に思っている！",
+          "明日の準備を軽く整えたら、あとは自由な時間だ！好きな音楽でも聴いて、存分に心を解き放ちなさい！",
+          "今日できたことに目を向けなさい。たとえ小さな一歩でも、昨日より確実に前進しているのだからな！",
+          "夜の静けさの中では、つい考え事をしすぎてしまうものだ。悩むくらいなら、この私に打ち明けるがいい！",
+          "ふぅ……生徒会長の務めを終えた後のこの時間、君の穏やかな顔を見ると私の疲れまで吹き飛ぶようだ！",
+          "さあ、今夜はもう仕事や雑事のスイッチを切りなさい！心地よい眠りにつく準備を始めるのだ！"
+        ],
+        /* 【深夜：23:00〜3:59】10個 */
+        lateNight: [
+          "こら！もうこんな時間だぞ！夜更かしは健康にも美容にも大敵だ、今すぐ寝床へ向かいなさい！",
+          "深夜まで起きて努力を続ける君の情熱は認める。だが、倒れてしまっては元も子もないのだぞ……！",
+          "明日のパフォーマンスを最大化したいなら、今すぐ目を閉じることだ！睡眠もまた重要な戦略である！",
+          "しーっ、もう世界は完全に眠っている時間だ。残りの予定は私が預かっておくから、安心して眠りなさい！",
+          "こんな深夜に画面を見つめているとは……目が疲れているだろう？今夜はもう端末を置きなさい！",
+          "うむ、どうしても片付けたいことがあるなら手短に済ませるのだぞ！私がここで見張っているからな！",
+          "深夜の静寂は心地よいものだが、夜更かしが癖になってはいかん。さあ、私と約束だ、早く休むのだ！",
+          "君の身体は君だけのものにあらず……この私が案じていることを忘れるな！今夜はもう寝なさい！",
+          "日付が変わる頃合いか。今日という一日に区切りをつけ、清々しい朝を迎えるために英気を養うのだ！",
+          "まだ起きていたのか！……まったく、世話の焼ける奴だ。ほら、温かいものでも飲んで早く布団に入れ！"
+        ],
+        /* 【触れ合いタップ時（肖像・吹き出しタップ）：20個】 */
+        touch: [
+          "なっ、急に顔を近づけるな！……い、いや、君の顔色を確認していただけだ！問題ない、至って健康そうだな！",
+          "うむ！私に用があるならいつでも声をかけるがいい。生徒会長として、君の相談には真っ先に応じよう！",
+          "ふふ、こうして君と他愛ない言葉を交わすだけで、不思議と胸の奥が温かくなるものだな！",
+          "なんだ、私の顔に何か付いているか？……ほ、褒めても何も出んぞ！だが、礼は言っておこう！",
+          "君の隣に立つ者として、私も常に完璧でありたいと思っている。だから、君も遠慮なく私に頼りなさい！",
+          "次の休日には、極上の茶葉と菓子を用意して二人きりのお茶会を開こうではないか！予定を空けておくのだぞ！",
+          "君のその真っ直ぐな瞳を見ると、どんな困難な壁でも打ち砕けるような気がしてくるのだ！",
+          "少し疲れた顔をしていないか？無理に強がる必要はない、私の前では素直に息をついていいのだぞ！",
+          "うむ、今日も実に良い気迫をまとっているな！君の野心が花開く瞬間を、私は誰よりも楽しみにしている！",
+          "こほん……！あまりじっと見つめられると、さすがの私も調子が狂うではないか！予定の確認はどうした！",
+          "君が日々努力を重ねていることは、この私が一番よく知っている。もっと自分自身に誇りを持ちなさい！",
+          "たとえ世界中の者が君を疑おうとも、このアザゼル・アメリだけは絶対に君の味方だ！胸を張りなさい！",
+          "ふむ、悪くない空気だな。予定をこなすだけでなく、こうして心を通わせる時間こそが人生を豊かにするのだ！",
+          "私を呼んだな？うむ、いつでも君のそばにいるぞ。さあ、次はどんな計画を共に成し遂げようか！",
+          "甘いものでも食べたい気分か？私も実は、密かに新作の菓子が気になっているところなのだ……！",
+          "君の歩幅に合わせて進むのも、たまには悪くないものだな。焦らず、君のペースで着実に進めばよい！",
+          "おお、いいタイミングだ！ちょうど私も君のことが気になっていたところなのだ……！い、意味などないぞ！",
+          "背筋が丸くなっているぞ！ほら、胸を張って前を見なさい。君には王者の風格が似合うのだからな！",
+          "君と過ごす時間は、生徒会長のどんな公務よりも私に活力を与えてくれる。……感謝しているぞ！",
+          "さあ、気合を入れ直すぞ！君と私が力を合わせれば、今日という日に不可能の文字など存在しない！"
+        ],
+        /* 【タスク完了時：10個】 */
+        complete: [
+          "見事だ！また一つ予定を完遂したな！君のその実行力、まさに生徒会長が認めるに足る器である！",
+          "うむ、素晴らしい手際だ！目標を一つずつ確実に仕留めていくその姿勢、誇らしく思うぞ！",
+          "達成おめでとう！君なら必ずやり遂げると信じていたぞ！さあ、この勢いのまま次へ進むとしよう！",
+          "おおっ、もう片付けたのか！さすがだな、君の集中力と行動力にはいつも驚かされるばかりだ！",
+          "一つ完了するごとに、君は確実に理想の自分へと近づいている！この調子で高みを目指し続けなさい！",
+          "実に見事な働きぶりだ！今の君には、最大級の称賛と拍手を贈ろうではないか！よくやった！",
+          "よし、また一つ壁を突破したな！小さな達成の積み重ねこそが、やがて大きな野心を叶える鍵となるのだ！",
+          "完璧な仕事だ！予定帳に完了の印が刻まれる瞬間は、私にとってもこの上なく気分が良いものだな！",
+          "ふふ、誇らしげな顔をしているな！その自信こそが、次の困難を打ち破る最大の原動力になるのだぞ！",
+          "完遂したな！頑張った自分自身をしっかりと褒めてやりなさい。私からも改めて礼を言おう、見事であった！"
+        ],
+        /* 【予定を新しく記した時（追加時）：5個】 */
+        add: [
+          "うむ、新たな予定を刻んだな！目標を明確に言語化することこそが、実現への第一歩である！",
+          "その計画、確かに受け取ったぞ！君が描いた未来を現実に変えるため、私も全力で後押ししよう！",
+          "計画性の高さは知性の証だ！いつ何をすべきかが見えていれば、迷いなど微塵も生じないからな！",
+          "新しい野心が予定帳に加わったな！よし、この計画を最高の結果で締めくくれるよう共に突き進もう！",
+          "なるほど、そう動くつもりか！抜かりのない段取りだ、君のその先見の明には感心するばかりである！"
+        ],
+        /* 【翌日へ送った時（「翌日へ ➔」を押した時）：5個】 */
+        defer: [
+          "うむ、賢明な判断だ！状況を見極めて戦略を練り直すのも、優れた指揮官に不可欠な資質である！",
+          "明日の君に託すとしよう！無理をして質を落とすより、万全の状態で挑む方が遥かに価値があるからな！",
+          "よし、潔く翌日へ回したな！今日はもう十分に頑張ったのだ、明日の朝にまたフレッシュな気持ちで挑めばよい！",
+          "計画は縛られるものではなく、使いこなすものだ！明日の予定表にしっかりと引き継いでおいたぞ！",
+          "柔軟な切り替え、見事である！今日休む勇気を持てる者こそが、明日さらなる飛躍を遂げるのだ！"
+        ]
+      };
+
+      /* 重複防止Fisher-Yatesシャッフルデッキ */
+      var dialogueDecks = {};
+      var lastDrawnIndexByKey = {};
+
+      var state = {
+        tasks: [],
+        currentFilter: "today",
+        previousDayFilter: "today",
+        avatarDataUrl: null,
+        calYear: new Date().getFullYear(),
+        calMonth: new Date().getMonth(),
+        selectedCalDate: "",
+        lastGreetingAt: 0,
+        touchBlendCounter: 0
+      };
+
+      var toastTimer = null;
+      var reactTimer = null;
+
+      /* ==================== 安全な DOM 取得ヘルパー ==================== */
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      /* ==================== 安全な History API ラッパー ==================== */
+      function safeReplaceState(stateObj) {
+        try {
+          if (window.history && typeof window.history.replaceState === "function") {
+            window.history.replaceState(stateObj, "");
+          }
+        } catch (e) {}
+      }
+
+      function safePushState(stateObj) {
+        try {
+          if (window.history && typeof window.history.pushState === "function") {
+            if (!window.history.state || window.history.state.view !== stateObj.view) {
+              window.history.pushState(stateObj, "");
+            }
+          }
+        } catch (e) {}
+      }
+
+      function safeHistoryBack(expectedView) {
+        try {
+          if (
+            window.history &&
+            typeof window.history.back === "function" &&
+            window.history.state &&
+            window.history.state.view === expectedView
+          ) {
+            window.history.back();
+          }
+        } catch (e) {}
+      }
+
+      /* ==================== 日付ユーティリティ ==================== */
+      function pad2(num) {
+        return num < 10 ? "0" + num : String(num);
+      }
+
+      function getOffsetDateStr(offsetDays) {
+        var d = new Date();
+        d.setDate(d.getDate() + (offsetDays || 0));
+        return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+      }
+
+      function formatShortDate(dateStr) {
+        var parts = dateStr.split("-");
+        if (parts.length !== 3) return dateStr;
+        return Number(parts[1]) + "/" + Number(parts[2]);
+      }
+
+      function formatFullDateWithDay(dateStr) {
+        var parts = dateStr.split("-");
+        if (parts.length !== 3) return dateStr;
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        var days = ["日", "月", "火", "水", "木", "金", "土"];
+        var prefix = "";
+        if (dateStr === getOffsetDateStr(0)) prefix = "今日 ・ ";
+        else if (dateStr === getOffsetDateStr(1)) prefix = "明日 ・ ";
+        else if (dateStr === getOffsetDateStr(2)) prefix = "明後日 ・ ";
+        return prefix + (d.getMonth() + 1) + "月" + d.getDate() + "日 (" + days[d.getDay()] + ")";
+      }
+
+      /* ==================== LocalStorage 読み書き ==================== */
+      function loadData() {
+        try {
+          var rawTasks = localStorage.getItem(STORAGE_KEYS.TASKS);
+          if (rawTasks !== null) {
+            var parsed = JSON.parse(rawTasks);
+            state.tasks = Array.isArray(parsed) ? parsed : [];
+          } else {
+            state.tasks = [
+              {
+                id: "sample_1",
+                title: "生徒会書類の確認と提出",
+                date: getOffsetDateStr(0),
+                category: "work",
+                memo: "午前中のうちに済ませる",
+                completed: false
+              },
+              {
+                id: "sample_2",
+                title: "日用品と紅茶の買い出し",
+                date: getOffsetDateStr(1),
+                category: "errand",
+                memo: "帰り道に立ち寄る",
+                completed: false
+              }
+            ];
+            saveTasks();
+          }
+        } catch (e) {
+          state.tasks = [];
+        }
+
+        try {
+          var savedAvatar = localStorage.getItem(STORAGE_KEYS.AVATAR);
+          if (savedAvatar) {
+            state.avatarDataUrl = savedAvatar;
+          }
+        } catch (e) {}
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(state.tasks));
+        } catch (e) {}
+      }
+
+      /* ==================== 4種インタラクティブ・アニメーション制御 ==================== */
+      function clearMotionClasses() {
+        var reactLayer = byId("avatar-react-layer");
+        var frameEl = byId("portrait-frame");
+        var sparkleEl = byId("avatar-sparkle-overlay");
+
+        if (reactLayer) reactLayer.classList.remove("motion-nod", "motion-joy", "motion-touch");
+        if (frameEl) frameEl.classList.remove("glow-joy", "glow-touch");
+        if (sparkleEl) sparkleEl.classList.remove("sparkle-boost");
+      }
+
+      function triggerAmeriMotion(type) {
+        var reactLayer = byId("avatar-react-layer");
+        var frameEl = byId("portrait-frame");
+        var sparkleEl = byId("avatar-sparkle-overlay");
+        if (!reactLayer) return;
+
+        clearMotionClasses();
+        void reactLayer.offsetWidth;
+
+        if (type === "joy") {
+          reactLayer.classList.add("motion-joy");
+          if (frameEl) frameEl.classList.add("glow-joy");
+          if (sparkleEl) sparkleEl.classList.add("sparkle-boost");
+        } else if (type === "touch") {
+          reactLayer.classList.add("motion-touch");
+          if (frameEl) frameEl.classList.add("glow-touch");
+          if (sparkleEl) sparkleEl.classList.add("sparkle-boost");
+        } else {
+          reactLayer.classList.add("motion-nod");
+        }
+
+        if (reactTimer) clearTimeout(reactTimer);
+        reactTimer = setTimeout(function () {
+          clearMotionClasses();
+        }, 1150);
+      }
+
+      /* ==================== 重複防止シャッフル再生システム ==================== */
+      function drawFromShuffledDeck(deckKey) {
+        var list = AMERI_LINES[deckKey];
+        if (!list || list.length === 0) return "";
+        if (list.length === 1) return list[0];
+
+        if (!dialogueDecks[deckKey] || dialogueDecks[deckKey].length === 0) {
+          var indices = [];
+          for (var i = 0; i < list.length; i++) {
+            indices.push(i);
+          }
+          for (var j = indices.length - 1; j > 0; j--) {
+            var k = Math.floor(Math.random() * (j + 1));
+            var tmp = indices[j];
+            indices[j] = indices[k];
+            indices[k] = tmp;
+          }
+          var prevIdx = lastDrawnIndexByKey[deckKey];
+          if (typeof prevIdx === "number" && indices[indices.length - 1] === prevIdx && indices.length > 1) {
+            var swapTmp = indices[indices.length - 1];
+            indices[indices.length - 1] = indices[0];
+            indices[0] = swapTmp;
+          }
+          dialogueDecks[deckKey] = indices;
+        }
+
+        var chosenIdx = dialogueDecks[deckKey].pop();
+        lastDrawnIndexByKey[deckKey] = chosenIdx;
+        return list[chosenIdx];
+      }
+
+      function getCurrentTimeSlotInfo() {
+        var hour = new Date().getHours();
+        if (hour >= 4 && hour < 7) {
+          return { key: "earlyMorning", tag: "早朝の激励", pillText: "早朝の生徒会長室" };
+        }
+        if (hour >= 7 && hour < 11) {
+          return { key: "morning", tag: "朝の挨拶", pillText: "朝の生徒会長室" };
+        }
+        if (hour >= 11 && hour < 15) {
+          return { key: "noon", tag: "昼の見守り", pillText: "昼の生徒会長室" };
+        }
+        if (hour >= 15 && hour < 18) {
+          return { key: "evening", tag: "夕方の労い", pillText: "夕の生徒会長室" };
+        }
+        if (hour >= 18 && hour < 23) {
+          return { key: "night", tag: "夜の労い", pillText: "夜の生徒会長室" };
+        }
+        return { key: "lateNight", tag: "深夜の気遣い", pillText: "深夜の生徒会長室" };
+      }
+
+      function setAmeriDialogue(text, tagText, motionType) {
+        var el = byId("ameri-dialogue");
+        var tagEl = byId("dialogue-tag");
+        if (el) {
+          el.style.opacity = "0.35";
+          el.textContent = text;
+          requestAnimationFrame(function () {
+            el.style.opacity = "1";
+          });
+        }
+        if (tagEl && tagText) tagEl.textContent = tagText;
+        triggerAmeriMotion(motionType || "nod");
+      }
+
+      function triggerTouchAffection() {
+        state.touchBlendCounter += 1;
+        var slot = getCurrentTimeSlotInfo();
+        var pillEl = byId("time-greeting-pill");
+        if (pillEl) pillEl.textContent = slot.pillText;
+
+        if (state.touchBlendCounter % 3 === 0) {
+          setAmeriDialogue(drawFromShuffledDeck(slot.key), slot.tag, "nod");
+        } else {
+          setAmeriDialogue(drawFromShuffledDeck("touch"), "触れ合い・寄り添い", "touch");
+        }
+      }
+
+      function setTimeBasedGreeting(force) {
+        var nowMs = Date.now();
+        if (!force && nowMs - state.lastGreetingAt < 1200) {
+          return;
+        }
+        state.lastGreetingAt = nowMs;
+
+        var slot = getCurrentTimeSlotInfo();
+        var pillEl = byId("time-greeting-pill");
+        if (pillEl) pillEl.textContent = slot.pillText;
+        setAmeriDialogue(drawFromShuffledDeck(slot.key), slot.tag, "nod");
+      }
+
+      function showToast(msg) {
+        var wrap = byId("toast-wrapper");
+        var textEl = byId("toast-message");
+        if (!wrap || !textEl) return;
+        textEl.textContent = msg;
+        wrap.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          wrap.classList.remove("show");
+        }, 2600);
+      }
+
+      /* ==================== アバター画像アップロード＆リセット ==================== */
+      function applyAvatar() {
+        var imgEl = byId("ameri-custom-img");
+        var svgEl = byId("ameri-default-svg");
+        var resetBtn = byId("avatar-reset-btn");
+        if (!imgEl || !svgEl) return;
+
+        if (state.avatarDataUrl) {
+          imgEl.src = state.avatarDataUrl;
+          imgEl.style.display = "block";
+          svgEl.style.display = "none";
+          if (resetBtn) resetBtn.classList.remove("hidden");
+        } else {
+          imgEl.style.display = "none";
+          svgEl.style.display = "block";
+          if (resetBtn) resetBtn.classList.add("hidden");
+        }
+      }
+
+      function resetAvatar() {
+        state.avatarDataUrl = null;
+        try {
+          localStorage.removeItem(STORAGE_KEYS.AVATAR);
+        } catch (e) {}
+        applyAvatar();
+        setAmeriDialogue("うむ、元の肖像へと戻したぞ！引き続き私がしっかり見守っているからな！", "肖像切替", "nod");
+        showToast("初期イラストに戻したぞ！");
+      }
+
+      function handleAvatarUpload(event) {
+        var input = event.target;
+        var file = input && input.files && input.files[0];
+        if (!file) return;
+
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          var dataUrl = e.target.result;
+          if (file.type === "image/gif" && dataUrl.length < 2500000) {
+            state.avatarDataUrl = dataUrl;
+            try {
+              localStorage.setItem(STORAGE_KEYS.AVATAR, dataUrl);
+            } catch (err) {}
+            applyAvatar();
+            setAmeriDialogue("うむ、新たな肖像だな！これならいつでも君のそばで見守れるぞ！", "画像変更", "joy");
+            showToast("生徒会長の肖像を更新したぞ！");
+            return;
+          }
+
+          var img = new Image();
+          img.onload = function () {
+            var maxSize = 400;
+            var w = img.width;
+            var h = img.height;
+            if (w > h && w > maxSize) {
+              h = Math.round((h * maxSize) / w);
+              w = maxSize;
+            } else if (h >= w && h > maxSize) {
+              w = Math.round((w * maxSize) / h);
+              h = maxSize;
+            }
+            var canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            var ctx = canvas.getContext("2d");
+            if (ctx) {
+              ctx.drawImage(img, 0, 0, w, h);
+              var compressed = canvas.toDataURL("image/jpeg", 0.86);
+              state.avatarDataUrl = compressed;
+              try {
+                localStorage.setItem(STORAGE_KEYS.AVATAR, compressed);
+              } catch (err) {}
+              applyAvatar();
+              setAmeriDialogue("うむ、新たな肖像だな！これならいつでも君のそばで見守れるぞ！", "画像変更", "joy");
+              showToast("生徒会長の肖像を更新したぞ！");
+            }
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+        input.value = "";
+      }
+
+      /* ==================== タブ切り替え＆Android戻るボタン対応 ==================== */
+      function setFilter(filterKey) {
+        var wasOverview = (state.currentFilter === "all");
+        if (filterKey === "all") {
+          var todayStr = getOffsetDateStr(0);
+          if (!state.selectedCalDate) {
+            state.selectedCalDate = todayStr;
+          }
+          var parts = state.selectedCalDate.split("-");
+          if (parts.length === 3) {
+            state.calYear = Number(parts[0]);
+            state.calMonth = Number(parts[1]) - 1;
+          }
+          if (!wasOverview) {
+            state.previousDayFilter = state.currentFilter;
+            safePushState({ view: "overview" });
+          }
+        } else {
+          state.previousDayFilter = filterKey;
+          if (wasOverview) {
+            safeHistoryBack("overview");
+          }
+        }
+        state.currentFilter = filterKey;
+        render();
+        if (wasOverview && filterKey !== "all") {
+          setTimeBasedGreeting(false);
+        }
+      }
+
+      function setupHistoryNavigation() {
+        safeReplaceState({ view: "main" });
+        window.addEventListener("popstate", function () {
+          var modalEl = byId("task-modal");
+          var isModalOpen = modalEl && !modalEl.classList.contains("hidden");
+
+          if (isModalOpen) {
+            closeTaskModalUI();
+            setTimeBasedGreeting(false);
+            return;
+          }
+
+          if (state.currentFilter === "all") {
+            state.currentFilter = state.previousDayFilter || "today";
+            render();
+            setTimeBasedGreeting(false);
+          }
+        });
+      }
+
+      function setupAutoGreetingTriggers() {
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState === "visible") {
+            setTimeBasedGreeting(false);
+          }
+        });
+
+        window.addEventListener("pageshow", function (event) {
+          if (event && event.persisted) {
+            setTimeBasedGreeting(false);
+          }
+        });
+
+        window.addEventListener("focus", function () {
+          setTimeBasedGreeting(false);
+        });
+      }
+
+      /* ==================== モーダル操作 ==================== */
+      function syncQuickDateButtons() {
+        var dateInput = byId("task-date-input");
+        if (!dateInput) return;
+        var val = dateInput.value;
+        [0, 1, 2].forEach(function (offset) {
+          var btn = byId("qdate-" + offset);
+          if (!btn) return;
+          if (val === getOffsetDateStr(offset)) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+      }
+
+      function selectQuickDate(offset) {
+        var dateInput = byId("task-date-input");
+        if (dateInput) {
+          dateInput.value = getOffsetDateStr(offset);
+          syncQuickDateButtons();
+        }
+      }
+
+      function openTaskModal(presetDate) {
+        var modalTitle = byId("modal-title");
+        var editIdEl = byId("edit-task-id");
+        var titleInput = byId("task-title-input");
+        var memoInput = byId("task-memo-input");
+        var dateInput = byId("task-date-input");
+        var delBtn = byId("modal-delete");
+        var modalEl = byId("task-modal");
+
+        if (modalTitle) {
+          modalTitle.innerHTML = "<span style=\"color:#dc2626;\">♛</span><span>新たな予定を記す</span>";
+        }
+        if (editIdEl) editIdEl.value = "";
+        if (titleInput) titleInput.value = "";
+        if (memoInput) memoInput.value = "";
+        if (delBtn) delBtn.classList.add("hidden");
+
+        var defaultDate = presetDate;
+        if (!defaultDate) {
+          if (state.currentFilter === "tomorrow") defaultDate = getOffsetDateStr(1);
+          else if (state.currentFilter === "dayafter") defaultDate = getOffsetDateStr(2);
+          else if (state.currentFilter === "all" && state.selectedCalDate) defaultDate = state.selectedCalDate;
+          else defaultDate = getOffsetDateStr(0);
+        }
+
+        if (dateInput) dateInput.value = defaultDate;
+        var defaultCat = document.querySelector("input[name=\"task-category\"][value=\"work\"]");
+        if (defaultCat) defaultCat.checked = true;
+        syncQuickDateButtons();
+
+        if (modalEl) {
+          var wasHidden = modalEl.classList.contains("hidden");
+          modalEl.classList.remove("hidden");
+          if (wasHidden) {
+            safePushState({ view: "modal" });
+          }
+        }
+      }
+
+      function openEditTaskModal(taskId) {
+        var task = null;
+        for (var i = 0; i < state.tasks.length; i++) {
+          if (state.tasks[i].id === taskId) {
+            task = state.tasks[i];
+            break;
+          }
+        }
+        if (!task) return;
+
+        var modalTitle = byId("modal-title");
+        var editIdEl = byId("edit-task-id");
+        var titleInput = byId("task-title-input");
+        var dateInput = byId("task-date-input");
+        var memoInput = byId("task-memo-input");
+        var delBtn = byId("modal-delete");
+        var modalEl = byId("task-modal");
+
+        if (modalTitle) {
+          modalTitle.innerHTML = "<span style=\"color:#d4af37;\">♛</span><span>予定を書き直す</span>";
+        }
+        if (editIdEl) editIdEl.value = task.id;
+        if (titleInput) titleInput.value = task.title;
+        if (dateInput) dateInput.value = task.date;
+        if (memoInput) memoInput.value = task.memo || "";
+        if (delBtn) delBtn.classList.remove("hidden");
+
+        var catRadio = document.querySelector("input[name=\"task-category\"][value=\"" + task.category + "\"]");
+        if (catRadio) catRadio.checked = true;
+
+        syncQuickDateButtons();
+
+        if (modalEl) {
+          var wasHidden = modalEl.classList.contains("hidden");
+          modalEl.classList.remove("hidden");
+          if (wasHidden) {
+            safePushState({ view: "modal" });
+          }
+        }
+      }
+
+      function closeTaskModalUI() {
+        var modalEl = byId("task-modal");
+        if (modalEl) modalEl.classList.add("hidden");
+      }
+
+      function closeTaskModal() {
+        var modalEl = byId("task-modal");
+        var wasOpen = modalEl && !modalEl.classList.contains("hidden");
+        closeTaskModalUI();
+        safeHistoryBack("modal");
+        if (wasOpen) {
+          setTimeBasedGreeting(false);
+        }
+      }
+
+      function saveTask(event) {
+        if (event) event.preventDefault();
+        var editIdEl = byId("edit-task-id");
+        var titleInput = byId("task-title-input");
+        var dateInput = byId("task-date-input");
+        var memoInput = byId("task-memo-input");
+
+        var editId = editIdEl ? editIdEl.value : "";
+        var title = titleInput ? titleInput.value.trim() : "";
+        var date = dateInput && dateInput.value ? dateInput.value : getOffsetDateStr(0);
+        var memo = memoInput ? memoInput.value.trim() : "";
+        var catEl = document.querySelector("input[name=\"task-category\"]:checked");
+        var category = catEl ? catEl.value : "work";
+
+        if (!title) return;
+
+        if (editId) {
+          for (var i = 0; i < state.tasks.length; i++) {
+            if (state.tasks[i].id === editId) {
+              state.tasks[i].title = title;
+              state.tasks[i].date = date;
+              state.tasks[i].category = category;
+              state.tasks[i].memo = memo;
+              break;
+            }
+          }
+          setAmeriDialogue("うむ、予定を書き直しておいたぞ！状況に合わせて柔軟に整えるのも大事なことだ！", "予定更新", "nod");
+          showToast("予定を更新したぞ！");
+        } else {
+          state.tasks.push({
+            id: "task_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            title: title,
+            date: date,
+            category: category,
+            memo: memo,
+            completed: false
+          });
+          setAmeriDialogue(drawFromShuffledDeck("add"), "予定登録", "nod");
+          showToast("新たな予定を羊皮紙に記したぞ！");
+        }
+
+        saveTasks();
+        closeTaskModalUI();
+        safeHistoryBack("modal");
+
+        if (state.currentFilter === "all") {
+          state.selectedCalDate = date;
+          var dParts = date.split("-");
+          if (dParts.length === 3) {
+            state.calYear = Number(dParts[0]);
+            state.calMonth = Number(dParts[1]) - 1;
+          }
+        } else if (date === getOffsetDateStr(0)) {
+          state.currentFilter = "today";
+          state.previousDayFilter = "today";
+        } else if (date === getOffsetDateStr(1)) {
+          state.currentFilter = "tomorrow";
+          state.previousDayFilter = "tomorrow";
+        } else if (date === getOffsetDateStr(2)) {
+          state.currentFilter = "dayafter";
+          state.previousDayFilter = "dayafter";
+        } else {
+          state.selectedCalDate = date;
+          var dp = date.split("-");
+          if (dp.length === 3) {
+            state.calYear = Number(dp[0]);
+            state.calMonth = Number(dp[1]) - 1;
+          }
+          state.currentFilter = "all";
+        }
+
+        render();
+      }
+
+      function deleteEditingTask() {
+        var editIdEl = byId("edit-task-id");
+        var editId = editIdEl ? editIdEl.value : "";
+        if (!editId) return;
+        state.tasks = state.tasks.filter(function (t) { return t.id !== editId; });
+        saveTasks();
+        closeTaskModal();
+        showToast("予定を取り消したぞ");
+        render();
+      }
+
+      /* ==================== タスク操作（完了・翌日送り・整理） ==================== */
+      function toggleTaskComplete(taskId) {
+        var target = null;
+        for (var i = 0; i < state.tasks.length; i++) {
+          if (state.tasks[i].id === taskId) {
+            target = state.tasks[i];
+            break;
+          }
+        }
+        if (!target) return;
+
+        target.completed = !target.completed;
+        saveTasks();
+
+        if (target.completed) {
+          var todayStr = getOffsetDateStr(0);
+          var todayTasks = state.tasks.filter(function (t) { return t.date === todayStr; });
+          var allTodayDone = todayTasks.length > 0 && todayTasks.every(function (t) { return t.completed; });
+          setAmeriDialogue(drawFromShuffledDeck("complete"), "達成賛辞", "joy");
+          if (target.date === todayStr && allTodayDone) {
+            showToast("本日の予定をすべて達成したな！素晴らしいぞ！");
+          }
+        } else {
+          triggerAmeriMotion("nod");
+        }
+        render();
+      }
+
+      function moveTaskToNextDay(taskId) {
+        var target = null;
+        for (var i = 0; i < state.tasks.length; i++) {
+          if (state.tasks[i].id === taskId) {
+            target = state.tasks[i];
+            break;
+          }
+        }
+        if (!target) return;
+
+        var parts = target.date.split("-");
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        d.setDate(d.getDate() + 1);
+        target.date = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+
+        saveTasks();
+        setAmeriDialogue(drawFromShuffledDeck("defer"), "翌日へ調整", "nod");
+        showToast("「" + target.title + "」を翌日へ移したぞ！");
+        render();
+      }
+
+      function clearCompletedTasks() {
+        var beforeLen = state.tasks.length;
+        state.tasks = state.tasks.filter(function (t) { return !t.completed; });
+        if (state.tasks.length < beforeLen) {
+          saveTasks();
+          setAmeriDialogue("うむ、達成済みの項目を整理してスッキリさせたぞ！次なる一歩も応援している！", "帳面整理", "nod");
+          showToast("達成済みの予定を整理したぞ！");
+          render();
+        }
+      }
+
+      /* ==================== HTMLエスケープ＆カード生成 ==================== */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function buildTaskCardHtml(task) {
+        var cat = CATEGORIES[task.category] || CATEGORIES.other;
+        var doneClass = task.completed ? " is-done" : "";
+        var memoHtml = task.memo
+          ? "<div class=\"task-memo-box\">📝 " + escapeHtml(task.memo) + "</div>"
+          : "";
+        var nextDayBtnHtml = !task.completed
+          ? "<button type=\"button\" class=\"btn-next-day\" data-action=\"nextday\" data-id=\"" + escapeHtml(task.id) + "\">翌日へ ➔</button>"
+          : "<span style=\"font-size:11px;font-weight:800;color:#dc2626;\">✦ 達成済み</span>";
+
+        return (
+          "<article class=\"task-card " + cat.cls + doneClass + "\">" +
+            "<button type=\"button\" class=\"check-btn\" data-action=\"toggle\" data-id=\"" + escapeHtml(task.id) + "\" aria-label=\"完了切り替え\">" +
+              "<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">" +
+                "<polyline points=\"20 6 9 17 4 12\"></polyline>" +
+              "</svg>" +
+            "</button>" +
+            "<div class=\"task-body\" data-action=\"edit\" data-id=\"" + escapeHtml(task.id) + "\">" +
+              "<div class=\"task-meta-row\">" +
+                "<span class=\"cat-pill " + cat.cls + "\">" + cat.label + "</span>" +
+              "</div>" +
+              "<h3 class=\"task-title\">" + escapeHtml(task.title) + "</h3>" +
+              memoHtml +
+              "<div class=\"task-actions-row\">" +
+                nextDayBtnHtml +
+                "<span class=\"edit-hint-label\">タップで編集 ✎</span>" +
+              "</div>" +
+            "</div>" +
+          "</article>"
+        );
+      }
+
+      /* ==================== 月間カレンダー生成ヘルパー ==================== */
+      function shiftCalendarMonth(delta) {
+        var m = state.calMonth + delta;
+        var y = state.calYear;
+        if (m < 0) {
+          m = 11;
+          y -= 1;
+        } else if (m > 11) {
+          m = 0;
+          y += 1;
+        }
+        state.calYear = y;
+        state.calMonth = m;
+        render();
+      }
+
+      function jumpCalendarToToday() {
+        var todayStr = getOffsetDateStr(0);
+        var parts = todayStr.split("-");
+        state.calYear = Number(parts[0]);
+        state.calMonth = Number(parts[1]) - 1;
+        state.selectedCalDate = todayStr;
+        render();
+      }
+
+      function selectCalendarDate(dateStr) {
+        state.selectedCalDate = dateStr;
+        var parts = dateStr.split("-");
+        if (parts.length === 3) {
+          state.calYear = Number(parts[0]);
+          state.calMonth = Number(parts[1]) - 1;
+        }
+        render();
+      }
+
+      function buildCalendarViewHtml(todayStr) {
+        var year = state.calYear;
+        var month = state.calMonth;
+        var selectedDate = state.selectedCalDate || todayStr;
+
+        var nowParts = todayStr.split("-");
+        var isCurrentMonth = (Number(nowParts[0]) === year && (Number(nowParts[1]) - 1) === month);
+
+        var tasksByDate = {};
+        state.tasks.forEach(function (t) {
+          if (!tasksByDate[t.date]) tasksByDate[t.date] = [];
+          tasksByDate[t.date].push(t);
+        });
+
+        var firstDayOfWeek = new Date(year, month, 1).getDay();
+        var daysInMonth = new Date(year, month + 1, 0).getDate();
+        var totalCells = Math.ceil((firstDayOfWeek + daysInMonth) / 7) * 7;
+
+        var cellsHtml = [];
+        for (var i = 0; i < totalCells; i++) {
+          var cellDateObj = new Date(year, month, 1 - firstDayOfWeek + i);
+          var cYear = cellDateObj.getFullYear();
+          var cMonth = cellDateObj.getMonth();
+          var cDay = cellDateObj.getDate();
+          var cDow = cellDateObj.getDay();
+          var dateStr = cYear + "-" + pad2(cMonth + 1) + "-" + pad2(cDay);
+
+          var clsList = ["cal-cell"];
+          if (cMonth !== month) clsList.push("other-month");
+          if (cDow === 0) clsList.push("sun");
+          if (cDow === 6) clsList.push("sat");
+          if (dateStr === todayStr) clsList.push("is-today");
+          if (dateStr === selectedDate) clsList.push("is-selected");
+
+          var dayTasks = (tasksByDate[dateStr] || []).slice().sort(function (a, b) {
+            return Number(a.completed) - Number(b.completed);
+          });
+
+          var dotsHtml = "";
+          if (dayTasks.length > 0) {
+            var dotItems = dayTasks.slice(0, 3).map(function (t) {
+              var cat = CATEGORIES[t.category] || CATEGORIES.other;
+              var dotStateCls = t.completed ? "is-done" : cat.cls;
+              return "<span class=\"cal-dot " + dotStateCls + "\"></span>";
+            }).join("");
+            dotsHtml = "<span class=\"cal-dots\">" + dotItems + "</span>";
+          }
+
+          var previewHtml = "";
+          if (dayTasks.length > 0) {
+            var firstTask = dayTasks[0];
+            var doneTextCls = firstTask.completed ? " is-done" : "";
+            previewHtml += "<div class=\"cal-mini-preview" + doneTextCls + "\">" + escapeHtml(firstTask.title) + "</div>";
+            if (dayTasks.length > 1) {
+              previewHtml += "<div class=\"cal-more-badge\">+他" + (dayTasks.length - 1) + "件</div>";
+            }
+          }
+
+          cellsHtml.push(
+            "<button type=\"button\" class=\"" + clsList.join(" ") + "\" data-action=\"cal-select\" data-date=\"" + dateStr + "\">" +
+              "<div class=\"cal-cell-top\">" +
+                "<span class=\"cal-day-num\">" + cDay + "</span>" +
+                dotsHtml +
+              "</div>" +
+              previewHtml +
+            "</button>"
+          );
+        }
+
+        var todayJumpBtn = !isCurrentMonth
+          ? "<button type=\"button\" class=\"btn-cal-today\" data-action=\"cal-today\">今月へ</button>"
+          : "";
+
+        var calendarCardHtml =
+          "<section class=\"calendar-card\">" +
+            "<div class=\"cal-header-bar\">" +
+              "<button type=\"button\" class=\"cal-nav-btn\" data-action=\"cal-prev\" aria-label=\"前月\">◀</button>" +
+              "<div class=\"cal-title-center\">" +
+                "<span class=\"cal-month-title font-serif-jp\">" + year + "年 " + (month + 1) + "月</span>" +
+                todayJumpBtn +
+              "</div>" +
+              "<button type=\"button\" class=\"cal-nav-btn\" data-action=\"cal-next\" aria-label=\"翌月\">▶</button>" +
+            "</div>" +
+            "<div class=\"cal-weekdays\">" +
+              "<div class=\"cal-wday sun\">日</div>" +
+              "<div class=\"cal-wday\">月</div>" +
+              "<div class=\"cal-wday\">火</div>" +
+              "<div class=\"cal-wday\">水</div>" +
+              "<div class=\"cal-wday\">木</div>" +
+              "<div class=\"cal-wday\">金</div>" +
+              "<div class=\"cal-wday sat\">土</div>" +
+            "</div>" +
+            "<div class=\"cal-grid\">" +
+              cellsHtml.join("") +
+            "</div>" +
+          "</section>";
+
+        var selectedTasks = (tasksByDate[selectedDate] || []).slice().sort(function (a, b) {
+          return Number(a.completed) - Number(b.completed);
+        });
+
+        var selectedCardsHtml = selectedTasks.length > 0
+          ? selectedTasks.map(buildTaskCardHtml).join("")
+          : "<div class=\"empty-card\" style=\"padding:18px 14px;margin-top:0;\">" +
+              "<div class=\"empty-emblem\" style=\"font-size:22px;margin-bottom:4px;\">🌹</div>" +
+              "<h2 class=\"empty-title font-serif-jp\" style=\"font-size:13.5px;\">この日の予定はまだ白紙である！</h2>" +
+              "<p class=\"empty-desc\" style=\"font-size:11.5px;\">右上の「＋ この日に記す」から予定を追加できるぞ！</p>" +
+            "</div>";
+
+        var selectedPanelHtml =
+          "<section class=\"cal-selected-panel\">" +
+            "<div class=\"cal-selected-header\">" +
+              "<span class=\"cal-selected-title font-serif-jp\">" + formatFullDateWithDay(selectedDate) + " の予定</span>" +
+              "<button type=\"button\" class=\"cal-selected-add-btn\" data-action=\"add-date\" data-date=\"" + escapeHtml(selectedDate) + "\">＋ この日に記す</button>" +
+            "</div>" +
+            selectedCardsHtml +
+          "</section>";
+
+        return calendarCardHtml + selectedPanelHtml;
+      }
+
+      /* ==================== 全体レンダリング ==================== */
+      function render() {
+        var todayStr = getOffsetDateStr(0);
+        var tomorrowStr = getOffsetDateStr(1);
+        var dayAfterStr = getOffsetDateStr(2);
+
+        var labelToday = byId("label-today");
+        var labelTomorrow = byId("label-tomorrow");
+        var labelDayafter = byId("label-dayafter");
+        if (labelToday) labelToday.textContent = formatShortDate(todayStr) + " 今日";
+        if (labelTomorrow) labelTomorrow.textContent = formatShortDate(tomorrowStr) + " 明日";
+        if (labelDayafter) labelDayafter.textContent = formatShortDate(dayAfterStr) + " 明後日";
+
+        var uncompleted = state.tasks.filter(function (t) { return !t.completed; });
+        var bToday = byId("badge-today");
+        var bTomorrow = byId("badge-tomorrow");
+        var bDayafter = byId("badge-dayafter");
+        var bAll = byId("badge-all");
+        if (bToday) bToday.textContent = uncompleted.filter(function (t) { return t.date === todayStr; }).length;
+        if (bTomorrow) bTomorrow.textContent = uncompleted.filter(function (t) { return t.date === tomorrowStr; }).length;
+        if (bDayafter) bDayafter.textContent = uncompleted.filter(function (t) { return t.date === dayAfterStr; }).length;
+        if (bAll) bAll.textContent = uncompleted.length;
+
+        ["today", "tomorrow", "dayafter", "all"].forEach(function (key) {
+          var tab = byId("tab-" + key);
+          if (!tab) return;
+          if (state.currentFilter === key) tab.classList.add("active");
+          else tab.classList.remove("active");
+        });
+
+        var clearBtn = byId("btn-clear-done");
+        var hasAnyCompleted = state.tasks.some(function (t) { return t.completed; });
+        if (clearBtn) {
+          if (hasAnyCompleted) clearBtn.classList.remove("hidden");
+          else clearBtn.classList.add("hidden");
+        }
+
+        var container = byId("task-container");
+        var summaryTitle = byId("view-main-date");
+        if (!container) return;
+
+        if (state.currentFilter === "all") {
+          if (summaryTitle) summaryTitle.textContent = "魔界月間予定カレンダー";
+          container.innerHTML = buildCalendarViewHtml(todayStr);
+          return;
+        }
+
+        var targetDate = todayStr;
+        if (state.currentFilter === "tomorrow") targetDate = tomorrowStr;
+        else if (state.currentFilter === "dayafter") targetDate = dayAfterStr;
+
+        if (summaryTitle) summaryTitle.textContent = formatFullDateWithDay(targetDate);
+
+        var filtered = state.tasks
+          .filter(function (t) { return t.date === targetDate; })
+          .sort(function (a, b) { return Number(a.completed) - Number(b.completed); });
+
+        if (filtered.length === 0) {
+          container.innerHTML =
+            "<div class=\"empty-card\">" +
+              "<div class=\"empty-emblem\">🌹</div>" +
+              "<h2 class=\"empty-title font-serif-jp\">この日の予定はまだ白紙である！</h2>" +
+              "<p class=\"empty-desc\">やるべきことが思い浮かんだら、<br>下の「＋ 予定を記す」から書き留めておくのだ！</p>" +
+            "</div>";
+        } else {
+          container.innerHTML = filtered.map(buildTaskCardHtml).join("");
+        }
+      }
+
+      /* ==================== イベントリスナー一括バインド ==================== */
+      function bindEvents() {
+        var avatarInput = byId("avatar-input");
+        if (avatarInput) {
+          avatarInput.addEventListener("change", handleAvatarUpload);
+        }
+
+        var avatarResetBtn = byId("avatar-reset-btn");
+        if (avatarResetBtn) {
+          avatarResetBtn.addEventListener("click", resetAvatar);
+        }
+
+        var portraitBtn = byId("portrait-tap-btn");
+        if (portraitBtn) {
+          portraitBtn.addEventListener("click", triggerTouchAffection);
+        }
+
+        var speechBubble = byId("speech-bubble");
+        if (speechBubble) {
+          speechBubble.addEventListener("click", triggerTouchAffection);
+        }
+
+        ["tab-today", "tab-tomorrow", "tab-dayafter", "tab-all"].forEach(function (id) {
+          var el = byId(id);
+          if (el) {
+            el.addEventListener("click", function () {
+              var filterKey = el.getAttribute("data-filter");
+              if (filterKey) setFilter(filterKey);
+            });
+          }
+        });
+
+        var btnClearDone = byId("btn-clear-done");
+        if (btnClearDone) {
+          btnClearDone.addEventListener("click", clearCompletedTasks);
+        }
+
+        var btnAddTask = byId("btn-add-task");
+        if (btnAddTask) {
+          btnAddTask.addEventListener("click", function () {
+            openTaskModal(null);
+          });
+        }
+
+        var modalClose = byId("modal-close");
+        if (modalClose) {
+          modalClose.addEventListener("click", closeTaskModal);
+        }
+
+        var modalBackdrop = byId("modal-backdrop");
+        if (modalBackdrop) {
+          modalBackdrop.addEventListener("click", closeTaskModal);
+        }
+
+        var modalDelete = byId("modal-delete");
+        if (modalDelete) {
+          modalDelete.addEventListener("click", deleteEditingTask);
+        }
+
+        [0, 1, 2].forEach(function (offset) {
+          var btn = byId("qdate-" + offset);
+          if (btn) {
+            btn.addEventListener("click", function () {
+              selectQuickDate(offset);
+            });
+          }
+        });
+
+        var dateInput = byId("task-date-input");
+        if (dateInput) {
+          dateInput.addEventListener("change", syncQuickDateButtons);
+        }
+
+        var taskForm = byId("task-form");
+        if (taskForm) {
+          taskForm.addEventListener("submit", saveTask);
+        }
+
+        var taskContainer = byId("task-container");
+        if (taskContainer) {
+          taskContainer.addEventListener("click", function (e) {
+            var target = e.target;
+            while (target && target !== taskContainer) {
+              if (target.getAttribute && target.getAttribute("data-action")) {
+                break;
+              }
+              target = target.parentNode;
+            }
+            if (!target || target === taskContainer) return;
+
+            e.stopPropagation();
+            var action = target.getAttribute("data-action");
+            var taskId = target.getAttribute("data-id");
+
+            if (action === "toggle" && taskId) {
+              toggleTaskComplete(taskId);
+            } else if (action === "nextday" && taskId) {
+              moveTaskToNextDay(taskId);
+            } else if (action === "edit" && taskId) {
+              openEditTaskModal(taskId);
+            } else if (action === "add-date") {
+              openTaskModal(target.getAttribute("data-date"));
+            } else if (action === "cal-prev") {
+              shiftCalendarMonth(-1);
+            } else if (action === "cal-next") {
+              shiftCalendarMonth(1);
+            } else if (action === "cal-today") {
+              jumpCalendarToToday();
+            } else if (action === "cal-select") {
+              var calDate = target.getAttribute("data-date");
+              if (calDate) selectCalendarDate(calDate);
+            }
+          });
+        }
+      }
+
+      /* ==================== 初期化 ==================== */
+      function init() {
+        loadData();
+        state.selectedCalDate = getOffsetDateStr(0);
+        applyAvatar();
+        setTimeBasedGreeting(true);
+        setupHistoryNavigation();
+        setupAutoGreetingTriggers();
+        bindEvents();
+        render();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
