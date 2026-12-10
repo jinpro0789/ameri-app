@@ -3,21 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>生徒会長アメリの魔界予定帳</title>
+  <title>生徒会長の魔界予定帳</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta name="theme-color" content="#2d1447">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="生徒会長の魔界予定帳">
   <style>
     :root {
-      --bg-deep: #170a28;
-      --bg-mid: #24113d;
-      --bg-plum: #361859;
+      --bg-deep: #1e0d33;
+      --bg-mid: #2d1447;
+      --bg-plum: #3b1a5e;
       --gold-main: #d4af37;
       --gold-bright: #f3d06b;
       --gold-pale: #fde68a;
       --crimson-main: #b91c1c;
       --crimson-bright: #dc2626;
       --parchment-bg: #f5ede0;
-      --parchment-card: #fcf8f0;
+      --parchment-card: #fdfbf7;
       --ink-dark: #140722;
       --ink-sub: #4a3b5c;
+    }
+
+    *,
+    button,
+    div,
+    label,
+    input,
+    select,
+    textarea {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent !important;
+    }
+
+    * {
+      user-select: none;
+    }
+
+    input,
+    textarea,
+    select {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--ink-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-jp {
+      font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", Georgia, serif;
+    }
+
+    /* 大画面スマホ・折りたたみスマホ対応コンテナ（max-width: 600px） */
+    .app-shell {
+      max-width: 600px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--parchment-bg);
+      border-left: 1px solid rgba(212, 175, 55, 0.45);
+      border-right: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+      position: relative;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    /* ==================== 1. バビルス生徒会長室ヘッダー ==================== */
+    .ameri-header {
+      background: linear-gradient(180deg, #1e0d33 0%, #2d1447 62%, #3b1a5e 100%);
+      color: #ffffff;
+      padding: 11px 14px 13px;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      border-bottom: 2px solid var(--gold-main);
+      box-shadow: 0 8px 20px rgba(23, 10, 40, 0.36);
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+      backface-visibility: hidden;
     }
 
     *,
@@ -548,7 +623,11 @@
     }
 
     .task-card.cat-work { border-left-color: #dc2626; }
-    .task-card.cat-errand { border-left-color: #24113d; }
+    .task-card.cat-private { border-left-color: #7c3aed; }
+    .task-card.cat-health { border-left-color: #059669; }
+    .task-card.cat-errand { border-left-color: #2d1447; }
+    .task-card.cat-hobby { border-left-color: #d97706; }
+    .task-card.cat-urgent { border-left-color: #be123c; }
     .task-card.cat-home { border-left-color: #d97706; }
     .task-card.cat-other { border-left-color: #475569; }
 
@@ -606,10 +685,34 @@
       border-color: #fecaca;
     }
 
-    .cat-pill.cat-errand {
+    .cat-pill.cat-private {
       background-color: #f5f3ff;
-      color: #24113d;
+      color: #6d28d9;
       border-color: #ddd6fe;
+    }
+
+    .cat-pill.cat-health {
+      background-color: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .cat-pill.cat-errand {
+      background-color: #f3e8ff;
+      color: #2d1447;
+      border-color: #e9d5ff;
+    }
+
+    .cat-pill.cat-hobby {
+      background-color: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .cat-pill.cat-urgent {
+      background-color: #ffe4e6;
+      color: #be123c;
+      border-color: #fecdd3;
     }
 
     .cat-pill.cat-home {
@@ -836,7 +939,11 @@
     }
 
     .cal-dot.cat-work { background-color: #dc2626; }
-    .cal-dot.cat-errand { background-color: #24113d; }
+    .cal-dot.cat-private { background-color: #7c3aed; }
+    .cal-dot.cat-health { background-color: #059669; }
+    .cal-dot.cat-errand { background-color: #2d1447; }
+    .cal-dot.cat-hobby { background-color: #d97706; }
+    .cal-dot.cat-urgent { background-color: #be123c; }
     .cal-dot.cat-home { background-color: #d97706; }
     .cal-dot.cat-other { background-color: #475569; }
     .cal-dot.is-done { background-color: #a8a29e; }
@@ -950,9 +1057,10 @@
       position: fixed;
       bottom: 0;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateZ(0);
+      backface-visibility: hidden;
       width: 100%;
-      max-width: 480px;
+      max-width: 600px;
       background-color: var(--parchment-bg);
       border-top: 1px solid rgba(212, 175, 55, 0.6);
       padding: 10px 16px;
@@ -1039,9 +1147,10 @@
       position: absolute;
       bottom: 0;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateZ(0);
+      backface-visibility: hidden;
       width: 100%;
-      max-width: 480px;
+      max-width: 600px;
       max-height: 92vh;
       overflow-y: auto;
       background-color: var(--parchment-bg);
@@ -1202,9 +1311,33 @@
       color: #ffffff;
     }
 
+    .cat-option input:checked + .cat-option-box.opt-private {
+      background-color: #7c3aed;
+      border-color: #7c3aed;
+      color: #ffffff;
+    }
+
+    .cat-option input:checked + .cat-option-box.opt-health {
+      background-color: #059669;
+      border-color: #059669;
+      color: #ffffff;
+    }
+
     .cat-option input:checked + .cat-option-box.opt-errand {
-      background-color: #24113d;
-      border-color: #24113d;
+      background-color: #2d1447;
+      border-color: #2d1447;
+      color: #ffffff;
+    }
+
+    .cat-option input:checked + .cat-option-box.opt-hobby {
+      background-color: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+
+    .cat-option input:checked + .cat-option-box.opt-urgent {
+      background-color: #be123c;
+      border-color: #be123c;
       color: #ffffff;
     }
 
@@ -1513,16 +1646,24 @@
                 <div class="cat-option-box opt-work">💼 仕事・作業</div>
               </label>
               <label class="cat-option">
+                <input type="radio" name="task-category" value="private">
+                <div class="cat-option-box opt-private">🌟 プライベート</div>
+              </label>
+              <label class="cat-option">
+                <input type="radio" name="task-category" value="health">
+                <div class="cat-option-box opt-health">🌿 健康・運動</div>
+              </label>
+              <label class="cat-option">
                 <input type="radio" name="task-category" value="errand">
-                <div class="cat-option-box opt-errand">🛍️ 用事・買い物</div>
+                <div class="cat-option-box opt-errand">🛍️ 買い物・用事</div>
               </label>
               <label class="cat-option">
-                <input type="radio" name="task-category" value="home">
-                <div class="cat-option-box opt-home">🏠 家のこと</div>
+                <input type="radio" name="task-category" value="hobby">
+                <div class="cat-option-box opt-hobby">📚 趣味・娯楽</div>
               </label>
               <label class="cat-option">
-                <input type="radio" name="task-category" value="other">
-                <div class="cat-option-box opt-other">📝 その他</div>
+                <input type="radio" name="task-category" value="urgent">
+                <div class="cat-option-box opt-urgent">🔥 重要・締切</div>
               </label>
             </div>
           </div>
@@ -1553,7 +1694,11 @@
 
       var CATEGORIES = {
         work: { label: "💼 仕事・作業", cls: "cat-work" },
-        errand: { label: "🛍️ 用事・買い物", cls: "cat-errand" },
+        private: { label: "🌟 プライベート", cls: "cat-private" },
+        health: { label: "🌿 健康・運動", cls: "cat-health" },
+        errand: { label: "🛍️ 買い物・用事", cls: "cat-errand" },
+        hobby: { label: "📚 趣味・娯楽", cls: "cat-hobby" },
+        urgent: { label: "🔥 重要・締切", cls: "cat-urgent" },
         home: { label: "🏠 家のこと", cls: "cat-home" },
         other: { label: "📝 その他", cls: "cat-other" }
       };
