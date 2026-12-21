@@ -22,6 +22,8 @@
       --gold-pale: #fde68a;
       --crimson-main: #b91c1c;
       --crimson-bright: #dc2626;
+      --emerald-main: #059669;
+      --emerald-dark: #047857;
       --parchment-bg: #f5ede0;
       --parchment-card: #fdfbf7;
       --ink-dark: #140722;
@@ -63,6 +65,10 @@
       font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", Georgia, serif;
     }
 
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
     /* 大画面スマホ・折りたたみスマホ対応コンテナ（max-width: 600px） */
     .app-shell {
       max-width: 600px;
@@ -82,7 +88,7 @@
 
     /* ==================== 1. バビルス生徒会長室ヘッダー ==================== */
     .ameri-header {
-      background: linear-gradient(180deg, #1e0d33 0%, #2d1447 62%, #3b1a5e 100%);
+      background: linear-gradient(180deg, #170a28 0%, #24113d 62%, #361859 100%);
       color: #ffffff;
       padding: 11px 14px 13px;
       border-bottom-left-radius: 22px;
@@ -95,70 +101,6 @@
       backface-visibility: hidden;
     }
 
-    *,
-    button,
-    div,
-    label,
-    input,
-    select,
-    textarea {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent !important;
-    }
-
-    * {
-      user-select: none;
-    }
-
-    input,
-    textarea,
-    select {
-      user-select: text;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-      background-color: var(--bg-deep);
-      color: var(--ink-dark);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .font-serif-jp {
-      font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", Georgia, serif;
-    }
-
-    /* スマホ片手操作最適化コンテナ */
-    .app-shell {
-      max-width: 480px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background-color: var(--parchment-bg);
-      border-left: 1px solid rgba(212, 175, 55, 0.45);
-      border-right: 1px solid rgba(212, 175, 55, 0.45);
-      box-shadow: 0 0 36px rgba(0, 0, 0, 0.65);
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 84px;
-      position: relative;
-    }
-
-    /* ==================== 1. バビルス生徒会長室ヘッダー ==================== */
-    .ameri-header {
-      background: linear-gradient(180deg, #170a28 0%, #24113d 62%, #361859 100%);
-      color: #ffffff;
-      padding: 11px 14px 13px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      border-bottom: 2px solid var(--gold-main);
-      box-shadow: 0 8px 20px rgba(23, 10, 40, 0.36);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* 静止魔法陣SVG（回転なし・モバイルWebViewフリッカー防止） */
     .magic-circle-bg {
       position: absolute;
       right: -46px;
@@ -211,7 +153,6 @@
       color: var(--gold-pale);
     }
 
-    /* アメリ肖像＆吹き出し */
     .ameri-stage {
       display: flex;
       align-items: flex-start;
@@ -244,12 +185,10 @@
       transition: box-shadow 0.35s ease;
     }
 
-    /* ③ タスク完了時の黄金発光 */
     .portrait-frame.glow-joy {
       box-shadow: 0 0 20px 5px rgba(243, 208, 107, 0.92), 0 0 10px 2px rgba(220, 38, 38, 0.72);
     }
 
-    /* ④ 触れ合い時のゴールド＆星光輝き */
     .portrait-frame.glow-touch {
       box-shadow: 0 0 16px 3px rgba(253, 230, 138, 0.8), 0 0 8px 2px rgba(212, 175, 55, 0.65);
     }
@@ -286,7 +225,6 @@
       justify-content: center;
       will-change: transform;
       backface-visibility: hidden;
-      /* ① 常時のゆったり上下呼吸モーション */
       animation: ameriIdleBreathe 3.6s ease-in-out infinite;
     }
 
@@ -299,15 +237,10 @@
     }
 
     @keyframes ameriIdleBreathe {
-      0%, 100% {
-        transform: translate3d(0, 0px, 0) scale(1);
-      }
-      50% {
-        transform: translate3d(0, -2.5px, 0) scale(1.022);
-      }
+      0%, 100% { transform: translate3d(0, 0px, 0) scale(1); }
+      50% { transform: translate3d(0, -2.5px, 0) scale(1.022); }
     }
 
-    /* ② 「うむ！」頷きモーション */
     .avatar-react-layer.motion-nod {
       animation: ameriProudNod 0.66s cubic-bezier(0.25, 0.8, 0.25, 1) 1;
     }
@@ -320,7 +253,6 @@
       100% { transform: translate3d(0, 0, 0) rotate(0deg); }
     }
 
-    /* ③ タスク完了の喜び弾みモーション */
     .avatar-react-layer.motion-joy {
       animation: ameriJoyBounce 0.74s cubic-bezier(0.22, 1, 0.36, 1) 1;
     }
@@ -333,7 +265,6 @@
       100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
     }
 
-    /* ④ 触れ合いモーション（優しい揺れ・チーク赤らみなし） */
     .avatar-react-layer.motion-touch {
       animation: ameriTouchSway 0.78s ease-in-out 1;
     }
@@ -346,7 +277,6 @@
       100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
     }
 
-    /* 黄金星キラキラ輝きオーバーレイ（全画像共通・チークなし） */
     .avatar-sparkle-overlay {
       position: absolute;
       inset: 0;
@@ -359,7 +289,6 @@
       opacity: 1;
     }
 
-    /* デフォルトSVG専用まばたき＆髪揺れ */
     #ameri-eyes {
       transform-box: fill-box;
       transform-origin: center;
@@ -418,9 +347,7 @@
       line-height: 1.2;
     }
 
-    .avatar-reset-btn.hidden {
-      display: none;
-    }
+    .avatar-reset-btn.hidden { display: none; }
 
     .dialogue-col {
       flex: 1;
@@ -490,7 +417,7 @@
       transition: opacity 0.22s ease;
     }
 
-    /* ==================== 2. スリム1行日付セグメントナビ ==================== */
+    /* ==================== 2. スリム5分割セグメントナビ ==================== */
     .sticky-nav {
       position: sticky;
       top: 0;
@@ -498,41 +425,53 @@
       background-color: var(--parchment-bg);
       border-bottom: 1px solid rgba(212, 175, 55, 0.55);
       box-shadow: 0 3px 8px rgba(23, 10, 40, 0.06);
-      padding: 8px 12px 7px;
+      padding: 8px 10px 7px;
     }
 
     .segment-bar {
-      display: flex;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: stretch;
       background-color: #e7dcc9;
       padding: 3px;
       border-radius: 12px;
       border: 1px solid rgba(212, 175, 55, 0.65);
-      height: 40px;
+      min-height: 46px;
       gap: 2px;
     }
 
     .seg-tab {
-      flex: 1;
-      height: 100%;
       border: 1px solid transparent;
       border-radius: 9px;
       background: transparent;
       color: var(--bg-mid);
       font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 3px 2px;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .seg-tab-top {
+      font-size: 8.8px;
+      font-weight: 700;
+      opacity: 0.85;
+      line-height: 1.05;
+    }
+
+    .seg-tab-bottom {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 0 3px;
-      white-space: nowrap;
-    }
-
-    .seg-tab.tab-overview {
-      flex: 0.85;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.1;
     }
 
     .seg-tab.active {
@@ -542,12 +481,19 @@
       box-shadow: 0 2px 6px rgba(185, 28, 28, 0.32);
     }
 
+    .seg-tab.tab-kakeibo.active {
+      background: linear-gradient(135deg, #2d1447 0%, #4c1d95 100%);
+      color: var(--gold-pale);
+      border-color: var(--gold-main);
+      box-shadow: 0 2px 6px rgba(45, 20, 71, 0.38);
+    }
+
     .seg-badge {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 900;
-      padding: 1px 5px;
+      padding: 1px 4px;
       border-radius: 999px;
-      line-height: 1.1;
+      line-height: 1.05;
       background-color: rgba(36, 17, 61, 0.14);
       color: var(--bg-mid);
     }
@@ -578,6 +524,8 @@
       background-color: var(--crimson-bright);
     }
 
+    .summary-dot.gold-dot { background-color: var(--gold-main); }
+
     .summary-title {
       margin: 0;
       font-size: 13.5px;
@@ -597,14 +545,12 @@
       cursor: pointer;
     }
 
-    .btn-clear-done.hidden {
-      display: none;
-    }
+    .btn-clear-done.hidden { display: none; }
 
-    /* ==================== 3. メインタスクリスト ==================== */
+    /* ==================== 3. メインコンテンツ領域 ==================== */
     .task-list-area {
       flex: 1;
-      padding: 12px 14px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -630,11 +576,7 @@
     .task-card.cat-urgent { border-left-color: #be123c; }
     .task-card.cat-home { border-left-color: #d97706; }
     .task-card.cat-other { border-left-color: #475569; }
-
-    .task-card.is-done {
-      opacity: 0.68;
-      background-color: #efe7d8;
-    }
+    .task-card.is-done { opacity: 0.68; background-color: #efe7d8; }
 
     .check-btn {
       width: 31px;
@@ -657,89 +599,21 @@
       color: #fcf8f0;
     }
 
-    .task-body {
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-    }
+    .task-body { flex: 1; min-width: 0; cursor: pointer; }
+    .task-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 5px; }
 
-    .task-meta-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 5px;
-    }
+    .cat-pill { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 7px; border: 1px solid transparent; }
+    .cat-pill.cat-work { background-color: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .cat-pill.cat-private { background-color: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .cat-pill.cat-health { background-color: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+    .cat-pill.cat-errand { background-color: #f3e8ff; color: #2d1447; border-color: #e9d5ff; }
+    .cat-pill.cat-hobby { background-color: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .cat-pill.cat-urgent { background-color: #ffe4e6; color: #be123c; border-color: #fecdd3; }
+    .cat-pill.cat-home { background-color: #fffbeb; color: #92400e; border-color: #fde68a; }
+    .cat-pill.cat-other { background-color: #f1f5f9; color: #334155; border-color: #cbd5e1; }
 
-    .cat-pill {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 7px;
-      border: 1px solid transparent;
-    }
-
-    .cat-pill.cat-work {
-      background-color: #fef2f2;
-      color: #b91c1c;
-      border-color: #fecaca;
-    }
-
-    .cat-pill.cat-private {
-      background-color: #f5f3ff;
-      color: #6d28d9;
-      border-color: #ddd6fe;
-    }
-
-    .cat-pill.cat-health {
-      background-color: #ecfdf5;
-      color: #047857;
-      border-color: #a7f3d0;
-    }
-
-    .cat-pill.cat-errand {
-      background-color: #f3e8ff;
-      color: #2d1447;
-      border-color: #e9d5ff;
-    }
-
-    .cat-pill.cat-hobby {
-      background-color: #fffbeb;
-      color: #b45309;
-      border-color: #fde68a;
-    }
-
-    .cat-pill.cat-urgent {
-      background-color: #ffe4e6;
-      color: #be123c;
-      border-color: #fecdd3;
-    }
-
-    .cat-pill.cat-home {
-      background-color: #fffbeb;
-      color: #92400e;
-      border-color: #fde68a;
-    }
-
-    .cat-pill.cat-other {
-      background-color: #f1f5f9;
-      color: #334155;
-      border-color: #cbd5e1;
-    }
-
-    .task-title {
-      margin: 0;
-      font-size: 16.5px;
-      font-weight: 900;
-      line-height: 1.4;
-      color: var(--ink-dark);
-      word-break: break-word;
-    }
-
-    .task-card.is-done .task-title {
-      text-decoration: line-through;
-      color: #6b5d7a;
-    }
+    .task-title { margin: 0; font-size: 16.5px; font-weight: 900; line-height: 1.4; color: var(--ink-dark); word-break: break-word; }
+    .task-card.is-done .task-title { text-decoration: line-through; color: #6b5d7a; }
 
     .task-memo-box {
       margin-top: 7px;
@@ -778,14 +652,9 @@
       gap: 4px;
     }
 
-    .edit-hint-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #7c6f89;
-      margin-left: auto;
-    }
+    .edit-hint-label { font-size: 10.5px; font-weight: 700; color: #7c6f89; margin-left: auto; }
 
-    /* ==================== 4. 月間カレンダーUI（「📅 一覧」タブ） ==================== */
+    /* ==================== 4. 月間カレンダーUI ==================== */
     .calendar-card {
       background: linear-gradient(180deg, #1b0c2e 0%, #24113d 100%);
       border: 1.5px solid var(--gold-main);
@@ -795,15 +664,7 @@
       color: #fcf8f0;
     }
 
-    .cal-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 9px;
-      padding: 0 2px;
-      gap: 6px;
-    }
-
+    .cal-header-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; padding: 0 2px; gap: 6px; }
     .cal-nav-btn {
       background-color: #170a28;
       border: 1px solid rgba(212, 175, 55, 0.72);
@@ -820,23 +681,8 @@
       justify-content: center;
       flex-shrink: 0;
     }
-
-    .cal-title-center {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .cal-month-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold-pale);
-      letter-spacing: 0.04em;
-    }
-
+    .cal-title-center { display: flex; align-items: center; justify-content: center; gap: 7px; flex: 1; min-width: 0; }
+    .cal-month-title { font-size: 15px; font-weight: 800; color: var(--gold-pale); letter-spacing: 0.04em; }
     .btn-cal-today {
       background-color: var(--crimson-bright);
       border: 1px solid var(--gold-main);
@@ -849,31 +695,11 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-      margin-bottom: 4px;
-      text-align: center;
-    }
-
-    .cal-wday {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 0;
-      color: #e2d5c1;
-    }
-
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-bottom: 4px; text-align: center; }
+    .cal-wday { font-size: 10.5px; font-weight: 800; padding: 2px 0; color: #e2d5c1; }
     .cal-wday.sun { color: #fca5a5; }
     .cal-wday.sat { color: #93c5fd; }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-    }
-
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
     .cal-cell {
       background-color: var(--parchment-card);
       border: 1px solid rgba(212, 175, 55, 0.45);
@@ -889,55 +715,20 @@
       overflow: hidden;
       font-family: inherit;
     }
-
-    .cal-cell.other-month {
-      background-color: #e6dccb;
-      opacity: 0.56;
-    }
-
-    .cal-cell.is-today {
-      border: 2px solid var(--gold-bright);
-      background-color: #fffbeb;
-    }
-
+    .cal-cell.other-month { background-color: #e6dccb; opacity: 0.56; }
+    .cal-cell.is-today { border: 2px solid var(--gold-bright); background-color: #fffbeb; }
     .cal-cell.is-selected {
       background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
       border: 2px solid var(--gold-pale);
       opacity: 1;
     }
-
-    .cal-cell-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2px;
-      margin-bottom: 2px;
-    }
-
-    .cal-day-num {
-      font-size: 11px;
-      font-weight: 900;
-      line-height: 1.1;
-      color: var(--ink-dark);
-    }
-
+    .cal-cell-top { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; margin-bottom: 2px; }
+    .cal-day-num { font-size: 11px; font-weight: 900; line-height: 1.1; color: var(--ink-dark); }
     .cal-cell.sun .cal-day-num { color: #b91c1c; }
     .cal-cell.sat .cal-day-num { color: #1d4ed8; }
     .cal-cell.is-selected .cal-day-num { color: #ffffff; }
-
-    .cal-dots {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .cal-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
+    .cal-dots { display: flex; align-items: center; gap: 2px; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
     .cal-dot.cat-work { background-color: #dc2626; }
     .cal-dot.cat-private { background-color: #7c3aed; }
     .cal-dot.cat-health { background-color: #059669; }
@@ -948,7 +739,6 @@
     .cal-dot.cat-other { background-color: #475569; }
     .cal-dot.is-done { background-color: #a8a29e; }
     .cal-cell.is-selected .cal-dot { background-color: var(--gold-pale); }
-
     .cal-mini-preview {
       font-size: 8.5px;
       font-weight: 800;
@@ -961,37 +751,11 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
-    .cal-mini-preview.is-done {
-      color: #78716c;
-      text-decoration: line-through;
-    }
-
-    .cal-cell.is-selected .cal-mini-preview {
-      background-color: rgba(23, 10, 40, 0.35);
-      color: #fcf8f0;
-    }
-
-    .cal-more-badge {
-      font-size: 8px;
-      font-weight: 800;
-      color: var(--crimson-main);
-      padding: 1px 2px 0;
-      line-height: 1;
-    }
-
-    .cal-cell.is-selected .cal-more-badge {
-      color: var(--gold-pale);
-    }
-
-    /* カレンダー下部の選択日予定パネル */
-    .cal-selected-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-top: 2px;
-    }
-
+    .cal-mini-preview.is-done { color: #78716c; text-decoration: line-through; }
+    .cal-cell.is-selected .cal-mini-preview { background-color: rgba(23, 10, 40, 0.35); color: #fcf8f0; }
+    .cal-more-badge { font-size: 8px; font-weight: 800; color: var(--crimson-main); padding: 1px 2px 0; line-height: 1; }
+    .cal-cell.is-selected .cal-more-badge { color: var(--gold-pale); }
+    .cal-selected-panel { display: flex; flex-direction: column; gap: 9px; margin-top: 2px; }
     .cal-selected-header {
       display: flex;
       align-items: center;
@@ -1002,13 +766,7 @@
       border-radius: 10px;
       gap: 8px;
     }
-
-    .cal-selected-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--ink-dark);
-    }
-
+    .cal-selected-title { font-size: 13px; font-weight: 800; color: var(--ink-dark); }
     .cal-selected-add-btn {
       background: linear-gradient(90deg, #dc2626 0%, #24113d 100%);
       border: 1px solid var(--gold-main);
@@ -1023,7 +781,169 @@
       flex-shrink: 0;
     }
 
-    /* 空状態カード */
+    /* ==================== 5. 家計簿タブ専用UI ==================== */
+    .kb-royal-card {
+      background: linear-gradient(165deg, #1b0c2e 0%, #2c144a 58%, #3c1b61 100%);
+      border: 1.5px solid var(--gold-main);
+      border-radius: 18px;
+      padding: 13px 13px 12px;
+      box-shadow: 0 6px 18px rgba(23, 10, 40, 0.28);
+      color: #fcf8f0;
+    }
+
+    .kb-balance-hero {
+      background: rgba(15, 6, 26, 0.52);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kb-balance-label { font-size: 10.5px; font-weight: 700; color: #dfd2ee; letter-spacing: 0.03em; }
+    .kb-balance-value { font-size: 24px; font-weight: 900; color: var(--gold-bright); letter-spacing: -0.02em; line-height: 1.2; margin-top: 2px; }
+    .kb-balance-value.is-neg { color: #fca5a5; }
+    .kb-balance-sub { font-size: 10px; color: #c7b4dc; margin-top: 2px; }
+
+    .btn-kb-setbal {
+      background-color: #170a28;
+      border: 1px solid rgba(212, 175, 55, 0.72);
+      color: var(--gold-pale);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .kb-month-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .kb-kpi-mini {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 11px;
+      padding: 8px 6px;
+      text-align: center;
+      min-width: 0;
+    }
+    .kb-kpi-mini-label { font-size: 9.5px; font-weight: 700; color: #d8c7ea; margin-bottom: 3px; }
+    .kb-kpi-mini-val { font-size: 12.5px; font-weight: 900; line-height: 1.15; word-break: break-all; }
+    .kb-inc-color { color: #6ee7b7; }
+    .kb-exp-color { color: #fca5a5; }
+    .kb-net-pos { color: var(--gold-pale); }
+    .kb-net-neg { color: #fb7185; }
+
+    .kb-toolbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .kb-tool-btn {
+      background-color: var(--parchment-card);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      color: var(--bg-mid);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(23, 10, 40, 0.06);
+      white-space: nowrap;
+    }
+
+    .kb-section-card {
+      background-color: var(--parchment-card);
+      border: 1px solid rgba(212, 175, 55, 0.62);
+      border-radius: 16px;
+      padding: 12px 13px;
+      box-shadow: 0 3px 10px rgba(23, 10, 40, 0.07);
+    }
+
+    .kb-section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      gap: 8px;
+    }
+
+    .kb-section-title { font-size: 13px; font-weight: 800; color: var(--ink-dark); display: flex; align-items: center; gap: 5px; }
+    .kb-section-total { font-size: 12.5px; font-weight: 900; }
+
+    .kb-breakdown-list { display: flex; flex-direction: column; gap: 7px; }
+    .kb-bd-row {
+      background-color: #f6efe2;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+    .kb-bd-row.is-filtered { border-color: var(--crimson-bright); background-color: #fef2f2; box-shadow: 0 0 0 1px var(--crimson-bright); }
+    .kb-bd-row.is-inc.is-filtered { border-color: var(--emerald-main); background-color: #ecfdf5; box-shadow: 0 0 0 1px var(--emerald-main); }
+    .kb-bd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; color: var(--ink-dark); margin-bottom: 5px; }
+    .kb-bd-meta { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .kb-bd-pct { font-size: 10px; font-weight: 700; color: var(--ink-sub); }
+    .kb-bar-track { width: 100%; height: 7px; background-color: #e4d8c3; border-radius: 999px; overflow: hidden; }
+    .kb-bar-fill { height: 100%; border-radius: 999px; }
+    .kb-bar-fill.exp { background: linear-gradient(90deg, #dc2626 0%, #991b1b 100%); }
+    .kb-bar-fill.inc { background: linear-gradient(90deg, #10b981 0%, #047857 100%); }
+
+    .kb-empty-inline { text-align: center; font-size: 11.5px; font-weight: 600; color: #7c6f89; padding: 8px 4px; }
+    .kb-filter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+    .kb-filter-pill {
+      background-color: #efe7d8;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .kb-filter-pill.active { background-color: var(--bg-mid); border-color: var(--gold-main); color: var(--gold-pale); }
+    .kb-filter-pill.active-cat { background-color: var(--crimson-main); border-color: var(--gold-main); color: #ffffff; }
+
+    .kb-entry-list { display: flex; flex-direction: column; gap: 7px; }
+    .kb-entry-row {
+      background-color: #f9f4eb;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-left-width: 4px;
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+    }
+    .kb-entry-row.exp { border-left-color: var(--crimson-bright); }
+    .kb-entry-row.inc { border-left-color: var(--emerald-main); }
+    .kb-entry-left { min-width: 0; flex: 1; }
+    .kb-entry-top { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 2px; }
+    .kb-entry-date { font-size: 10.5px; font-weight: 800; color: var(--ink-sub); }
+    .kb-entry-cat { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 6px; }
+    .kb-entry-cat.exp { background-color: #fee2e2; color: #991b1b; }
+    .kb-entry-cat.inc { background-color: #d1fae5; color: #065f46; }
+    .kb-entry-memo { font-size: 12px; font-weight: 700; color: var(--ink-dark); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
+    .kb-entry-amount { font-size: 14.5px; font-weight: 900; white-space: nowrap; flex-shrink: 0; }
+    .kb-entry-amount.exp { color: var(--crimson-main); }
+    .kb-entry-amount.inc { color: var(--emerald-dark); }
+
     .empty-card {
       background-color: var(--parchment-card);
       border: 1.5px dashed rgba(212, 175, 55, 0.7);
@@ -1032,25 +952,9 @@
       text-align: center;
       margin-top: 6px;
     }
-
-    .empty-emblem {
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    .empty-title {
-      margin: 0 0 6px;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink-dark);
-    }
-
-    .empty-desc {
-      margin: 0;
-      font-size: 12px;
-      line-height: 1.5;
-      color: var(--ink-sub);
-    }
+    .empty-emblem { font-size: 28px; margin-bottom: 8px; }
+    .empty-title { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--ink-dark); }
+    .empty-desc { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink-sub); }
 
     /* ==================== ボトムフローティング追加ボタン ==================== */
     .bottom-fab-bar {
@@ -1087,6 +991,10 @@
       box-shadow: 0 5px 14px rgba(36, 17, 61, 0.28);
     }
 
+    .btn-fab-add.kakeibo-mode {
+      background: linear-gradient(90deg, #2d1447 0%, #4c1d95 55%, #b45309 100%);
+    }
+
     /* ==================== トースト通知 ==================== */
     .toast-wrapper {
       position: fixed;
@@ -1095,18 +1003,13 @@
       transform: translateX(-50%);
       width: 90%;
       max-width: 440px;
-      z-index: 60;
+      z-index: 80;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.2s ease, visibility 0.2s ease;
     }
-
-    .toast-wrapper.show {
-      opacity: 1;
-      visibility: visible;
-    }
-
+    .toast-wrapper.show { opacity: 1; visibility: visible; }
     .toast-box {
       background-color: #170a28;
       color: #fcf8f0;
@@ -1118,31 +1021,12 @@
       align-items: center;
       gap: 9px;
     }
+    .toast-text { margin: 0; font-size: 12.5px; font-weight: 700; line-height: 1.4; }
 
-    .toast-text {
-      margin: 0;
-      font-size: 12.5px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-
-    /* ==================== 5. ボトムシートモーダル ==================== */
-    .modal-root {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-    }
-
-    .modal-root.hidden {
-      display: none;
-    }
-
-    .modal-backdrop {
-      position: absolute;
-      inset: 0;
-      background-color: rgba(23, 10, 40, 0.78);
-    }
-
+    /* ==================== 6. ボトムシートモーダル共通 ==================== */
+    .modal-root { position: fixed; inset: 0; z-index: 50; }
+    .modal-root.hidden { display: none; }
+    .modal-backdrop { position: absolute; inset: 0; background-color: rgba(23, 10, 40, 0.78); }
     .modal-sheet {
       position: absolute;
       bottom: 0;
@@ -1160,32 +1044,9 @@
       padding: 16px 18px 28px;
       box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
     }
-
-    .modal-handle {
-      width: 44px;
-      height: 5px;
-      background-color: rgba(212, 175, 55, 0.6);
-      border-radius: 999px;
-      margin: 0 auto 14px;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink-dark);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .modal-handle { width: 44px; height: 5px; background-color: rgba(212, 175, 55, 0.6); border-radius: 999px; margin: 0 auto 14px; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .modal-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink-dark); display: flex; align-items: center; gap: 6px; }
     .btn-modal-close {
       background-color: #ebe0ce;
       border: 1px solid rgba(212, 175, 55, 0.55);
@@ -1201,25 +1062,24 @@
       justify-content: center;
     }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 800;
+    .form-group { margin-bottom: 13px; }
+    .form-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .form-label { display: block; font-size: 12px; font-weight: 800; color: var(--bg-mid); margin-bottom: 6px; }
+    .form-label-row .form-label { margin-bottom: 0; }
+    .btn-inline-link {
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      background-color: #fff8eb;
       color: var(--bg-mid);
-      margin-bottom: 6px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      cursor: pointer;
     }
 
-    .quick-date-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-bottom: 8px;
-    }
-
+    .quick-date-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 8px; }
+    .quick-date-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 8px; }
     .qdate-btn {
       padding: 9px 6px;
       border-radius: 11px;
@@ -1231,12 +1091,7 @@
       font-weight: 800;
       cursor: pointer;
     }
-
-    .qdate-btn.active {
-      background-color: var(--crimson-bright);
-      border-color: var(--crimson-bright);
-      color: #ffffff;
-    }
+    .qdate-btn.active { background-color: var(--crimson-bright); border-color: var(--crimson-bright); color: #ffffff; }
 
     .date-picker-row {
       display: flex;
@@ -1247,28 +1102,12 @@
       border-radius: 11px;
       padding: 8px 12px;
     }
-
-    .date-picker-row span {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--bg-mid);
-      flex-shrink: 0;
-    }
-
-    .date-picker-row input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-dark);
-      outline: none;
-    }
+    .date-picker-row span { font-size: 11.5px; font-weight: 800; color: var(--bg-mid); flex-shrink: 0; }
+    .date-picker-row input { width: 100%; border: none; background: transparent; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--ink-dark); outline: none; }
 
     .text-input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 13px;
       background-color: var(--parchment-card);
       border: 1px solid rgba(212, 175, 55, 0.7);
       border-radius: 13px;
@@ -1278,21 +1117,44 @@
       color: var(--ink-dark);
       outline: none;
     }
+    .text-input:focus { border-color: var(--crimson-bright); }
 
-    .text-input:focus {
-      border-color: var(--crimson-bright);
+    .kb-type-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 13px; }
+    .kb-type-btn {
+      padding: 11px 8px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      background-color: var(--parchment-card);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
     }
+    .kb-type-btn.active-exp { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); border-color: var(--gold-main); color: #ffffff; }
+    .kb-type-btn.active-inc { background: linear-gradient(135deg, #059669 0%, #047857 100%); border-color: var(--gold-main); color: #ffffff; }
 
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
+    .kb-amount-wrap { position: relative; display: flex; align-items: center; }
+    .kb-amount-wrap .text-input { padding-right: 34px; font-size: 20px; font-weight: 900; }
+    .kb-yen-suffix { position: absolute; right: 13px; font-size: 14px; font-weight: 800; color: var(--ink-sub); pointer-events: none; }
+    .kb-quick-amt-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .kb-amt-chip {
+      flex: 1;
+      min-width: 50px;
+      background-color: #ebe0ce;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
     }
+    .kb-amt-chip.clear-chip { flex: 0 0 auto; background-color: #fee2e2; border-color: #fca5a5; color: #991b1b; padding: 6px 9px; }
 
-    .cat-option input {
-      display: none;
-    }
-
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .cat-option input { display: none; }
     .cat-option-box {
       padding: 10px 8px;
       border-radius: 11px;
@@ -1304,61 +1166,60 @@
       color: var(--ink-dark);
       cursor: pointer;
     }
+    .cat-option input:checked + .cat-option-box.opt-work { background-color: #dc2626; border-color: #dc2626; color: #ffffff; }
+    .cat-option input:checked + .cat-option-box.opt-private { background-color: #7c3aed; border-color: #7c3aed; color: #ffffff; }
+    .cat-option input:checked + .cat-option-box.opt-health { background-color: #059669; border-color: #059669; color: #ffffff; }
+    .cat-option input:checked + .cat-option-box.opt-errand { background-color: #2d1447; border-color: #2d1447; color: #ffffff; }
+    .cat-option input:checked + .cat-option-box.opt-hobby { background-color: #d97706; border-color: #d97706; color: #ffffff; }
+    .cat-option input:checked + .cat-option-box.opt-urgent { background-color: #be123c; border-color: #be123c; color: #ffffff; }
+    .cat-option input:checked + .cat-option-box.opt-kb-exp { background-color: #b91c1c; border-color: #b91c1c; color: #ffffff; }
+    .cat-option input:checked + .cat-option-box.opt-kb-inc { background-color: #047857; border-color: #047857; color: #ffffff; }
 
-    .cat-option input:checked + .cat-option-box.opt-work {
-      background-color: #dc2626;
-      border-color: #dc2626;
-      color: #ffffff;
-    }
-
-    .cat-option input:checked + .cat-option-box.opt-private {
-      background-color: #7c3aed;
-      border-color: #7c3aed;
-      color: #ffffff;
-    }
-
-    .cat-option input:checked + .cat-option-box.opt-health {
-      background-color: #059669;
-      border-color: #059669;
-      color: #ffffff;
-    }
-
-    .cat-option input:checked + .cat-option-box.opt-errand {
-      background-color: #2d1447;
-      border-color: #2d1447;
-      color: #ffffff;
-    }
-
-    .cat-option input:checked + .cat-option-box.opt-hobby {
-      background-color: #d97706;
-      border-color: #d97706;
-      color: #ffffff;
-    }
-
-    .cat-option input:checked + .cat-option-box.opt-urgent {
-      background-color: #be123c;
-      border-color: #be123c;
-      color: #ffffff;
-    }
-
-    .cat-option input:checked + .cat-option-box.opt-home {
-      background-color: #d97706;
-      border-color: #d97706;
-      color: #ffffff;
-    }
-
-    .cat-option input:checked + .cat-option-box.opt-other {
-      background-color: #334155;
-      border-color: #334155;
-      color: #ffffff;
-    }
-
-    .modal-footer-actions {
+    .kb-emoji-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 8px; }
+    .kb-emoji-btn { background-color: var(--parchment-card); border: 1px solid rgba(212, 175, 55, 0.55); border-radius: 8px; padding: 6px 0; font-size: 16px; cursor: pointer; }
+    .kb-emoji-btn.active { background-color: var(--bg-mid); border-color: var(--gold-bright); }
+    .kb-cat-manage-row { display: flex; gap: 6px; margin-bottom: 12px; }
+    .kb-cat-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; }
+    .kb-cat-item {
       display: flex;
-      gap: 8px;
-      margin-top: 6px;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--parchment-card);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .btn-cat-del {
+      background-color: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .btn-cat-del.confirming { background-color: #dc2626; border-color: #dc2626; color: #ffffff; }
+
+    .kb-backup-box { background-color: #efe7d8; border: 1px dashed rgba(212, 175, 55, 0.8); border-radius: 13px; padding: 11px; margin-top: 14px; }
+    .kb-backup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 8px; }
+    .btn-backup {
+      background-color: var(--parchment-card);
+      border: 1px solid rgba(212, 175, 55, 0.8);
+      color: var(--bg-mid);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 9px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
     }
 
+    .modal-footer-actions { display: flex; gap: 8px; margin-top: 6px; }
     .btn-delete-task {
       flex: 0 0 auto;
       background-color: #fef2f2;
@@ -1371,11 +1232,7 @@
       font-weight: 800;
       cursor: pointer;
     }
-
-    .btn-delete-task.hidden {
-      display: none;
-    }
-
+    .btn-delete-task.hidden { display: none; }
     .btn-submit-task {
       flex: 1;
       background: linear-gradient(90deg, #dc2626 0%, #24113d 100%);
@@ -1390,6 +1247,7 @@
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(36, 17, 61, 0.25);
     }
+    .btn-submit-task.inc-theme { background: linear-gradient(90deg, #059669 0%, #065f46 100%); }
   </style>
 </head>
 <body>
@@ -1398,7 +1256,6 @@
 
     <!-- ==================== 1. バビルス生徒会長室ヘッダー ==================== -->
     <header class="ameri-header">
-      <!-- 静止背景魔法陣SVG -->
       <svg class="magic-circle-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="100" cy="100" r="92" stroke="#d4af37" stroke-width="1.5"/>
         <circle cx="100" cy="100" r="82" stroke="#d4af37" stroke-width="0.8" stroke-dasharray="4 4"/>
@@ -1412,10 +1269,8 @@
         <polygon points="50,8 88,74 12,74" stroke="#d4af37" stroke-width="1"/>
       </svg>
 
-      <!-- 上段ブランドバー -->
       <div class="header-top-row">
         <div class="council-brand">
-          <!-- バビルス生徒会エンブレム（コウモリ翼・王冠・盾） -->
           <svg width="24" height="24" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 34C14 26 4 27 2 35C7 34 11 36 12 40C15 38 19 39 22 42" fill="#d4af37" fill-opacity="0.88"/>
             <path d="M42 34C50 26 60 27 62 35C57 34 53 36 52 40C49 38 45 39 42 42" fill="#d4af37" fill-opacity="0.88"/>
@@ -1429,7 +1284,6 @@
         <span id="time-greeting-pill" class="greeting-pill">生徒会長室</span>
       </div>
 
-      <!-- アメリ肖像（4種モーション搭載）＆吹き出し -->
       <div class="ameri-stage">
         <div class="portrait-col">
           <button type="button" id="portrait-tap-btn" class="portrait-btn" aria-label="生徒会長アメリと触れ合う">
@@ -1437,10 +1291,7 @@
               <div class="portrait-inner">
                 <div id="avatar-react-layer" class="avatar-react-layer">
                   <div class="avatar-breathe-layer">
-                    <!-- ユーザーアップロード画像表示枠 -->
                     <img id="ameri-custom-img" src="" alt="生徒会長アメリ" style="display:none;">
-
-                    <!-- デフォルトSVG：鮮やかな赤髪・生徒会長ティアラ・胸元の白薔薇 -->
                     <svg id="ameri-default-svg" width="100%" height="100%" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <defs>
                         <linearGradient id="ameriCrimsonHair" x1="20" y1="10" x2="100" y2="115" gradientUnits="userSpaceOnUse">
@@ -1458,66 +1309,44 @@
                           <stop offset="100%" stop-color="#fef08a"/>
                         </linearGradient>
                       </defs>
-
-                      <!-- 後ろ髪（ゆったり揺れる） -->
                       <g id="ameri-back-hair">
                         <path d="M22 52C14 74 12 98 17 119H103C108 98 106 74 98 52C94 28 80 16 60 16C40 16 26 28 22 52Z" fill="url(#ameriCrimsonHair)"/>
                         <path d="M31 44C26 64 25 86 28 114" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
                         <path d="M89 44C94 64 95 86 92 114" stroke="#fda4af" stroke-width="2" stroke-linecap="round" stroke-opacity="0.45"/>
                       </g>
-
-                      <!-- 生徒会長マント＆白い制服襟 -->
                       <path d="M18 119L33 88L60 99L87 88L102 119H18Z" fill="#24113d" stroke="#d4af37" stroke-width="1.6"/>
                       <path d="M35 88L60 106L85 88L76 83L60 95L44 83Z" fill="#fcf8f0" stroke="#d4af37" stroke-width="1"/>
-
-                      <!-- 胸元の純白の薔薇コサージュ -->
                       <g transform="translate(60, 105)">
                         <circle cx="0" cy="0" r="6.5" fill="#ffffff" stroke="#d4af37" stroke-width="1.1"/>
                         <path d="M-3.5 -1C-2 -3.5 2 -3.5 3.5 -1C2.5 1.5 -2.5 1.5 -3.5 -1Z" stroke="#cbd5e1" stroke-width="1"/>
                         <circle cx="0" cy="0" r="1.8" fill="#fde68a"/>
                       </g>
-
-                      <!-- 首・輪郭 -->
                       <rect x="53.5" y="75" width="13" height="15" rx="5" fill="#ffe6d5"/>
                       <path d="M39 48C39 36 48 28 60 28C72 28 81 36 81 48V60C81 72 71 80 60 80C49 80 39 72 39 60V48Z" fill="#ffeedf"/>
-
-                      <!-- 魔族の尖り耳 -->
                       <path d="M39 56L24 51L35 66Z" fill="#ffeedf" stroke="#d97706" stroke-width="1"/>
                       <path d="M81 56L96 51L85 66Z" fill="#ffeedf" stroke="#d97706" stroke-width="1"/>
-
-                      <!-- 気迫と優しさのある眉 -->
                       <path d="M43 48.5C46.5 46.8 50.5 47.4 53.5 49.5" stroke="#881337" stroke-width="1.9" stroke-linecap="round"/>
                       <path d="M77 48.5C73.5 46.8 69.5 47.4 66.5 49.5" stroke="#881337" stroke-width="1.9" stroke-linecap="round"/>
-
-                      <!-- 琥珀色の瞳（自然なまばたき） -->
                       <g id="ameri-eyes">
                         <ellipse cx="48.5" cy="56" rx="5.2" ry="5.6" fill="#ffffff"/>
                         <ellipse cx="48.8" cy="56.3" rx="4.0" ry="4.4" fill="url(#amberIris)"/>
                         <circle cx="48.8" cy="56.5" r="2.0" fill="#451a03"/>
                         <circle cx="47.1" cy="54.2" r="1.6" fill="#ffffff"/>
                         <path d="M42.5 54C45 50.5 52 50.5 54.5 54" stroke="#881337" stroke-width="2.1" stroke-linecap="round"/>
-
                         <ellipse cx="71.5" cy="56" rx="5.2" ry="5.6" fill="#ffffff"/>
                         <ellipse cx="71.2" cy="56.3" rx="4.0" ry="4.4" fill="url(#amberIris)"/>
                         <circle cx="71.2" cy="56.5" r="2.0" fill="#451a03"/>
                         <circle cx="69.5" cy="54.2" r="1.6" fill="#ffffff"/>
                         <path d="M65.5 54C68 50.5 75 50.5 77.5 54" stroke="#881337" stroke-width="2.1" stroke-linecap="round"/>
                       </g>
-
-                      <!-- 凛々しく温かな口元 -->
                       <path d="M55.5 69.5C58 72 62 72 64.5 69.5" stroke="#be123c" stroke-width="1.9" stroke-linecap="round"/>
-
-                      <!-- 前髪＆生徒会長ティアラ -->
                       <path d="M36 48C37 31 47 22 60 22C73 22 83 31 84 48C81 40 77 37 73 45C70 37 65 36 60 47C55 36 50 37 47 45C43 37 39 40 36 48Z" fill="url(#ameriCrimsonHair)"/>
                       <path d="M41 35C47 31 53 31 58 34M62 34C67 31 73 31 79 35" stroke="url(#ameriHairHighlight)" stroke-width="3.0" stroke-linecap="round" stroke-opacity="0.72"/>
-                      <!-- 頭頂部の特徴的な尖り耳風ヘア＆ゴールドティアラ -->
                       <path d="M36 28L28 11L46 21Z" fill="#dc2626" stroke="#f59e0b" stroke-width="1.2"/>
                       <path d="M84 28L92 11L74 21Z" fill="#dc2626" stroke="#f59e0b" stroke-width="1.2"/>
                       <path d="M46 23L53 15L60 20L67 15L74 23H46Z" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
                       <circle cx="60" cy="19.5" r="2" fill="#dc2626"/>
                     </svg>
-
-                    <!-- ④ 触れ合い・完了共通の黄金星キラキラオーバーレイ（チーク赤らみなし） -->
                     <svg id="avatar-sparkle-overlay" class="avatar-sparkle-overlay" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M16 18L18 23L23 25L18 27L16 32L14 27L9 25L14 23Z" fill="#fde68a"/>
                       <path d="M84 16L86 21L91 23L86 25L84 30L82 25L77 23L82 21Z" fill="#fde68a"/>
@@ -1553,37 +1382,41 @@
       </div>
     </header>
 
-    <!-- ==================== 2. スリム1行セグメントナビゲーション ==================== -->
+    <!-- ==================== 2. スリム5分割ナビゲーション ==================== -->
     <nav class="sticky-nav">
       <div class="segment-bar" role="tablist">
         <button type="button" id="tab-today" data-filter="today" class="seg-tab active">
-          <span id="label-today">今日</span>
-          <span id="badge-today" class="seg-badge">0</span>
+          <span id="date-today" class="seg-tab-top tabular-nums">--/--</span>
+          <span class="seg-tab-bottom"><span>今日</span><span id="badge-today" class="seg-badge">0</span></span>
         </button>
         <button type="button" id="tab-tomorrow" data-filter="tomorrow" class="seg-tab">
-          <span id="label-tomorrow">明日</span>
-          <span id="badge-tomorrow" class="seg-badge">0</span>
+          <span id="date-tomorrow" class="seg-tab-top tabular-nums">--/--</span>
+          <span class="seg-tab-bottom"><span>明日</span><span id="badge-tomorrow" class="seg-badge">0</span></span>
         </button>
         <button type="button" id="tab-dayafter" data-filter="dayafter" class="seg-tab">
-          <span id="label-dayafter">明後日</span>
-          <span id="badge-dayafter" class="seg-badge">0</span>
+          <span id="date-dayafter" class="seg-tab-top tabular-nums">--/--</span>
+          <span class="seg-tab-bottom"><span>明後日</span><span id="badge-dayafter" class="seg-badge">0</span></span>
         </button>
-        <button type="button" id="tab-all" data-filter="all" class="seg-tab tab-overview">
-          <span>📅 一覧</span>
-          <span id="badge-all" class="seg-badge">0</span>
+        <button type="button" id="tab-all" data-filter="all" class="seg-tab">
+          <span class="seg-tab-top">📅</span>
+          <span class="seg-tab-bottom"><span>一覧</span><span id="badge-all" class="seg-badge">0</span></span>
+        </button>
+        <button type="button" id="tab-kakeibo" data-filter="kakeibo" class="seg-tab tab-kakeibo">
+          <span class="seg-tab-top">💰</span>
+          <span class="seg-tab-bottom"><span>家計簿</span></span>
         </button>
       </div>
 
       <div class="sub-summary-bar">
         <div class="summary-title-wrap">
-          <span class="summary-dot"></span>
+          <span id="summary-dot" class="summary-dot"></span>
           <h1 id="view-main-date" class="summary-title font-serif-jp">本日の予定</h1>
         </div>
         <button type="button" id="btn-clear-done" class="btn-clear-done hidden">達成済みを整理</button>
       </div>
     </nav>
 
-    <!-- ==================== 3. メインタスク一覧 ==================== -->
+    <!-- ==================== 3. メイン表示エリア ==================== -->
     <main id="task-container" class="task-list-area"></main>
 
     <!-- ==================== トースト通知 ==================== -->
@@ -1596,30 +1429,26 @@
 
     <!-- ==================== 4. ボトムフローティング追加ボタン ==================== -->
     <div class="bottom-fab-bar">
-      <button type="button" id="btn-add-task" class="btn-fab-add font-serif-jp">
-        <span style="font-size:18px;color:#fde68a;">＋</span>
-        <span>予定を記す</span>
+      <button type="button" id="btn-fab-main" class="btn-fab-add font-serif-jp">
+        <span id="fab-icon" style="font-size:18px;color:#fde68a;">＋</span>
+        <span id="fab-label">予定を記す</span>
       </button>
     </div>
 
     <!-- ==================== 5. 予定登録・編集・削除モーダル ==================== -->
     <div id="task-modal" class="modal-root hidden">
-      <div id="modal-backdrop" class="modal-backdrop"></div>
-
+      <div id="modal-backdrop" class="modal-backdrop" data-close-modal="task-modal"></div>
       <div class="modal-sheet">
         <div class="modal-handle"></div>
-
         <div class="modal-header">
           <h2 id="modal-title" class="modal-title font-serif-jp">
             <span style="color:#dc2626;">♛</span>
             <span>新たな予定を記す</span>
           </h2>
-          <button type="button" id="modal-close" class="btn-modal-close" aria-label="閉じる">✕</button>
+          <button type="button" id="modal-close" class="btn-modal-close" data-close-modal="task-modal" aria-label="閉じる">✕</button>
         </div>
-
         <form id="task-form">
           <input type="hidden" id="edit-task-id" value="">
-
           <div class="form-group">
             <label class="form-label">いつ行うか</label>
             <div class="quick-date-grid">
@@ -1632,12 +1461,10 @@
               <input type="date" id="task-date-input" required>
             </div>
           </div>
-
           <div class="form-group">
             <label for="task-title-input" class="form-label">やること</label>
             <input type="text" id="task-title-input" class="text-input" required placeholder="例：書類の整理、スーパーで買い物...">
           </div>
-
           <div class="form-group">
             <label class="form-label">カテゴリー</label>
             <div class="cat-grid">
@@ -1667,17 +1494,160 @@
               </label>
             </div>
           </div>
-
           <div class="form-group">
             <label for="task-memo-input" class="form-label">一言メモ（任意）</label>
             <input type="text" id="task-memo-input" class="text-input" style="font-size:12.5px;font-weight:500;padding:10px 12px;" placeholder="時間や持ち物など、気楽に書き留めなさい">
           </div>
-
           <div class="modal-footer-actions">
             <button type="button" id="modal-delete" class="btn-delete-task hidden">削除</button>
             <button type="submit" id="modal-save" class="btn-submit-task font-serif-jp">この予定を決定する</button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- ==================== 6. 家計簿 記帳・編集モーダル ==================== -->
+    <div id="kakeibo-modal" class="modal-root hidden">
+      <div class="modal-backdrop" data-close-modal="kakeibo-modal"></div>
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <h2 id="kb-modal-title" class="modal-title font-serif-jp">
+            <span style="color:#d4af37;">💰</span>
+            <span>収支を記帳する</span>
+          </h2>
+          <button type="button" class="btn-modal-close" data-close-modal="kakeibo-modal" aria-label="閉じる">✕</button>
+        </div>
+
+        <form id="kb-entry-form">
+          <input type="hidden" id="kb-edit-id" value="">
+
+          <div class="kb-type-switch">
+            <button type="button" id="kb-type-exp-btn" class="kb-type-btn active-exp">📉 使った（支出）</button>
+            <button type="button" id="kb-type-inc-btn" class="kb-type-btn">📈 増えた（収入）</button>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">日付</label>
+            <div class="quick-date-grid-2">
+              <button type="button" id="kb-qdate-0" class="qdate-btn">今日</button>
+              <button type="button" id="kb-qdate-1" class="qdate-btn">昨日</button>
+            </div>
+            <div class="date-picker-row">
+              <span>日付指定:</span>
+              <input type="date" id="kb-date-input" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="kb-amount-input" class="form-label">金額（円）</label>
+            <div class="kb-amount-wrap">
+              <input type="number" id="kb-amount-input" class="text-input tabular-nums" inputmode="numeric" min="1" step="1" required placeholder="0">
+              <span class="kb-yen-suffix">円</span>
+            </div>
+            <div class="kb-quick-amt-row">
+              <button type="button" class="kb-amt-chip tabular-nums" data-amt-add="100">+100</button>
+              <button type="button" class="kb-amt-chip tabular-nums" data-amt-add="500">+500</button>
+              <button type="button" class="kb-amt-chip tabular-nums" data-amt-add="1000">+1,000</button>
+              <button type="button" class="kb-amt-chip tabular-nums" data-amt-add="5000">+5,000</button>
+              <button type="button" class="kb-amt-chip tabular-nums" data-amt-add="10000">+1万</button>
+              <button type="button" class="kb-amt-chip clear-chip" id="kb-amt-clear">0</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label">カテゴリ（何に / 何で）</label>
+              <button type="button" id="kb-open-cat-from-form" class="btn-inline-link">＋ カテゴリ増減</button>
+            </div>
+            <div id="kb-cat-radio-grid" class="cat-grid"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="kb-memo-input" class="form-label">メモ（任意）</label>
+            <input type="text" id="kb-memo-input" class="text-input" style="font-size:12.5px;font-weight:600;padding:10px 12px;" placeholder="例：スーパーで買い物、フリマ売上など">
+          </div>
+
+          <div class="modal-footer-actions">
+            <button type="button" id="kb-entry-delete" class="btn-delete-task hidden">削除</button>
+            <button type="submit" id="kb-entry-save" class="btn-submit-task font-serif-jp">この支出を記帳する</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== 7. カテゴリ自由増減モーダル ==================== -->
+    <div id="kakeibo-cat-modal" class="modal-root hidden">
+      <div class="modal-backdrop" data-close-modal="kakeibo-cat-modal"></div>
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <h2 class="modal-title font-serif-jp">
+            <span style="color:#d4af37;">🏷️</span>
+            <span>家計簿カテゴリ管理</span>
+          </h2>
+          <button type="button" class="btn-modal-close" data-close-modal="kakeibo-cat-modal" aria-label="閉じる">✕</button>
+        </div>
+
+        <div class="kb-type-switch">
+          <button type="button" id="kb-cat-tab-exp" class="kb-type-btn active-exp">📉 支出カテゴリ</button>
+          <button type="button" id="kb-cat-tab-inc" class="kb-type-btn">📈 収入カテゴリ</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">新しいカテゴリを追加</label>
+          <div id="kb-emoji-picker" class="kb-emoji-grid"></div>
+          <div class="kb-cat-manage-row">
+            <input type="text" id="kb-new-cat-name" class="text-input" style="padding:9px 11px;font-size:13px;" maxlength="16" placeholder="カテゴリ名（例：通信費、交通費）">
+            <button type="button" id="kb-add-cat-btn" class="btn-submit-task" style="flex:0 0 auto;padding:9px 15px;font-size:13px;">＋追加</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:4px;">
+          <label class="form-label">登録済み一覧（過去の記録は消えません）</label>
+          <div id="kb-cat-manage-list" class="kb-cat-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 8. 開始残高＆データバックアップモーダル ==================== -->
+    <div id="kakeibo-balance-modal" class="modal-root hidden">
+      <div class="modal-backdrop" data-close-modal="kakeibo-balance-modal"></div>
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <h2 class="modal-title font-serif-jp">
+            <span style="color:#d4af37;">♛</span>
+            <span>残高設定・データ管理</span>
+          </h2>
+          <button type="button" class="btn-modal-close" data-close-modal="kakeibo-balance-modal" aria-label="閉じる">✕</button>
+        </div>
+
+        <form id="kb-balance-form">
+          <div class="form-group">
+            <label for="kb-init-bal-input" class="form-label">開始残高（家計簿を付け始める前の合計額）</label>
+            <div class="kb-amount-wrap">
+              <input type="number" id="kb-init-bal-input" class="text-input tabular-nums" step="1" required placeholder="0">
+              <span class="kb-yen-suffix">円</span>
+            </div>
+            <p style="margin:6px 2px 0;font-size:11px;color:#4a3b5c;line-height:1.45;">
+              口座や財布にある現在の合計額を入れておくと、以後の収入・支出から「今の総残高」を自動計算します（マイナス額も入力可）。
+            </p>
+          </div>
+          <button type="submit" class="btn-submit-task font-serif-jp" style="width:100%;">開始残高を保存する</button>
+        </form>
+
+        <div class="kb-backup-box">
+          <div style="font-size:12px;font-weight:800;color:#2d1447;">💾 全体バックアップ・復元（JSON）</div>
+          <p style="margin:4px 0 0;font-size:11px;color:#4a3b5c;line-height:1.4;">
+            予定・家計簿・カテゴリ・開始残高をひとまとめにファイル保存・復元できます。
+          </p>
+          <div class="kb-backup-grid">
+            <button type="button" id="btn-export-json" class="btn-backup">📥 保存する</button>
+            <label for="import-json-input" class="btn-backup" style="display:flex;align-items:center;justify-content:center;">📤 復元する</label>
+            <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;">
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1687,9 +1657,13 @@
     (function () {
       "use strict";
 
+      /* 既存データの保存キーは一切変更しない（予定・アバター完全維持） */
       var STORAGE_KEYS = {
         TASKS: "ameri_babyls_planner_tasks_v5",
-        AVATAR: "ameri_babyls_planner_avatar_v5"
+        AVATAR: "ameri_babyls_planner_avatar_v5",
+        KB_ENTRIES: "ameri_babyls_planner_kakeibo_v1",
+        KB_CATS: "ameri_babyls_planner_kakeibo_cats_v1",
+        KB_SETTINGS: "ameri_babyls_planner_kakeibo_settings_v1"
       };
 
       var CATEGORIES = {
@@ -1703,9 +1677,33 @@
         other: { label: "📝 その他", cls: "cat-other" }
       };
 
-      /* 原作準拠・全100パターンのセリフ */
+      var DEFAULT_KB_CATS = {
+        expense: [
+          { id: "exp_food", name: "食費", icon: "🍽️" },
+          { id: "exp_daily", name: "日用品", icon: "🧴" },
+          { id: "exp_fixed", name: "固定費", icon: "🏠" },
+          { id: "exp_social", name: "外食・交際", icon: "🍻" },
+          { id: "exp_hobby", name: "趣味・娯楽", icon: "🎮" },
+          { id: "exp_work", name: "仕事・副業経費", icon: "🛠️" },
+          { id: "exp_other", name: "その他支出", icon: "📝" }
+        ],
+        income: [
+          { id: "inc_salary", name: "給与", icon: "💼" },
+          { id: "inc_side", name: "副業・フリマ", icon: "📦" },
+          { id: "inc_extra", name: "臨時収入", icon: "🪙" },
+          { id: "inc_invest", name: "投資・配当", icon: "📈" },
+          { id: "inc_other", name: "その他収入", icon: "✨" }
+        ]
+      };
+
+      var KB_EMOJI_CANDIDATES = [
+        "🍽️", "🛒", "🧴", "🏠", "📱", "💡", "🚃", "🚗",
+        "🍻", "☕", "🎮", "📚", "👕", "🏥", "🛠️", "📝",
+        "💼", "📦", "🪙", "📈", "🎁", "💰", "🏦", "✨"
+      ];
+
+      /* 原作準拠・全100パターン＋家計簿専用セリフ */
       var AMERI_LINES = {
-        /* 【早朝：4:00〜6:59】10個 */
         earlyMorning: [
           "うむ、随分と早い目覚めだな！規律正しい朝の始まりは、それだけで一日の勝利を約束するぞ！",
           "夜明け前の静寂の中で己の予定を見つめる……そのストイックな姿勢、生徒会長として高く評価しよう！",
@@ -1718,7 +1716,6 @@
           "目が覚めたばかりなら、まずは軽く肩を回して深呼吸しなさい。万全の体調こそが最強の武器である！",
           "静かな朝だ。誰にも邪魔されず、こうして君と一日の作戦を練る時間は……悪くないものだな！"
         ],
-        /* 【朝：7:00〜10:59】10個 */
         morning: [
           "うむ、良い朝だな！今日の予定はすでに整理してある。さあ、胸を張って一歩目を踏み出すのだ！",
           "朝食はきちんと摂ったか？空腹のまま戦場へ赴くなど生徒会長が許さんぞ！腹ごしらえも重要な任務だ！",
@@ -1731,7 +1728,6 @@
           "今日も君の隣で進捗を見守っているぞ。何かあればいつでもこの生徒会長を頼るがいい！",
           "さあ、新しい一日の幕開けだ！君の力なら、並んでいる予定など造作もなく制覇できるはずだ！"
         ],
-        /* 【昼：11:00〜14:59】10個 */
         noon: [
           "昼時だな！午前中の働き、見事であったぞ。ここらで一度腰を下ろし、栄養と休息を補給しなさい！",
           "昼食は何にするか決めたか？美味いものを食べて英気を養うのも、午後を勝ち抜くための立派な戦略だ！",
@@ -1744,7 +1740,6 @@
           "昼の休憩時間くらい、肩の力を抜いて私と語らうがいい。君の話を聞くのは、私にとっても楽しみなのだ！",
           "午後の予定も私がすべて把握している。慌てず騒がず、一つずつ確実に仕留めていこうぞ！"
         ],
-        /* 【夕方：15:00〜17:59】10個 */
         evening: [
           "黄昏時だな。今日ここまで積み上げてきた君の努力は、確かに形になっているぞ。あと一息だ！",
           "そろそろ疲れが溜まってくる頃合いだろう。一度大きく伸びをして、凝り固まった肩をほぐしなさい！",
@@ -1757,7 +1752,6 @@
           "外出しているなら、帰路の安全にも気を配りなさい。無事に帰宅するまでが本日の任務である！",
           "あと少しで一日の山場を越えられるな。最後まで気を抜かず、美しく締めくろうではないか！"
         ],
-        /* 【夜：18:00〜22:59】10個 */
         night: [
           "今日も一日、実によく頑張ったな！夜の帳が下りた今こそ、戦士の鎧を脱いで心を休める時間だ！",
           "夕食は済ませたか？一日の疲れを癒やすためにも、温かく栄養のあるものをしっかり食べるのだぞ！",
@@ -1770,7 +1764,6 @@
           "ふぅ……生徒会長の務めを終えた後のこの時間、君の穏やかな顔を見ると私の疲れまで吹き飛ぶようだ！",
           "さあ、今夜はもう仕事や雑事のスイッチを切りなさい！心地よい眠りにつく準備を始めるのだ！"
         ],
-        /* 【深夜：23:00〜3:59】10個 */
         lateNight: [
           "こら！もうこんな時間だぞ！夜更かしは健康にも美容にも大敵だ、今すぐ寝床へ向かいなさい！",
           "深夜まで起きて努力を続ける君の情熱は認める。だが、倒れてしまっては元も子もないのだぞ……！",
@@ -1783,7 +1776,6 @@
           "日付が変わる頃合いか。今日という一日に区切りをつけ、清々しい朝を迎えるために英気を養うのだ！",
           "まだ起きていたのか！……まったく、世話の焼ける奴だ。ほら、温かいものでも飲んで早く布団に入れ！"
         ],
-        /* 【触れ合いタップ時（肖像・吹き出しタップ）：20個】 */
         touch: [
           "なっ、急に顔を近づけるな！……い、いや、君の顔色を確認していただけだ！問題ない、至って健康そうだな！",
           "うむ！私に用があるならいつでも声をかけるがいい。生徒会長として、君の相談には真っ先に応じよう！",
@@ -1806,7 +1798,6 @@
           "君と過ごす時間は、生徒会長のどんな公務よりも私に活力を与えてくれる。……感謝しているぞ！",
           "さあ、気合を入れ直すぞ！君と私が力を合わせれば、今日という日に不可能の文字など存在しない！"
         ],
-        /* 【タスク完了時：10個】 */
         complete: [
           "見事だ！また一つ予定を完遂したな！君のその実行力、まさに生徒会長が認めるに足る器である！",
           "うむ、素晴らしい手際だ！目標を一つずつ確実に仕留めていくその姿勢、誇らしく思うぞ！",
@@ -1819,7 +1810,6 @@
           "ふふ、誇らしげな顔をしているな！その自信こそが、次の困難を打ち破る最大の原動力になるのだぞ！",
           "完遂したな！頑張った自分自身をしっかりと褒めてやりなさい。私からも改めて礼を言おう、見事であった！"
         ],
-        /* 【予定を新しく記した時（追加時）：5個】 */
         add: [
           "うむ、新たな予定を刻んだな！目標を明確に言語化することこそが、実現への第一歩である！",
           "その計画、確かに受け取ったぞ！君が描いた未来を現実に変えるため、私も全力で後押ししよう！",
@@ -1827,41 +1817,66 @@
           "新しい野心が予定帳に加わったな！よし、この計画を最高の結果で締めくくれるよう共に突き進もう！",
           "なるほど、そう動くつもりか！抜かりのない段取りだ、君のその先見の明には感心するばかりである！"
         ],
-        /* 【翌日へ送った時（「翌日へ ➔」を押した時）：5個】 */
         defer: [
           "うむ、賢明な判断だ！状況を見極めて戦略を練り直すのも、優れた指揮官に不可欠な資質である！",
           "明日の君に託すとしよう！無理をして質を落とすより、万全の状態で挑む方が遥かに価値があるからな！",
           "よし、潔く翌日へ回したな！今日はもう十分に頑張ったのだ、明日の朝にまたフレッシュな気持ちで挑めばよい！",
           "計画は縛られるものではなく、使いこなすものだ！明日の予定表にしっかりと引き継いでおいたぞ！",
           "柔軟な切り替え、見事である！今日休む勇気を持てる者こそが、明日さらなる飛躍を遂げるのだ！"
+        ],
+        kbOpen: [
+          "うむ、魔界金庫の帳簿確認だな！金の流れを数値で押さえることこそ、生活の規律を守る要であるぞ！",
+          "月ごとの収支と内訳はすべて整理してある。何に使い、何で増えたか、冷静に精査するのだ！",
+          "よし、財布の紐は緩んでいないか？今の残高を直視して、堅実な一手を選び取ろうではないか！"
+        ],
+        kbExpense: [
+          "支出を記録したな！使った額をごまかさず記帳するその誠実さ、実に見事であるぞ！",
+          "うむ、出費の記録を受け取った！これが未来へ繋がる投資か、単なる浪費か、あとで見返すのだぞ！",
+          "なるほど、ここに資金が動いたか。細かな支出こそ積み重なるもの、この習慣を大切に続けなさい！",
+          "よし、支出を反映して残高を更新したぞ！無理な我慢は不要だが、予算の感覚は常に保っておけ！",
+          "確かに記帳した！何にいくら使ったかが見えていれば、無駄を削ぎ落とすのは造作もないことだ！"
+        ],
+        kbIncome: [
+          "見事だ！新たな収入が金庫に加わったぞ！君の積み重ねた行動が確かな形になった証である！",
+          "うむ、資産が増えたな！嬉しい時ほど浮かれすぎず、この資金の使い道を冷静に計画しなさい！",
+          "おおっ、心強い入金ではないか！生徒会長として、君の奮闘を心から称賛しようぞ！",
+          "収入の記録を確認した！総残高が着実に伸びる様子は、見ていて実に清々しいものだな！",
+          "よし、立派な成果だ！増えた分をどう守り、どう活かすか、次の作戦も共に立てていこうではないか！"
         ]
       };
 
-      /* 重複防止Fisher-Yatesシャッフルデッキ */
       var dialogueDecks = {};
       var lastDrawnIndexByKey = {};
 
+      var now = new Date();
       var state = {
         tasks: [],
         currentFilter: "today",
         previousDayFilter: "today",
         avatarDataUrl: null,
-        calYear: new Date().getFullYear(),
-        calMonth: new Date().getMonth(),
+        calYear: now.getFullYear(),
+        calMonth: now.getMonth(),
         selectedCalDate: "",
         lastGreetingAt: 0,
-        touchBlendCounter: 0
+        touchBlendCounter: 0,
+        kbEntries: [],
+        kbCats: JSON.parse(JSON.stringify(DEFAULT_KB_CATS)),
+        kbSettings: { initialBalance: 0 },
+        kbYear: now.getFullYear(),
+        kbMonth: now.getMonth(),
+        kbListTypeFilter: "all",
+        kbListCatFilter: null,
+        kbFormType: "expense",
+        kbCatManageTab: "expense",
+        kbSelectedEmoji: "🏷️",
+        kbPendingDeleteCatId: null
       };
 
       var toastTimer = null;
       var reactTimer = null;
 
-      /* ==================== 安全な DOM 取得ヘルパー ==================== */
-      function byId(id) {
-        return document.getElementById(id);
-      }
+      function byId(id) { return document.getElementById(id); }
 
-      /* ==================== 安全な History API ラッパー ==================== */
       function safeReplaceState(stateObj) {
         try {
           if (window.history && typeof window.history.replaceState === "function") {
@@ -1893,10 +1908,7 @@
         } catch (e) {}
       }
 
-      /* ==================== 日付ユーティリティ ==================== */
-      function pad2(num) {
-        return num < 10 ? "0" + num : String(num);
-      }
+      function pad2(num) { return num < 10 ? "0" + num : String(num); }
 
       function getOffsetDateStr(offsetDays) {
         var d = new Date();
@@ -1922,7 +1934,27 @@
         return prefix + (d.getMonth() + 1) + "月" + d.getDate() + "日 (" + days[d.getDay()] + ")";
       }
 
-      /* ==================== LocalStorage 読み書き ==================== */
+      function formatYen(amount) {
+        var n = Math.round(Number(amount) || 0);
+        return n.toLocaleString("ja-JP") + "円";
+      }
+
+      function formatSignedYen(amount) {
+        var n = Math.round(Number(amount) || 0);
+        if (n > 0) return "+" + n.toLocaleString("ja-JP") + "円";
+        if (n < 0) return "−" + Math.abs(n).toLocaleString("ja-JP") + "円";
+        return "0円";
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
       function loadData() {
         try {
           var rawTasks = localStorage.getItem(STORAGE_KEYS.TASKS);
@@ -1931,49 +1963,54 @@
             state.tasks = Array.isArray(parsed) ? parsed : [];
           } else {
             state.tasks = [
-              {
-                id: "sample_1",
-                title: "生徒会書類の確認と提出",
-                date: getOffsetDateStr(0),
-                category: "work",
-                memo: "午前中のうちに済ませる",
-                completed: false
-              },
-              {
-                id: "sample_2",
-                title: "日用品と紅茶の買い出し",
-                date: getOffsetDateStr(1),
-                category: "errand",
-                memo: "帰り道に立ち寄る",
-                completed: false
-              }
+              { id: "sample_1", title: "生徒会書類の確認と提出", date: getOffsetDateStr(0), category: "work", memo: "午前中のうちに済ませる", completed: false },
+              { id: "sample_2", title: "日用品と紅茶の買い出し", date: getOffsetDateStr(1), category: "errand", memo: "帰り道に立ち寄る", completed: false }
             ];
             saveTasks();
           }
-        } catch (e) {
-          state.tasks = [];
-        }
+        } catch (e) { state.tasks = []; }
 
         try {
           var savedAvatar = localStorage.getItem(STORAGE_KEYS.AVATAR);
-          if (savedAvatar) {
-            state.avatarDataUrl = savedAvatar;
-          }
+          if (savedAvatar) state.avatarDataUrl = savedAvatar;
         } catch (e) {}
-      }
 
-      function saveTasks() {
         try {
-          localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(state.tasks));
-        } catch (e) {}
+          var rawKbEntries = localStorage.getItem(STORAGE_KEYS.KB_ENTRIES);
+          var parsedEntries = rawKbEntries ? JSON.parse(rawKbEntries) : [];
+          state.kbEntries = Array.isArray(parsedEntries) ? parsedEntries : [];
+        } catch (e) { state.kbEntries = []; }
+
+        try {
+          var rawKbCats = localStorage.getItem(STORAGE_KEYS.KB_CATS);
+          if (rawKbCats) {
+            var parsedCats = JSON.parse(rawKbCats);
+            if (parsedCats && Array.isArray(parsedCats.expense) && Array.isArray(parsedCats.income)) {
+              state.kbCats = parsedCats;
+            }
+          }
+        } catch (e) { state.kbCats = JSON.parse(JSON.stringify(DEFAULT_KB_CATS)); }
+
+        try {
+          var rawKbSettings = localStorage.getItem(STORAGE_KEYS.KB_SETTINGS);
+          if (rawKbSettings) {
+            var parsedSet = JSON.parse(rawKbSettings);
+            if (parsedSet && typeof parsedSet.initialBalance === "number") {
+              state.kbSettings = parsedSet;
+            }
+          }
+        } catch (e) { state.kbSettings = { initialBalance: 0 }; }
       }
 
-      /* ==================== 4種インタラクティブ・アニメーション制御 ==================== */
+      function saveTasks() { try { localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(state.tasks)); } catch (e) {} }
+      function saveKbEntries() { try { localStorage.setItem(STORAGE_KEYS.KB_ENTRIES, JSON.stringify(state.kbEntries)); } catch (e) {} }
+      function saveKbCats() { try { localStorage.setItem(STORAGE_KEYS.KB_CATS, JSON.stringify(state.kbCats)); } catch (e) {} }
+      function saveKbSettings() { try { localStorage.setItem(STORAGE_KEYS.KB_SETTINGS, JSON.stringify(state.kbSettings)); } catch (e) {} }
+
       function clearMotionClasses() {
         var reactLayer = byId("avatar-react-layer");
         var frameEl = byId("portrait-frame");
         var sparkleEl = byId("avatar-sparkle-overlay");
-
         if (reactLayer) reactLayer.classList.remove("motion-nod", "motion-joy", "motion-touch");
         if (frameEl) frameEl.classList.remove("glow-joy", "glow-touch");
         if (sparkleEl) sparkleEl.classList.remove("sparkle-boost");
@@ -1984,10 +2021,8 @@
         var frameEl = byId("portrait-frame");
         var sparkleEl = byId("avatar-sparkle-overlay");
         if (!reactLayer) return;
-
         clearMotionClasses();
         void reactLayer.offsetWidth;
-
         if (type === "joy") {
           reactLayer.classList.add("motion-joy");
           if (frameEl) frameEl.classList.add("glow-joy");
@@ -1999,29 +2034,20 @@
         } else {
           reactLayer.classList.add("motion-nod");
         }
-
         if (reactTimer) clearTimeout(reactTimer);
-        reactTimer = setTimeout(function () {
-          clearMotionClasses();
-        }, 1150);
+        reactTimer = setTimeout(clearMotionClasses, 1150);
       }
 
-      /* ==================== 重複防止シャッフル再生システム ==================== */
       function drawFromShuffledDeck(deckKey) {
         var list = AMERI_LINES[deckKey];
         if (!list || list.length === 0) return "";
         if (list.length === 1) return list[0];
-
         if (!dialogueDecks[deckKey] || dialogueDecks[deckKey].length === 0) {
           var indices = [];
-          for (var i = 0; i < list.length; i++) {
-            indices.push(i);
-          }
+          for (var i = 0; i < list.length; i++) indices.push(i);
           for (var j = indices.length - 1; j > 0; j--) {
             var k = Math.floor(Math.random() * (j + 1));
-            var tmp = indices[j];
-            indices[j] = indices[k];
-            indices[k] = tmp;
+            var tmp = indices[j]; indices[j] = indices[k]; indices[k] = tmp;
           }
           var prevIdx = lastDrawnIndexByKey[deckKey];
           if (typeof prevIdx === "number" && indices[indices.length - 1] === prevIdx && indices.length > 1) {
@@ -2031,7 +2057,6 @@
           }
           dialogueDecks[deckKey] = indices;
         }
-
         var chosenIdx = dialogueDecks[deckKey].pop();
         lastDrawnIndexByKey[deckKey] = chosenIdx;
         return list[chosenIdx];
@@ -2039,21 +2064,11 @@
 
       function getCurrentTimeSlotInfo() {
         var hour = new Date().getHours();
-        if (hour >= 4 && hour < 7) {
-          return { key: "earlyMorning", tag: "早朝の激励", pillText: "早朝の生徒会長室" };
-        }
-        if (hour >= 7 && hour < 11) {
-          return { key: "morning", tag: "朝の挨拶", pillText: "朝の生徒会長室" };
-        }
-        if (hour >= 11 && hour < 15) {
-          return { key: "noon", tag: "昼の見守り", pillText: "昼の生徒会長室" };
-        }
-        if (hour >= 15 && hour < 18) {
-          return { key: "evening", tag: "夕方の労い", pillText: "夕の生徒会長室" };
-        }
-        if (hour >= 18 && hour < 23) {
-          return { key: "night", tag: "夜の労い", pillText: "夜の生徒会長室" };
-        }
+        if (hour >= 4 && hour < 7) return { key: "earlyMorning", tag: "早朝の激励", pillText: "早朝の生徒会長室" };
+        if (hour >= 7 && hour < 11) return { key: "morning", tag: "朝の挨拶", pillText: "朝の生徒会長室" };
+        if (hour >= 11 && hour < 15) return { key: "noon", tag: "昼の見守り", pillText: "昼の生徒会長室" };
+        if (hour >= 15 && hour < 18) return { key: "evening", tag: "夕方の労い", pillText: "夕の生徒会長室" };
+        if (hour >= 18 && hour < 23) return { key: "night", tag: "夜の労い", pillText: "夜の生徒会長室" };
         return { key: "lateNight", tag: "深夜の気遣い", pillText: "深夜の生徒会長室" };
       }
 
@@ -2063,9 +2078,7 @@
         if (el) {
           el.style.opacity = "0.35";
           el.textContent = text;
-          requestAnimationFrame(function () {
-            el.style.opacity = "1";
-          });
+          requestAnimationFrame(function () { el.style.opacity = "1"; });
         }
         if (tagEl && tagText) tagEl.textContent = tagText;
         triggerAmeriMotion(motionType || "nod");
@@ -2076,7 +2089,6 @@
         var slot = getCurrentTimeSlotInfo();
         var pillEl = byId("time-greeting-pill");
         if (pillEl) pillEl.textContent = slot.pillText;
-
         if (state.touchBlendCounter % 3 === 0) {
           setAmeriDialogue(drawFromShuffledDeck(slot.key), slot.tag, "nod");
         } else {
@@ -2086,11 +2098,8 @@
 
       function setTimeBasedGreeting(force) {
         var nowMs = Date.now();
-        if (!force && nowMs - state.lastGreetingAt < 1200) {
-          return;
-        }
+        if (!force && nowMs - state.lastGreetingAt < 1200) return;
         state.lastGreetingAt = nowMs;
-
         var slot = getCurrentTimeSlotInfo();
         var pillEl = byId("time-greeting-pill");
         if (pillEl) pillEl.textContent = slot.pillText;
@@ -2104,18 +2113,14 @@
         textEl.textContent = msg;
         wrap.classList.add("show");
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          wrap.classList.remove("show");
-        }, 2600);
+        toastTimer = setTimeout(function () { wrap.classList.remove("show"); }, 2600);
       }
 
-      /* ==================== アバター画像アップロード＆リセット ==================== */
       function applyAvatar() {
         var imgEl = byId("ameri-custom-img");
         var svgEl = byId("ameri-default-svg");
         var resetBtn = byId("avatar-reset-btn");
         if (!imgEl || !svgEl) return;
-
         if (state.avatarDataUrl) {
           imgEl.src = state.avatarDataUrl;
           imgEl.style.display = "block";
@@ -2130,9 +2135,7 @@
 
       function resetAvatar() {
         state.avatarDataUrl = null;
-        try {
-          localStorage.removeItem(STORAGE_KEYS.AVATAR);
-        } catch (e) {}
+        try { localStorage.removeItem(STORAGE_KEYS.AVATAR); } catch (e) {}
         applyAvatar();
         setAmeriDialogue("うむ、元の肖像へと戻したぞ！引き続き私がしっかり見守っているからな！", "肖像切替", "nod");
         showToast("初期イラストに戻したぞ！");
@@ -2142,44 +2145,31 @@
         var input = event.target;
         var file = input && input.files && input.files[0];
         if (!file) return;
-
         var reader = new FileReader();
         reader.onload = function (e) {
           var dataUrl = e.target.result;
           if (file.type === "image/gif" && dataUrl.length < 2500000) {
             state.avatarDataUrl = dataUrl;
-            try {
-              localStorage.setItem(STORAGE_KEYS.AVATAR, dataUrl);
-            } catch (err) {}
+            try { localStorage.setItem(STORAGE_KEYS.AVATAR, dataUrl); } catch (err) {}
             applyAvatar();
             setAmeriDialogue("うむ、新たな肖像だな！これならいつでも君のそばで見守れるぞ！", "画像変更", "joy");
             showToast("生徒会長の肖像を更新したぞ！");
             return;
           }
-
           var img = new Image();
           img.onload = function () {
             var maxSize = 400;
-            var w = img.width;
-            var h = img.height;
-            if (w > h && w > maxSize) {
-              h = Math.round((h * maxSize) / w);
-              w = maxSize;
-            } else if (h >= w && h > maxSize) {
-              w = Math.round((w * maxSize) / h);
-              h = maxSize;
-            }
+            var w = img.width, h = img.height;
+            if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
+            else if (h >= w && h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
             var canvas = document.createElement("canvas");
-            canvas.width = w;
-            canvas.height = h;
+            canvas.width = w; canvas.height = h;
             var ctx = canvas.getContext("2d");
             if (ctx) {
               ctx.drawImage(img, 0, 0, w, h);
               var compressed = canvas.toDataURL("image/jpeg", 0.86);
               state.avatarDataUrl = compressed;
-              try {
-                localStorage.setItem(STORAGE_KEYS.AVATAR, compressed);
-              } catch (err) {}
+              try { localStorage.setItem(STORAGE_KEYS.AVATAR, compressed); } catch (err) {}
               applyAvatar();
               setAmeriDialogue("うむ、新たな肖像だな！これならいつでも君のそばで見守れるぞ！", "画像変更", "joy");
               showToast("生徒会長の肖像を更新したぞ！");
@@ -2191,32 +2181,56 @@
         input.value = "";
       }
 
-      /* ==================== タブ切り替え＆Android戻るボタン対応 ==================== */
+      var MODAL_IDS = ["task-modal", "kakeibo-modal", "kakeibo-cat-modal", "kakeibo-balance-modal"];
+
+      function getTopOpenModalId() {
+        for (var i = MODAL_IDS.length - 1; i >= 0; i--) {
+          var el = byId(MODAL_IDS[i]);
+          if (el && !el.classList.contains("hidden")) return MODAL_IDS[i];
+        }
+        return null;
+      }
+
+      function openModalById(id) {
+        var el = byId(id);
+        if (!el) return;
+        var wasHidden = el.classList.contains("hidden");
+        el.classList.remove("hidden");
+        if (wasHidden) safePushState({ view: "modal_" + id });
+      }
+
+      function closeModalById(id, skipHistoryBack) {
+        var el = byId(id);
+        if (!el) return;
+        el.classList.add("hidden");
+        if (!skipHistoryBack) safeHistoryBack("modal_" + id);
+      }
+
       function setFilter(filterKey) {
-        var wasOverview = (state.currentFilter === "all");
+        var wasSubTab = (state.currentFilter === "all" || state.currentFilter === "kakeibo");
+        var isNewSubTab = (filterKey === "all" || filterKey === "kakeibo");
+
         if (filterKey === "all") {
           var todayStr = getOffsetDateStr(0);
-          if (!state.selectedCalDate) {
-            state.selectedCalDate = todayStr;
-          }
+          if (!state.selectedCalDate) state.selectedCalDate = todayStr;
           var parts = state.selectedCalDate.split("-");
-          if (parts.length === 3) {
-            state.calYear = Number(parts[0]);
-            state.calMonth = Number(parts[1]) - 1;
-          }
-          if (!wasOverview) {
-            state.previousDayFilter = state.currentFilter;
-            safePushState({ view: "overview" });
-          }
-        } else {
-          state.previousDayFilter = filterKey;
-          if (wasOverview) {
-            safeHistoryBack("overview");
-          }
+          if (parts.length === 3) { state.calYear = Number(parts[0]); state.calMonth = Number(parts[1]) - 1; }
         }
+
+        if (isNewSubTab && !wasSubTab) {
+          state.previousDayFilter = state.currentFilter;
+          safePushState({ view: "subtab" });
+        } else if (!isNewSubTab) {
+          state.previousDayFilter = filterKey;
+          if (wasSubTab) safeHistoryBack("subtab");
+        }
+
         state.currentFilter = filterKey;
         render();
-        if (wasOverview && filterKey !== "all") {
+
+        if (filterKey === "kakeibo") {
+          setAmeriDialogue(drawFromShuffledDeck("kbOpen"), "魔界金庫", "nod");
+        } else if (wasSubTab && !isNewSubTab) {
           setTimeBasedGreeting(false);
         }
       }
@@ -2224,16 +2238,18 @@
       function setupHistoryNavigation() {
         safeReplaceState({ view: "main" });
         window.addEventListener("popstate", function () {
-          var modalEl = byId("task-modal");
-          var isModalOpen = modalEl && !modalEl.classList.contains("hidden");
-
-          if (isModalOpen) {
-            closeTaskModalUI();
-            setTimeBasedGreeting(false);
+          var openId = getTopOpenModalId();
+          if (openId) {
+            closeModalById(openId, true);
+            if (openId === "kakeibo-cat-modal") {
+              var kbModal = byId("kakeibo-modal");
+              if (kbModal && !kbModal.classList.contains("hidden")) {
+                renderKbCategoryRadios(getCheckedKbCatName());
+              }
+            }
             return;
           }
-
-          if (state.currentFilter === "all") {
+          if (state.currentFilter === "all" || state.currentFilter === "kakeibo") {
             state.currentFilter = state.previousDayFilter || "today";
             render();
             setTimeBasedGreeting(false);
@@ -2243,62 +2259,34 @@
 
       function setupAutoGreetingTriggers() {
         document.addEventListener("visibilitychange", function () {
-          if (document.visibilityState === "visible") {
-            setTimeBasedGreeting(false);
-          }
+          if (document.visibilityState === "visible") setTimeBasedGreeting(false);
         });
-
         window.addEventListener("pageshow", function (event) {
-          if (event && event.persisted) {
-            setTimeBasedGreeting(false);
-          }
+          if (event && event.persisted) setTimeBasedGreeting(false);
         });
-
-        window.addEventListener("focus", function () {
-          setTimeBasedGreeting(false);
-        });
+        window.addEventListener("focus", function () { setTimeBasedGreeting(false); });
       }
 
-      /* ==================== モーダル操作 ==================== */
+      /* ==================== タスク管理 ==================== */
       function syncQuickDateButtons() {
-        var dateInput = byId("task-date-input");
-        if (!dateInput) return;
-        var val = dateInput.value;
+        var val = byId("task-date-input").value;
         [0, 1, 2].forEach(function (offset) {
           var btn = byId("qdate-" + offset);
-          if (!btn) return;
-          if (val === getOffsetDateStr(offset)) {
-            btn.classList.add("active");
-          } else {
-            btn.classList.remove("active");
-          }
+          if (btn) btn.classList.toggle("active", val === getOffsetDateStr(offset));
         });
       }
 
       function selectQuickDate(offset) {
-        var dateInput = byId("task-date-input");
-        if (dateInput) {
-          dateInput.value = getOffsetDateStr(offset);
-          syncQuickDateButtons();
-        }
+        byId("task-date-input").value = getOffsetDateStr(offset);
+        syncQuickDateButtons();
       }
 
       function openTaskModal(presetDate) {
-        var modalTitle = byId("modal-title");
-        var editIdEl = byId("edit-task-id");
-        var titleInput = byId("task-title-input");
-        var memoInput = byId("task-memo-input");
-        var dateInput = byId("task-date-input");
-        var delBtn = byId("modal-delete");
-        var modalEl = byId("task-modal");
-
-        if (modalTitle) {
-          modalTitle.innerHTML = "<span style=\"color:#dc2626;\">♛</span><span>新たな予定を記す</span>";
-        }
-        if (editIdEl) editIdEl.value = "";
-        if (titleInput) titleInput.value = "";
-        if (memoInput) memoInput.value = "";
-        if (delBtn) delBtn.classList.add("hidden");
+        byId("modal-title").innerHTML = "<span style=\"color:#dc2626;\">♛</span><span>新たな予定を記す</span>";
+        byId("edit-task-id").value = "";
+        byId("task-title-input").value = "";
+        byId("task-memo-input").value = "";
+        byId("modal-delete").classList.add("hidden");
 
         var defaultDate = presetDate;
         if (!defaultDate) {
@@ -2307,184 +2295,95 @@
           else if (state.currentFilter === "all" && state.selectedCalDate) defaultDate = state.selectedCalDate;
           else defaultDate = getOffsetDateStr(0);
         }
-
-        if (dateInput) dateInput.value = defaultDate;
+        byId("task-date-input").value = defaultDate;
         var defaultCat = document.querySelector("input[name=\"task-category\"][value=\"work\"]");
         if (defaultCat) defaultCat.checked = true;
         syncQuickDateButtons();
-
-        if (modalEl) {
-          var wasHidden = modalEl.classList.contains("hidden");
-          modalEl.classList.remove("hidden");
-          if (wasHidden) {
-            safePushState({ view: "modal" });
-          }
-        }
+        openModalById("task-modal");
       }
 
       function openEditTaskModal(taskId) {
-        var task = null;
-        for (var i = 0; i < state.tasks.length; i++) {
-          if (state.tasks[i].id === taskId) {
-            task = state.tasks[i];
-            break;
-          }
-        }
+        var task = state.tasks.find(function (t) { return t.id === taskId; });
         if (!task) return;
-
-        var modalTitle = byId("modal-title");
-        var editIdEl = byId("edit-task-id");
-        var titleInput = byId("task-title-input");
-        var dateInput = byId("task-date-input");
-        var memoInput = byId("task-memo-input");
-        var delBtn = byId("modal-delete");
-        var modalEl = byId("task-modal");
-
-        if (modalTitle) {
-          modalTitle.innerHTML = "<span style=\"color:#d4af37;\">♛</span><span>予定を書き直す</span>";
-        }
-        if (editIdEl) editIdEl.value = task.id;
-        if (titleInput) titleInput.value = task.title;
-        if (dateInput) dateInput.value = task.date;
-        if (memoInput) memoInput.value = task.memo || "";
-        if (delBtn) delBtn.classList.remove("hidden");
-
+        byId("modal-title").innerHTML = "<span style=\"color:#d4af37;\">♛</span><span>予定を書き直す</span>";
+        byId("edit-task-id").value = task.id;
+        byId("task-title-input").value = task.title;
+        byId("task-date-input").value = task.date;
+        byId("task-memo-input").value = task.memo || "";
+        byId("modal-delete").classList.remove("hidden");
         var catRadio = document.querySelector("input[name=\"task-category\"][value=\"" + task.category + "\"]");
         if (catRadio) catRadio.checked = true;
-
         syncQuickDateButtons();
-
-        if (modalEl) {
-          var wasHidden = modalEl.classList.contains("hidden");
-          modalEl.classList.remove("hidden");
-          if (wasHidden) {
-            safePushState({ view: "modal" });
-          }
-        }
-      }
-
-      function closeTaskModalUI() {
-        var modalEl = byId("task-modal");
-        if (modalEl) modalEl.classList.add("hidden");
-      }
-
-      function closeTaskModal() {
-        var modalEl = byId("task-modal");
-        var wasOpen = modalEl && !modalEl.classList.contains("hidden");
-        closeTaskModalUI();
-        safeHistoryBack("modal");
-        if (wasOpen) {
-          setTimeBasedGreeting(false);
-        }
+        openModalById("task-modal");
       }
 
       function saveTask(event) {
         if (event) event.preventDefault();
-        var editIdEl = byId("edit-task-id");
-        var titleInput = byId("task-title-input");
-        var dateInput = byId("task-date-input");
-        var memoInput = byId("task-memo-input");
-
-        var editId = editIdEl ? editIdEl.value : "";
-        var title = titleInput ? titleInput.value.trim() : "";
-        var date = dateInput && dateInput.value ? dateInput.value : getOffsetDateStr(0);
-        var memo = memoInput ? memoInput.value.trim() : "";
+        var editId = byId("edit-task-id").value;
+        var title = byId("task-title-input").value.trim();
+        var date = byId("task-date-input").value || getOffsetDateStr(0);
+        var memo = byId("task-memo-input").value.trim();
         var catEl = document.querySelector("input[name=\"task-category\"]:checked");
         var category = catEl ? catEl.value : "work";
-
         if (!title) return;
 
         if (editId) {
-          for (var i = 0; i < state.tasks.length; i++) {
-            if (state.tasks[i].id === editId) {
-              state.tasks[i].title = title;
-              state.tasks[i].date = date;
-              state.tasks[i].category = category;
-              state.tasks[i].memo = memo;
-              break;
-            }
-          }
+          var existing = state.tasks.find(function (t) { return t.id === editId; });
+          if (existing) { existing.title = title; existing.date = date; existing.category = category; existing.memo = memo; }
           setAmeriDialogue("うむ、予定を書き直しておいたぞ！状況に合わせて柔軟に整えるのも大事なことだ！", "予定更新", "nod");
           showToast("予定を更新したぞ！");
         } else {
           state.tasks.push({
             id: "task_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            title: title,
-            date: date,
-            category: category,
-            memo: memo,
-            completed: false
+            title: title, date: date, category: category, memo: memo, completed: false
           });
           setAmeriDialogue(drawFromShuffledDeck("add"), "予定登録", "nod");
           showToast("新たな予定を羊皮紙に記したぞ！");
         }
 
         saveTasks();
-        closeTaskModalUI();
-        safeHistoryBack("modal");
+        closeModalById("task-modal");
 
         if (state.currentFilter === "all") {
           state.selectedCalDate = date;
-          var dParts = date.split("-");
-          if (dParts.length === 3) {
-            state.calYear = Number(dParts[0]);
-            state.calMonth = Number(dParts[1]) - 1;
-          }
+          var dp = date.split("-");
+          if (dp.length === 3) { state.calYear = Number(dp[0]); state.calMonth = Number(dp[1]) - 1; }
         } else if (date === getOffsetDateStr(0)) {
-          state.currentFilter = "today";
-          state.previousDayFilter = "today";
+          state.currentFilter = "today"; state.previousDayFilter = "today";
         } else if (date === getOffsetDateStr(1)) {
-          state.currentFilter = "tomorrow";
-          state.previousDayFilter = "tomorrow";
+          state.currentFilter = "tomorrow"; state.previousDayFilter = "tomorrow";
         } else if (date === getOffsetDateStr(2)) {
-          state.currentFilter = "dayafter";
-          state.previousDayFilter = "dayafter";
+          state.currentFilter = "dayafter"; state.previousDayFilter = "dayafter";
         } else {
           state.selectedCalDate = date;
-          var dp = date.split("-");
-          if (dp.length === 3) {
-            state.calYear = Number(dp[0]);
-            state.calMonth = Number(dp[1]) - 1;
-          }
+          var p = date.split("-");
+          if (p.length === 3) { state.calYear = Number(p[0]); state.calMonth = Number(p[1]) - 1; }
           state.currentFilter = "all";
         }
-
         render();
       }
 
       function deleteEditingTask() {
-        var editIdEl = byId("edit-task-id");
-        var editId = editIdEl ? editIdEl.value : "";
+        var editId = byId("edit-task-id").value;
         if (!editId) return;
         state.tasks = state.tasks.filter(function (t) { return t.id !== editId; });
         saveTasks();
-        closeTaskModal();
+        closeModalById("task-modal");
         showToast("予定を取り消したぞ");
         render();
       }
 
-      /* ==================== タスク操作（完了・翌日送り・整理） ==================== */
       function toggleTaskComplete(taskId) {
-        var target = null;
-        for (var i = 0; i < state.tasks.length; i++) {
-          if (state.tasks[i].id === taskId) {
-            target = state.tasks[i];
-            break;
-          }
-        }
+        var target = state.tasks.find(function (t) { return t.id === taskId; });
         if (!target) return;
-
         target.completed = !target.completed;
         saveTasks();
-
         if (target.completed) {
           var todayStr = getOffsetDateStr(0);
           var todayTasks = state.tasks.filter(function (t) { return t.date === todayStr; });
-          var allTodayDone = todayTasks.length > 0 && todayTasks.every(function (t) { return t.completed; });
+          var allDone = todayTasks.length > 0 && todayTasks.every(function (t) { return t.completed; });
           setAmeriDialogue(drawFromShuffledDeck("complete"), "達成賛辞", "joy");
-          if (target.date === todayStr && allTodayDone) {
-            showToast("本日の予定をすべて達成したな！素晴らしいぞ！");
-          }
+          if (target.date === todayStr && allDone) showToast("本日の予定をすべて達成したな！素晴らしいぞ！");
         } else {
           triggerAmeriMotion("nod");
         }
@@ -2492,20 +2391,12 @@
       }
 
       function moveTaskToNextDay(taskId) {
-        var target = null;
-        for (var i = 0; i < state.tasks.length; i++) {
-          if (state.tasks[i].id === taskId) {
-            target = state.tasks[i];
-            break;
-          }
-        }
+        var target = state.tasks.find(function (t) { return t.id === taskId; });
         if (!target) return;
-
         var parts = target.date.split("-");
         var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
         d.setDate(d.getDate() + 1);
         target.date = d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
-
         saveTasks();
         setAmeriDialogue(drawFromShuffledDeck("defer"), "翌日へ調整", "nod");
         showToast("「" + target.title + "」を翌日へ移したぞ！");
@@ -2523,22 +2414,10 @@
         }
       }
 
-      /* ==================== HTMLエスケープ＆カード生成 ==================== */
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
       function buildTaskCardHtml(task) {
         var cat = CATEGORIES[task.category] || CATEGORIES.other;
         var doneClass = task.completed ? " is-done" : "";
-        var memoHtml = task.memo
-          ? "<div class=\"task-memo-box\">📝 " + escapeHtml(task.memo) + "</div>"
-          : "";
+        var memoHtml = task.memo ? "<div class=\"task-memo-box\">📝 " + escapeHtml(task.memo) + "</div>" : "";
         var nextDayBtnHtml = !task.completed
           ? "<button type=\"button\" class=\"btn-next-day\" data-action=\"nextday\" data-id=\"" + escapeHtml(task.id) + "\">翌日へ ➔</button>"
           : "<span style=\"font-size:11px;font-weight:800;color:#dc2626;\">✦ 達成済み</span>";
@@ -2551,33 +2430,21 @@
               "</svg>" +
             "</button>" +
             "<div class=\"task-body\" data-action=\"edit\" data-id=\"" + escapeHtml(task.id) + "\">" +
-              "<div class=\"task-meta-row\">" +
-                "<span class=\"cat-pill " + cat.cls + "\">" + cat.label + "</span>" +
-              "</div>" +
+              "<div class=\"task-meta-row\"><span class=\"cat-pill " + cat.cls + "\">" + cat.label + "</span></div>" +
               "<h3 class=\"task-title\">" + escapeHtml(task.title) + "</h3>" +
               memoHtml +
-              "<div class=\"task-actions-row\">" +
-                nextDayBtnHtml +
-                "<span class=\"edit-hint-label\">タップで編集 ✎</span>" +
-              "</div>" +
+              "<div class=\"task-actions-row\">" + nextDayBtnHtml + "<span class=\"edit-hint-label\">タップで編集 ✎</span></div>" +
             "</div>" +
           "</article>"
         );
       }
 
-      /* ==================== 月間カレンダー生成ヘルパー ==================== */
+      /* ==================== カレンダー ==================== */
       function shiftCalendarMonth(delta) {
         var m = state.calMonth + delta;
         var y = state.calYear;
-        if (m < 0) {
-          m = 11;
-          y -= 1;
-        } else if (m > 11) {
-          m = 0;
-          y += 1;
-        }
-        state.calYear = y;
-        state.calMonth = m;
+        if (m < 0) { m = 11; y -= 1; } else if (m > 11) { m = 0; y += 1; }
+        state.calYear = y; state.calMonth = m;
         render();
       }
 
@@ -2593,18 +2460,13 @@
       function selectCalendarDate(dateStr) {
         state.selectedCalDate = dateStr;
         var parts = dateStr.split("-");
-        if (parts.length === 3) {
-          state.calYear = Number(parts[0]);
-          state.calMonth = Number(parts[1]) - 1;
-        }
+        if (parts.length === 3) { state.calYear = Number(parts[0]); state.calMonth = Number(parts[1]) - 1; }
         render();
       }
 
       function buildCalendarViewHtml(todayStr) {
-        var year = state.calYear;
-        var month = state.calMonth;
+        var year = state.calYear, month = state.calMonth;
         var selectedDate = state.selectedCalDate || todayStr;
-
         var nowParts = todayStr.split("-");
         var isCurrentMonth = (Number(nowParts[0]) === year && (Number(nowParts[1]) - 1) === month);
 
@@ -2621,10 +2483,7 @@
         var cellsHtml = [];
         for (var i = 0; i < totalCells; i++) {
           var cellDateObj = new Date(year, month, 1 - firstDayOfWeek + i);
-          var cYear = cellDateObj.getFullYear();
-          var cMonth = cellDateObj.getMonth();
-          var cDay = cellDateObj.getDate();
-          var cDow = cellDateObj.getDay();
+          var cYear = cellDateObj.getFullYear(), cMonth = cellDateObj.getMonth(), cDay = cellDateObj.getDate(), cDow = cellDateObj.getDay();
           var dateStr = cYear + "-" + pad2(cMonth + 1) + "-" + pad2(cDay);
 
           var clsList = ["cal-cell"];
@@ -2640,61 +2499,38 @@
 
           var dotsHtml = "";
           if (dayTasks.length > 0) {
-            var dotItems = dayTasks.slice(0, 3).map(function (t) {
+            dotsHtml = "<span class=\"cal-dots\">" + dayTasks.slice(0, 3).map(function (t) {
               var cat = CATEGORIES[t.category] || CATEGORIES.other;
-              var dotStateCls = t.completed ? "is-done" : cat.cls;
-              return "<span class=\"cal-dot " + dotStateCls + "\"></span>";
-            }).join("");
-            dotsHtml = "<span class=\"cal-dots\">" + dotItems + "</span>";
+              return "<span class=\"cal-dot " + (t.completed ? "is-done" : cat.cls) + "\"></span>";
+            }).join("") + "</span>";
           }
 
           var previewHtml = "";
           if (dayTasks.length > 0) {
             var firstTask = dayTasks[0];
-            var doneTextCls = firstTask.completed ? " is-done" : "";
-            previewHtml += "<div class=\"cal-mini-preview" + doneTextCls + "\">" + escapeHtml(firstTask.title) + "</div>";
-            if (dayTasks.length > 1) {
-              previewHtml += "<div class=\"cal-more-badge\">+他" + (dayTasks.length - 1) + "件</div>";
-            }
+            previewHtml += "<div class=\"cal-mini-preview" + (firstTask.completed ? " is-done" : "") + "\">" + escapeHtml(firstTask.title) + "</div>";
+            if (dayTasks.length > 1) previewHtml += "<div class=\"cal-more-badge\">+他" + (dayTasks.length - 1) + "件</div>";
           }
 
           cellsHtml.push(
             "<button type=\"button\" class=\"" + clsList.join(" ") + "\" data-action=\"cal-select\" data-date=\"" + dateStr + "\">" +
-              "<div class=\"cal-cell-top\">" +
-                "<span class=\"cal-day-num\">" + cDay + "</span>" +
-                dotsHtml +
-              "</div>" +
+              "<div class=\"cal-cell-top\"><span class=\"cal-day-num\">" + cDay + "</span>" + dotsHtml + "</div>" +
               previewHtml +
             "</button>"
           );
         }
 
-        var todayJumpBtn = !isCurrentMonth
-          ? "<button type=\"button\" class=\"btn-cal-today\" data-action=\"cal-today\">今月へ</button>"
-          : "";
+        var todayJumpBtn = !isCurrentMonth ? "<button type=\"button\" class=\"btn-cal-today\" data-action=\"cal-today\">今月へ</button>" : "";
 
         var calendarCardHtml =
           "<section class=\"calendar-card\">" +
             "<div class=\"cal-header-bar\">" +
               "<button type=\"button\" class=\"cal-nav-btn\" data-action=\"cal-prev\" aria-label=\"前月\">◀</button>" +
-              "<div class=\"cal-title-center\">" +
-                "<span class=\"cal-month-title font-serif-jp\">" + year + "年 " + (month + 1) + "月</span>" +
-                todayJumpBtn +
-              "</div>" +
+              "<div class=\"cal-title-center\"><span class=\"cal-month-title font-serif-jp\">" + year + "年 " + (month + 1) + "月</span>" + todayJumpBtn + "</div>" +
               "<button type=\"button\" class=\"cal-nav-btn\" data-action=\"cal-next\" aria-label=\"翌月\">▶</button>" +
             "</div>" +
-            "<div class=\"cal-weekdays\">" +
-              "<div class=\"cal-wday sun\">日</div>" +
-              "<div class=\"cal-wday\">月</div>" +
-              "<div class=\"cal-wday\">火</div>" +
-              "<div class=\"cal-wday\">水</div>" +
-              "<div class=\"cal-wday\">木</div>" +
-              "<div class=\"cal-wday\">金</div>" +
-              "<div class=\"cal-wday sat\">土</div>" +
-            "</div>" +
-            "<div class=\"cal-grid\">" +
-              cellsHtml.join("") +
-            "</div>" +
+            "<div class=\"cal-weekdays\"><div class=\"cal-wday sun\">日</div><div class=\"cal-wday\">月</div><div class=\"cal-wday\">火</div><div class=\"cal-wday\">水</div><div class=\"cal-wday\">木</div><div class=\"cal-wday\">金</div><div class=\"cal-wday sat\">土</div></div>" +
+            "<div class=\"cal-grid\">" + cellsHtml.join("") + "</div>" +
           "</section>";
 
         var selectedTasks = (tasksByDate[selectedDate] || []).slice().sort(function (a, b) {
@@ -2709,7 +2545,7 @@
               "<p class=\"empty-desc\" style=\"font-size:11.5px;\">右上の「＋ この日に記す」から予定を追加できるぞ！</p>" +
             "</div>";
 
-        var selectedPanelHtml =
+        return calendarCardHtml +
           "<section class=\"cal-selected-panel\">" +
             "<div class=\"cal-selected-header\">" +
               "<span class=\"cal-selected-title font-serif-jp\">" + formatFullDateWithDay(selectedDate) + " の予定</span>" +
@@ -2717,8 +2553,474 @@
             "</div>" +
             selectedCardsHtml +
           "</section>";
+      }
 
-        return calendarCardHtml + selectedPanelHtml;
+      /* ==================== 家計簿ロジック＆描画 ==================== */
+      function getMonthPrefix(year, month) { return year + "-" + pad2(month + 1) + "-"; }
+      function getMonthEndDateStr(year, month) {
+        var lastDay = new Date(year, month + 1, 0).getDate();
+        return year + "-" + pad2(month + 1) + "-" + pad2(lastDay);
+      }
+
+      function getCatIconByName(type, name, fallbackIcon) {
+        var list = state.kbCats[type] || [];
+        var found = list.find(function (c) { return c.name === name; });
+        return found ? found.icon : (fallbackIcon || (type === "income" ? "💰" : "🏷️"));
+      }
+
+      function shiftKbMonth(delta) {
+        var m = state.kbMonth + delta;
+        var y = state.kbYear;
+        if (m < 0) { m = 11; y -= 1; } else if (m > 11) { m = 0; y += 1; }
+        state.kbYear = y; state.kbMonth = m;
+        state.kbListCatFilter = null;
+        render();
+      }
+
+      function jumpKbToCurrentMonth() {
+        var t = new Date();
+        state.kbYear = t.getFullYear(); state.kbMonth = t.getMonth();
+        state.kbListCatFilter = null;
+        render();
+      }
+
+      function buildKakeiboViewHtml() {
+        var year = state.kbYear, month = state.kbMonth;
+        var monthPrefix = getMonthPrefix(year, month);
+        var monthEndStr = getMonthEndDateStr(year, month);
+        var nowD = new Date();
+        var isCurrentMonth = (year === nowD.getFullYear() && month === nowD.getMonth());
+
+        var initBal = Number(state.kbSettings.initialBalance) || 0;
+        var totalAllInc = 0, totalAllExp = 0;
+        var eomInc = 0, eomExp = 0;
+        var monthEntries = [];
+
+        state.kbEntries.forEach(function (e) {
+          var amt = Number(e.amount) || 0;
+          if (e.type === "income") totalAllInc += amt; else totalAllExp += amt;
+          if (e.date <= monthEndStr) {
+            if (e.type === "income") eomInc += amt; else eomExp += amt;
+          }
+          if (e.date.indexOf(monthPrefix) === 0) monthEntries.push(e);
+        });
+
+        var currentTotalBalance = initBal + totalAllInc - totalAllExp;
+        var eomBalance = initBal + eomInc - eomExp;
+
+        var mInc = 0, mExp = 0;
+        var expMap = {}, incMap = {};
+        monthEntries.forEach(function (e) {
+          var amt = Number(e.amount) || 0;
+          var key = e.categoryName || "未分類";
+          var icon = getCatIconByName(e.type, key, e.categoryIcon);
+          if (e.type === "expense") {
+            mExp += amt;
+            if (!expMap[key]) expMap[key] = { name: key, icon: icon, amount: 0 };
+            expMap[key].amount += amt;
+          } else {
+            mInc += amt;
+            if (!incMap[key]) incMap[key] = { name: key, icon: icon, amount: 0 };
+            incMap[key].amount += amt;
+          }
+        });
+
+        var mNet = mInc - mExp;
+        var todayJumpBtn = !isCurrentMonth ? "<button type=\"button\" class=\"btn-cal-today\" data-action=\"kb-today\">今月へ</button>" : "";
+
+        var summaryCard =
+          "<section class=\"kb-royal-card\">" +
+            "<div class=\"cal-header-bar\" style=\"margin-bottom:10px;\">" +
+              "<button type=\"button\" class=\"cal-nav-btn\" data-action=\"kb-prev\" aria-label=\"前月\">◀</button>" +
+              "<div class=\"cal-title-center\"><span class=\"cal-month-title font-serif-jp\">" + year + "年 " + (month + 1) + "月</span>" + todayJumpBtn + "</div>" +
+              "<button type=\"button\" class=\"cal-nav-btn\" data-action=\"kb-next\" aria-label=\"翌月\">▶</button>" +
+            "</div>" +
+            "<div class=\"kb-balance-hero\">" +
+              "<div>" +
+                "<div class=\"kb-balance-label\">現在の総残高（全期間累計）</div>" +
+                "<div class=\"kb-balance-value tabular-nums" + (currentTotalBalance < 0 ? " is-neg" : "") + "\">" + formatYen(currentTotalBalance) + "</div>" +
+                "<div class=\"kb-balance-sub tabular-nums\">" + (month + 1) + "月末時点残高: " + formatYen(eomBalance) + "（開始残高 " + formatYen(initBal) + "）</div>" +
+              "</div>" +
+              "<button type=\"button\" class=\"btn-kb-setbal\" data-action=\"kb-open-balance\">残高設定</button>" +
+            "</div>" +
+            "<div class=\"kb-month-kpis tabular-nums\">" +
+              "<div class=\"kb-kpi-mini\"><div class=\"kb-kpi-mini-label\">増えた（収入）</div><div class=\"kb-kpi-mini-val kb-inc-color\">+" + mInc.toLocaleString("ja-JP") + "円</div></div>" +
+              "<div class=\"kb-kpi-mini\"><div class=\"kb-kpi-mini-label\">使った（支出）</div><div class=\"kb-kpi-mini-val kb-exp-color\">−" + mExp.toLocaleString("ja-JP") + "円</div></div>" +
+              "<div class=\"kb-kpi-mini\"><div class=\"kb-kpi-mini-label\">今月の増減</div><div class=\"kb-kpi-mini-val " + (mNet >= 0 ? "kb-net-pos" : "kb-net-neg") + "\">" + formatSignedYen(mNet) + "</div></div>" +
+            "</div>" +
+          "</section>";
+
+        var toolbar =
+          "<div class=\"kb-toolbar\">" +
+            "<button type=\"button\" class=\"kb-tool-btn\" data-action=\"kb-open-cats\">🏷️ カテゴリ増減</button>" +
+            "<button type=\"button\" class=\"kb-tool-btn\" data-action=\"kb-open-balance\">⚙️ 残高・保存</button>" +
+            "<button type=\"button\" class=\"kb-tool-btn\" data-action=\"kb-add-inc\">📈 収入を記帳</button>" +
+          "</div>";
+
+        function buildBreakdownCard(type, mapObj, totalAmt, titleText) {
+          var items = Object.keys(mapObj).map(function (k) { return mapObj[k]; }).sort(function (a, b) { return b.amount - a.amount; });
+          var isInc = (type === "income");
+          var bodyHtml = "";
+          if (items.length === 0) {
+            bodyHtml = "<div class=\"kb-empty-inline\">この月の" + (isInc ? "収入" : "支出") + "記録はまだありません。</div>";
+          } else {
+            bodyHtml = "<div class=\"kb-breakdown-list\">" + items.map(function (it) {
+              var pct = totalAmt > 0 ? Math.round((it.amount / totalAmt) * 100) : 0;
+              var isFiltered = state.kbListCatFilter && state.kbListCatFilter.type === type && state.kbListCatFilter.name === it.name;
+              var rowCls = "kb-bd-row" + (isInc ? " is-inc" : "") + (isFiltered ? " is-filtered" : "");
+              var sign = isInc ? "+" : "−";
+              return (
+                "<button type=\"button\" class=\"" + rowCls + "\" data-action=\"kb-filter-cat\" data-kbtype=\"" + type + "\" data-kbcat=\"" + escapeHtml(it.name) + "\">" +
+                  "<div class=\"kb-bd-top\">" +
+                    "<span>" + escapeHtml(it.icon) + " " + escapeHtml(it.name) + "</span>" +
+                    "<span class=\"kb-bd-meta tabular-nums\"><span class=\"kb-bd-pct\">" + pct + "%</span><span>" + sign + formatYen(it.amount) + "</span></span>" +
+                  "</div>" +
+                  "<div class=\"kb-bar-track\"><div class=\"kb-bar-fill " + (isInc ? "inc" : "exp") + "\" style=\"width:" + pct + "%;\"></div></div>" +
+                "</button>"
+              );
+            }).join("") + "</div>";
+          }
+          var totalLabel = isInc ? ("+" + formatYen(totalAmt)) : ("−" + formatYen(totalAmt));
+          return (
+            "<section class=\"kb-section-card\">" +
+              "<div class=\"kb-section-header\">" +
+                "<span class=\"kb-section-title\">" + titleText + "</span>" +
+                "<span class=\"kb-section-total tabular-nums\" style=\"color:" + (isInc ? "#047857" : "#b91c1c") + ";\">" + totalLabel + "</span>" +
+              "</div>" +
+              bodyHtml +
+            "</section>"
+          );
+        }
+
+        var expCard = buildBreakdownCard("expense", expMap, mExp, "📉 何にいくら使った（支出）");
+        var incCard = buildBreakdownCard("income", incMap, mInc, "📈 何でいくら増えた（収入）");
+
+        var filteredEntries = monthEntries.slice().sort(function (a, b) {
+          if (b.date !== a.date) return b.date.localeCompare(a.date);
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        });
+        if (state.kbListTypeFilter !== "all") {
+          filteredEntries = filteredEntries.filter(function (e) { return e.type === state.kbListTypeFilter; });
+        }
+        if (state.kbListCatFilter) {
+          filteredEntries = filteredEntries.filter(function (e) {
+            return e.type === state.kbListCatFilter.type && (e.categoryName || "未分類") === state.kbListCatFilter.name;
+          });
+        }
+
+        var catFilterPill = state.kbListCatFilter
+          ? "<button type=\"button\" class=\"kb-filter-pill active-cat\" data-action=\"kb-clear-cat\">✕ " + escapeHtml(state.kbListCatFilter.name) + "</button>"
+          : "";
+
+        var listBodyHtml = filteredEntries.length === 0
+          ? "<div class=\"kb-empty-inline\" style=\"padding:16px 6px;\">該当する明細はまだありません。<br>下の「＋ 収支を記帳する」から記録できます。</div>"
+          : "<div class=\"kb-entry-list\">" + filteredEntries.map(function (e) {
+              var isInc = (e.type === "income");
+              var cls = isInc ? "inc" : "exp";
+              var icon = getCatIconByName(e.type, e.categoryName || "", e.categoryIcon);
+              var sign = isInc ? "+" : "−";
+              var memoHtml = e.memo ? "<div class=\"kb-entry-memo\">" + escapeHtml(e.memo) + "</div>" : "";
+              return (
+                "<button type=\"button\" class=\"kb-entry-row " + cls + "\" data-action=\"kb-edit-entry\" data-id=\"" + escapeHtml(e.id) + "\">" +
+                  "<div class=\"kb-entry-left\">" +
+                    "<div class=\"kb-entry-top\"><span class=\"kb-entry-date tabular-nums\">" + formatShortDate(e.date) + "</span><span class=\"kb-entry-cat " + cls + "\">" + escapeHtml(icon) + " " + escapeHtml(e.categoryName || "未分類") + "</span></div>" +
+                    memoHtml +
+                  "</div>" +
+                  "<div class=\"kb-entry-amount tabular-nums " + cls + "\">" + sign + formatYen(e.amount) + "</div>" +
+                "</button>"
+              );
+            }).join("") + "</div>";
+
+        var historyCard =
+          "<section class=\"kb-section-card\">" +
+            "<div class=\"kb-section-header\">" +
+              "<span class=\"kb-section-title\">📜 " + (month + 1) + "月の明細ログ</span>" +
+              "<span class=\"tabular-nums\" style=\"font-size:11px;font-weight:800;color:#4a3b5c;\">" + filteredEntries.length + "件</span>" +
+            "</div>" +
+            "<div class=\"kb-filter-bar\">" +
+              "<button type=\"button\" class=\"kb-filter-pill" + (state.kbListTypeFilter === "all" ? " active" : "") + "\" data-action=\"kb-type-filter\" data-val=\"all\">すべて</button>" +
+              "<button type=\"button\" class=\"kb-filter-pill" + (state.kbListTypeFilter === "expense" ? " active" : "") + "\" data-action=\"kb-type-filter\" data-val=\"expense\">支出のみ</button>" +
+              "<button type=\"button\" class=\"kb-filter-pill" + (state.kbListTypeFilter === "income" ? " active" : "") + "\" data-action=\"kb-type-filter\" data-val=\"income\">収入のみ</button>" +
+              catFilterPill +
+            "</div>" +
+            listBodyHtml +
+          "</section>";
+
+        return summaryCard + toolbar + expCard + incCard + historyCard;
+      }
+
+      function syncKbQuickDateButtons() {
+        var val = byId("kb-date-input").value;
+        byId("kb-qdate-0").classList.toggle("active", val === getOffsetDateStr(0));
+        byId("kb-qdate-1").classList.toggle("active", val === getOffsetDateStr(-1));
+      }
+
+      function setKbFormType(type, preferredCatName) {
+        state.kbFormType = (type === "income") ? "income" : "expense";
+        byId("kb-type-exp-btn").classList.toggle("active-exp", state.kbFormType === "expense");
+        byId("kb-type-inc-btn").classList.toggle("active-inc", state.kbFormType === "income");
+
+        var saveBtn = byId("kb-entry-save");
+        var isEditing = Boolean(byId("kb-edit-id").value);
+        if (state.kbFormType === "income") {
+          saveBtn.textContent = isEditing ? "この収入を更新する" : "この収入を記帳する";
+          saveBtn.classList.add("inc-theme");
+        } else {
+          saveBtn.textContent = isEditing ? "この支出を更新する" : "この支出を記帳する";
+          saveBtn.classList.remove("inc-theme");
+        }
+        renderKbCategoryRadios(preferredCatName);
+      }
+
+      function getCheckedKbCatName() {
+        var checked = document.querySelector("input[name=\"kb-category-radio\"]:checked");
+        return checked ? checked.value : "";
+      }
+
+      function renderKbCategoryRadios(preferredName) {
+        var grid = byId("kb-cat-radio-grid");
+        var list = state.kbCats[state.kbFormType] || [];
+        if (list.length === 0) {
+          grid.innerHTML = "<div style=\"grid-column:1/-1;font-size:11.5px;color:#6b5d7a;padding:6px 0;\">カテゴリがありません。「＋ カテゴリ増減」から追加してください。</div>";
+          return;
+        }
+        var targetName = preferredName;
+        if (!targetName || !list.some(function (c) { return c.name === targetName; })) targetName = list[0].name;
+        var optCls = state.kbFormType === "income" ? "opt-kb-inc" : "opt-kb-exp";
+        grid.innerHTML = list.map(function (c) {
+          var checkedAttr = (c.name === targetName) ? " checked" : "";
+          return (
+            "<label class=\"cat-option\">" +
+              "<input type=\"radio\" name=\"kb-category-radio\" value=\"" + escapeHtml(c.name) + "\"" + checkedAttr + ">" +
+              "<div class=\"cat-option-box " + optCls + "\">" + escapeHtml(c.icon) + " " + escapeHtml(c.name) + "</div>" +
+            "</label>"
+          );
+        }).join("");
+      }
+
+      function openKakeiboEntryModal(defaultType) {
+        byId("kb-modal-title").innerHTML = "<span style=\"color:#d4af37;\">💰</span><span>収支を記帳する</span>";
+        byId("kb-edit-id").value = "";
+        byId("kb-amount-input").value = "";
+        byId("kb-memo-input").value = "";
+        byId("kb-entry-delete").classList.add("hidden");
+
+        var nowD = new Date();
+        if (state.kbYear === nowD.getFullYear() && state.kbMonth === nowD.getMonth()) {
+          byId("kb-date-input").value = getOffsetDateStr(0);
+        } else {
+          byId("kb-date-input").value = state.kbYear + "-" + pad2(state.kbMonth + 1) + "-01";
+        }
+        syncKbQuickDateButtons();
+        setKbFormType(defaultType || "expense");
+        openModalById("kakeibo-modal");
+      }
+
+      function openEditKbEntryModal(entryId) {
+        var entry = state.kbEntries.find(function (e) { return e.id === entryId; });
+        if (!entry) return;
+        byId("kb-modal-title").innerHTML = "<span style=\"color:#d4af37;\">✎</span><span>収支を編集する</span>";
+        byId("kb-edit-id").value = entry.id;
+        byId("kb-date-input").value = entry.date;
+        byId("kb-amount-input").value = String(entry.amount);
+        byId("kb-memo-input").value = entry.memo || "";
+        byId("kb-entry-delete").classList.remove("hidden");
+        syncKbQuickDateButtons();
+        setKbFormType(entry.type, entry.categoryName);
+        openModalById("kakeibo-modal");
+      }
+
+      function saveKbEntry(event) {
+        if (event) event.preventDefault();
+        var editId = byId("kb-edit-id").value;
+        var type = state.kbFormType;
+        var date = byId("kb-date-input").value || getOffsetDateStr(0);
+        var amount = Math.round(Number(byId("kb-amount-input").value) || 0);
+        var memo = byId("kb-memo-input").value.trim();
+        var catName = getCheckedKbCatName();
+
+        if (amount <= 0) { showToast("1円以上の金額を入力しなさい！"); return; }
+        if (!catName) { showToast("カテゴリを選択するか追加しなさい！"); return; }
+        var catIcon = getCatIconByName(type, catName, type === "income" ? "💰" : "🏷️");
+
+        if (editId) {
+          var target = state.kbEntries.find(function (e) { return e.id === editId; });
+          if (target) {
+            target.type = type; target.date = date; target.amount = amount;
+            target.categoryName = catName; target.categoryIcon = catIcon; target.memo = memo;
+          }
+          setAmeriDialogue("うむ、帳簿の数値を訂正しておいたぞ！正確な記録こそが信頼の土台である！", "記帳修正", "nod");
+          showToast("収支を更新したぞ！");
+        } else {
+          state.kbEntries.push({
+            id: "kb_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            type: type, date: date, amount: amount, categoryName: catName, categoryIcon: catIcon,
+            memo: memo, createdAt: Date.now()
+          });
+          if (type === "income") {
+            setAmeriDialogue(drawFromShuffledDeck("kbIncome"), "収入記帳", "joy");
+            showToast("+" + formatYen(amount) + "（" + catName + "）を記録したぞ！");
+          } else {
+            setAmeriDialogue(drawFromShuffledDeck("kbExpense"), "支出記帳", "nod");
+            showToast("−" + formatYen(amount) + "（" + catName + "）を記録したぞ！");
+          }
+        }
+
+        saveKbEntries();
+        closeModalById("kakeibo-modal");
+
+        var dp = date.split("-");
+        if (dp.length === 3) { state.kbYear = Number(dp[0]); state.kbMonth = Number(dp[1]) - 1; }
+        state.kbListCatFilter = null;
+        render();
+      }
+
+      function deleteEditingKbEntry() {
+        var editId = byId("kb-edit-id").value;
+        if (!editId) return;
+        state.kbEntries = state.kbEntries.filter(function (e) { return e.id !== editId; });
+        saveKbEntries();
+        closeModalById("kakeibo-modal");
+        showToast("記帳を1件削除したぞ");
+        render();
+      }
+
+      function openKbCategoryModal(defaultTab) {
+        state.kbCatManageTab = (defaultTab === "income") ? "income" : "expense";
+        state.kbPendingDeleteCatId = null;
+        state.kbSelectedEmoji = state.kbCatManageTab === "income" ? "💰" : "🏷️";
+        byId("kb-new-cat-name").value = "";
+        renderKbCategoryModalContent();
+        openModalById("kakeibo-cat-modal");
+      }
+
+      function renderKbCategoryModalContent() {
+        var isExp = (state.kbCatManageTab === "expense");
+        byId("kb-cat-tab-exp").classList.toggle("active-exp", isExp);
+        byId("kb-cat-tab-inc").classList.toggle("active-inc", !isExp);
+
+        byId("kb-emoji-picker").innerHTML = KB_EMOJI_CANDIDATES.map(function (em) {
+          return "<button type=\"button\" class=\"kb-emoji-btn" + (state.kbSelectedEmoji === em ? " active" : "") + "\" data-emoji=\"" + em + "\">" + em + "</button>";
+        }).join("");
+
+        var list = state.kbCats[state.kbCatManageTab] || [];
+        var listEl = byId("kb-cat-manage-list");
+        if (list.length === 0) {
+          listEl.innerHTML = "<div class=\"kb-empty-inline\">まだカテゴリがありません。上から追加してください。</div>";
+          return;
+        }
+        listEl.innerHTML = list.map(function (c) {
+          var confirming = (state.kbPendingDeleteCatId === c.id);
+          return (
+            "<div class=\"kb-cat-item\">" +
+              "<span>" + escapeHtml(c.icon) + " " + escapeHtml(c.name) + "</span>" +
+              "<button type=\"button\" class=\"btn-cat-del" + (confirming ? " confirming" : "") + "\" data-del-cat=\"" + escapeHtml(c.id) + "\">" +
+                (confirming ? "本当に削除" : "削除") +
+              "</button>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function addKbCategory() {
+        var name = byId("kb-new-cat-name").value.trim();
+        if (!name) { showToast("カテゴリ名を入力しなさい！"); return; }
+        var list = state.kbCats[state.kbCatManageTab];
+        if (list.some(function (c) { return c.name === name; })) { showToast("同じ名前のカテゴリがすでにあるぞ！"); return; }
+        list.push({
+          id: "cat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          name: name,
+          icon: state.kbSelectedEmoji || (state.kbCatManageTab === "income" ? "💰" : "🏷️")
+        });
+        saveKbCats();
+        byId("kb-new-cat-name").value = "";
+        state.kbPendingDeleteCatId = null;
+        renderKbCategoryModalContent();
+
+        var kbModal = byId("kakeibo-modal");
+        if (kbModal && !kbModal.classList.contains("hidden") && state.kbFormType === state.kbCatManageTab) {
+          renderKbCategoryRadios(name);
+        }
+        showToast("カテゴリ「" + name + "」を追加したぞ！");
+      }
+
+      function deleteKbCategory(catId) {
+        if (state.kbPendingDeleteCatId !== catId) {
+          state.kbPendingDeleteCatId = catId;
+          renderKbCategoryModalContent();
+          return;
+        }
+        state.kbCats[state.kbCatManageTab] = state.kbCats[state.kbCatManageTab].filter(function (c) { return c.id !== catId; });
+        state.kbPendingDeleteCatId = null;
+        saveKbCats();
+        renderKbCategoryModalContent();
+
+        var kbModal = byId("kakeibo-modal");
+        if (kbModal && !kbModal.classList.contains("hidden")) {
+          renderKbCategoryRadios(getCheckedKbCatName());
+        }
+        showToast("カテゴリを削除したぞ（過去の記録は保持される）");
+      }
+
+      function openBalanceModal() {
+        byId("kb-init-bal-input").value = String(Number(state.kbSettings.initialBalance) || 0);
+        openModalById("kakeibo-balance-modal");
+      }
+
+      function saveInitialBalance(event) {
+        if (event) event.preventDefault();
+        var val = Math.round(Number(byId("kb-init-bal-input").value) || 0);
+        state.kbSettings.initialBalance = val;
+        saveKbSettings();
+        closeModalById("kakeibo-balance-modal");
+        showToast("開始残高を " + formatYen(val) + " に設定したぞ！");
+        render();
+      }
+
+      function exportFullBackupJson() {
+        var payload = {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          tasks: state.tasks,
+          kbEntries: state.kbEntries,
+          kbCats: state.kbCats,
+          kbSettings: state.kbSettings
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "ameri_planner_backup_" + getOffsetDateStr(0) + ".json";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast("バックアップファイルを保存したぞ！");
+      }
+
+      function importFullBackupJson(event) {
+        var input = event.target;
+        var file = input && input.files && input.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            var parsed = JSON.parse(e.target.result);
+            if (Array.isArray(parsed.tasks)) { state.tasks = parsed.tasks; saveTasks(); }
+            if (Array.isArray(parsed.kbEntries)) { state.kbEntries = parsed.kbEntries; saveKbEntries(); }
+            if (parsed.kbCats && Array.isArray(parsed.kbCats.expense) && Array.isArray(parsed.kbCats.income)) {
+              state.kbCats = parsed.kbCats; saveKbCats();
+            }
+            if (parsed.kbSettings && typeof parsed.kbSettings.initialBalance === "number") {
+              state.kbSettings = parsed.kbSettings; saveKbSettings();
+            }
+            closeModalById("kakeibo-balance-modal");
+            render();
+            showToast("バックアップからデータを復元したぞ！");
+          } catch (err) {
+            showToast("ファイルの形式が正しくないぞ！");
+          }
+        };
+        reader.readAsText(file);
+        input.value = "";
       }
 
       /* ==================== 全体レンダリング ==================== */
@@ -2727,43 +3029,45 @@
         var tomorrowStr = getOffsetDateStr(1);
         var dayAfterStr = getOffsetDateStr(2);
 
-        var labelToday = byId("label-today");
-        var labelTomorrow = byId("label-tomorrow");
-        var labelDayafter = byId("label-dayafter");
-        if (labelToday) labelToday.textContent = formatShortDate(todayStr) + " 今日";
-        if (labelTomorrow) labelTomorrow.textContent = formatShortDate(tomorrowStr) + " 明日";
-        if (labelDayafter) labelDayafter.textContent = formatShortDate(dayAfterStr) + " 明後日";
+        byId("date-today").textContent = formatShortDate(todayStr);
+        byId("date-tomorrow").textContent = formatShortDate(tomorrowStr);
+        byId("date-dayafter").textContent = formatShortDate(dayAfterStr);
 
         var uncompleted = state.tasks.filter(function (t) { return !t.completed; });
-        var bToday = byId("badge-today");
-        var bTomorrow = byId("badge-tomorrow");
-        var bDayafter = byId("badge-dayafter");
-        var bAll = byId("badge-all");
-        if (bToday) bToday.textContent = uncompleted.filter(function (t) { return t.date === todayStr; }).length;
-        if (bTomorrow) bTomorrow.textContent = uncompleted.filter(function (t) { return t.date === tomorrowStr; }).length;
-        if (bDayafter) bDayafter.textContent = uncompleted.filter(function (t) { return t.date === dayAfterStr; }).length;
-        if (bAll) bAll.textContent = uncompleted.length;
+        byId("badge-today").textContent = uncompleted.filter(function (t) { return t.date === todayStr; }).length;
+        byId("badge-tomorrow").textContent = uncompleted.filter(function (t) { return t.date === tomorrowStr; }).length;
+        byId("badge-dayafter").textContent = uncompleted.filter(function (t) { return t.date === dayAfterStr; }).length;
+        byId("badge-all").textContent = uncompleted.length;
 
-        ["today", "tomorrow", "dayafter", "all"].forEach(function (key) {
+        ["today", "tomorrow", "dayafter", "all", "kakeibo"].forEach(function (key) {
           var tab = byId("tab-" + key);
-          if (!tab) return;
-          if (state.currentFilter === key) tab.classList.add("active");
-          else tab.classList.remove("active");
+          if (tab) tab.classList.toggle("active", state.currentFilter === key);
         });
 
+        var fabBtn = byId("btn-fab-main");
+        var fabLabel = byId("fab-label");
+        var summaryDot = byId("summary-dot");
         var clearBtn = byId("btn-clear-done");
-        var hasAnyCompleted = state.tasks.some(function (t) { return t.completed; });
-        if (clearBtn) {
-          if (hasAnyCompleted) clearBtn.classList.remove("hidden");
-          else clearBtn.classList.add("hidden");
+        var summaryTitle = byId("view-main-date");
+        var container = byId("task-container");
+
+        if (state.currentFilter === "kakeibo") {
+          fabBtn.classList.add("kakeibo-mode");
+          fabLabel.textContent = "収支を記帳する";
+          summaryDot.classList.add("gold-dot");
+          summaryTitle.textContent = "魔界金庫・家計簿";
+          clearBtn.classList.add("hidden");
+          container.innerHTML = buildKakeiboViewHtml();
+          return;
         }
 
-        var container = byId("task-container");
-        var summaryTitle = byId("view-main-date");
-        if (!container) return;
+        fabBtn.classList.remove("kakeibo-mode");
+        fabLabel.textContent = "予定を記す";
+        summaryDot.classList.remove("gold-dot");
+        clearBtn.classList.toggle("hidden", !state.tasks.some(function (t) { return t.completed; }));
 
         if (state.currentFilter === "all") {
-          if (summaryTitle) summaryTitle.textContent = "魔界月間予定カレンダー";
+          summaryTitle.textContent = "魔界月間予定カレンダー";
           container.innerHTML = buildCalendarViewHtml(todayStr);
           return;
         }
@@ -2772,7 +3076,7 @@
         if (state.currentFilter === "tomorrow") targetDate = tomorrowStr;
         else if (state.currentFilter === "dayafter") targetDate = dayAfterStr;
 
-        if (summaryTitle) summaryTitle.textContent = formatFullDateWithDay(targetDate);
+        summaryTitle.textContent = formatFullDateWithDay(targetDate);
 
         var filtered = state.tasks
           .filter(function (t) { return t.date === targetDate; })
@@ -2790,123 +3094,133 @@
         }
       }
 
-      /* ==================== イベントリスナー一括バインド ==================== */
+      /* ==================== イベント一括バインド ==================== */
       function bindEvents() {
-        var avatarInput = byId("avatar-input");
-        if (avatarInput) {
-          avatarInput.addEventListener("change", handleAvatarUpload);
-        }
+        byId("avatar-input").addEventListener("change", handleAvatarUpload);
+        byId("avatar-reset-btn").addEventListener("click", resetAvatar);
+        byId("portrait-tap-btn").addEventListener("click", triggerTouchAffection);
+        byId("speech-bubble").addEventListener("click", triggerTouchAffection);
 
-        var avatarResetBtn = byId("avatar-reset-btn");
-        if (avatarResetBtn) {
-          avatarResetBtn.addEventListener("click", resetAvatar);
-        }
-
-        var portraitBtn = byId("portrait-tap-btn");
-        if (portraitBtn) {
-          portraitBtn.addEventListener("click", triggerTouchAffection);
-        }
-
-        var speechBubble = byId("speech-bubble");
-        if (speechBubble) {
-          speechBubble.addEventListener("click", triggerTouchAffection);
-        }
-
-        ["tab-today", "tab-tomorrow", "tab-dayafter", "tab-all"].forEach(function (id) {
-          var el = byId(id);
-          if (el) {
-            el.addEventListener("click", function () {
-              var filterKey = el.getAttribute("data-filter");
-              if (filterKey) setFilter(filterKey);
-            });
-          }
-        });
-
-        var btnClearDone = byId("btn-clear-done");
-        if (btnClearDone) {
-          btnClearDone.addEventListener("click", clearCompletedTasks);
-        }
-
-        var btnAddTask = byId("btn-add-task");
-        if (btnAddTask) {
-          btnAddTask.addEventListener("click", function () {
-            openTaskModal(null);
+        ["tab-today", "tab-tomorrow", "tab-dayafter", "tab-all", "tab-kakeibo"].forEach(function (id) {
+          byId(id).addEventListener("click", function () {
+            setFilter(this.getAttribute("data-filter"));
           });
-        }
-
-        var modalClose = byId("modal-close");
-        if (modalClose) {
-          modalClose.addEventListener("click", closeTaskModal);
-        }
-
-        var modalBackdrop = byId("modal-backdrop");
-        if (modalBackdrop) {
-          modalBackdrop.addEventListener("click", closeTaskModal);
-        }
-
-        var modalDelete = byId("modal-delete");
-        if (modalDelete) {
-          modalDelete.addEventListener("click", deleteEditingTask);
-        }
-
-        [0, 1, 2].forEach(function (offset) {
-          var btn = byId("qdate-" + offset);
-          if (btn) {
-            btn.addEventListener("click", function () {
-              selectQuickDate(offset);
-            });
-          }
         });
 
-        var dateInput = byId("task-date-input");
-        if (dateInput) {
-          dateInput.addEventListener("change", syncQuickDateButtons);
-        }
+        byId("btn-clear-done").addEventListener("click", clearCompletedTasks);
+        byId("btn-fab-main").addEventListener("click", function () {
+          if (state.currentFilter === "kakeibo") openKakeiboEntryModal("expense");
+          else openTaskModal(null);
+        });
 
-        var taskForm = byId("task-form");
-        if (taskForm) {
-          taskForm.addEventListener("submit", saveTask);
-        }
+        document.querySelectorAll("[data-close-modal]").forEach(function (el) {
+          el.addEventListener("click", function () {
+            var mid = this.getAttribute("data-close-modal");
+            closeModalById(mid);
+            if (mid === "kakeibo-cat-modal") {
+              var kbModal = byId("kakeibo-modal");
+              if (kbModal && !kbModal.classList.contains("hidden")) {
+                renderKbCategoryRadios(getCheckedKbCatName());
+              }
+            }
+          });
+        });
+
+        byId("modal-delete").addEventListener("click", deleteEditingTask);
+        [0, 1, 2].forEach(function (offset) {
+          byId("qdate-" + offset).addEventListener("click", function () { selectQuickDate(offset); });
+        });
+        byId("task-date-input").addEventListener("change", syncQuickDateButtons);
+        byId("task-form").addEventListener("submit", saveTask);
+
+        byId("kb-type-exp-btn").addEventListener("click", function () { setKbFormType("expense"); });
+        byId("kb-type-inc-btn").addEventListener("click", function () { setKbFormType("income"); });
+        byId("kb-qdate-0").addEventListener("click", function () { byId("kb-date-input").value = getOffsetDateStr(0); syncKbQuickDateButtons(); });
+        byId("kb-qdate-1").addEventListener("click", function () { byId("kb-date-input").value = getOffsetDateStr(-1); syncKbQuickDateButtons(); });
+        byId("kb-date-input").addEventListener("change", syncKbQuickDateButtons);
+
+        document.querySelectorAll("[data-amt-add]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var inp = byId("kb-amount-input");
+            inp.value = String((Math.round(Number(inp.value) || 0)) + Number(this.getAttribute("data-amt-add")));
+          });
+        });
+        byId("kb-amt-clear").addEventListener("click", function () { byId("kb-amount-input").value = ""; });
+        byId("kb-open-cat-from-form").addEventListener("click", function () { openKbCategoryModal(state.kbFormType); });
+        byId("kb-entry-form").addEventListener("submit", saveKbEntry);
+        byId("kb-entry-delete").addEventListener("click", deleteEditingKbEntry);
+
+        byId("kb-cat-tab-exp").addEventListener("click", function () {
+          state.kbCatManageTab = "expense"; state.kbPendingDeleteCatId = null; renderKbCategoryModalContent();
+        });
+        byId("kb-cat-tab-inc").addEventListener("click", function () {
+          state.kbCatManageTab = "income"; state.kbPendingDeleteCatId = null; renderKbCategoryModalContent();
+        });
+        byId("kb-emoji-picker").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-emoji]");
+          if (!btn) return;
+          state.kbSelectedEmoji = btn.getAttribute("data-emoji");
+          renderKbCategoryModalContent();
+        });
+        byId("kb-add-cat-btn").addEventListener("click", addKbCategory);
+        byId("kb-cat-manage-list").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-del-cat]");
+          if (!btn) return;
+          deleteKbCategory(btn.getAttribute("data-del-cat"));
+        });
+
+        byId("kb-balance-form").addEventListener("submit", saveInitialBalance);
+        byId("btn-export-json").addEventListener("click", exportFullBackupJson);
+        byId("import-json-input").addEventListener("change", importFullBackupJson);
 
         var taskContainer = byId("task-container");
-        if (taskContainer) {
-          taskContainer.addEventListener("click", function (e) {
-            var target = e.target;
-            while (target && target !== taskContainer) {
-              if (target.getAttribute && target.getAttribute("data-action")) {
-                break;
-              }
-              target = target.parentNode;
-            }
-            if (!target || target === taskContainer) return;
+        taskContainer.addEventListener("click", function (e) {
+          var target = e.target;
+          while (target && target !== taskContainer) {
+            if (target.getAttribute && target.getAttribute("data-action")) break;
+            target = target.parentNode;
+          }
+          if (!target || target === taskContainer) return;
+          e.stopPropagation();
 
-            e.stopPropagation();
-            var action = target.getAttribute("data-action");
-            var taskId = target.getAttribute("data-id");
+          var action = target.getAttribute("data-action");
+          var id = target.getAttribute("data-id");
 
-            if (action === "toggle" && taskId) {
-              toggleTaskComplete(taskId);
-            } else if (action === "nextday" && taskId) {
-              moveTaskToNextDay(taskId);
-            } else if (action === "edit" && taskId) {
-              openEditTaskModal(taskId);
-            } else if (action === "add-date") {
-              openTaskModal(target.getAttribute("data-date"));
-            } else if (action === "cal-prev") {
-              shiftCalendarMonth(-1);
-            } else if (action === "cal-next") {
-              shiftCalendarMonth(1);
-            } else if (action === "cal-today") {
-              jumpCalendarToToday();
-            } else if (action === "cal-select") {
-              var calDate = target.getAttribute("data-date");
-              if (calDate) selectCalendarDate(calDate);
+          if (action === "toggle" && id) toggleTaskComplete(id);
+          else if (action === "nextday" && id) moveTaskToNextDay(id);
+          else if (action === "edit" && id) openEditTaskModal(id);
+          else if (action === "add-date") openTaskModal(target.getAttribute("data-date"));
+          else if (action === "cal-prev") shiftCalendarMonth(-1);
+          else if (action === "cal-next") shiftCalendarMonth(1);
+          else if (action === "cal-today") jumpCalendarToToday();
+          else if (action === "cal-select") selectCalendarDate(target.getAttribute("data-date"));
+          else if (action === "kb-prev") shiftKbMonth(-1);
+          else if (action === "kb-next") shiftKbMonth(1);
+          else if (action === "kb-today") jumpKbToCurrentMonth();
+          else if (action === "kb-open-balance") openBalanceModal();
+          else if (action === "kb-open-cats") openKbCategoryModal("expense");
+          else if (action === "kb-add-inc") openKakeiboEntryModal("income");
+          else if (action === "kb-edit-entry" && id) openEditKbEntryModal(id);
+          else if (action === "kb-type-filter") {
+            state.kbListTypeFilter = target.getAttribute("data-val") || "all";
+            render();
+          } else if (action === "kb-filter-cat") {
+            var kType = target.getAttribute("data-kbtype");
+            var kCat = target.getAttribute("data-kbcat");
+            if (state.kbListCatFilter && state.kbListCatFilter.type === kType && state.kbListCatFilter.name === kCat) {
+              state.kbListCatFilter = null;
+            } else {
+              state.kbListCatFilter = { type: kType, name: kCat };
+              state.kbListTypeFilter = kType;
             }
-          });
-        }
+            render();
+          } else if (action === "kb-clear-cat") {
+            state.kbListCatFilter = null;
+            render();
+          }
+        });
       }
 
-      /* ==================== 初期化 ==================== */
       function init() {
         loadData();
         state.selectedCalDate = getOffsetDateStr(0);
