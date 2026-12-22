@@ -82,8 +82,14 @@
       flex-direction: column;
       padding-bottom: 84px;
       position: relative;
-      transform: translateZ(0);
-      backface-visibility: hidden;
+    }
+
+    .app-shell.is-kakeibo {
+      padding-bottom: 24px;
+    }
+
+    .app-shell.is-kakeibo .bottom-fab-bar {
+      display: none;
     }
 
     /* ==================== 1. バビルス生徒会長室ヘッダー ==================== */
@@ -961,13 +967,12 @@
       position: fixed;
       bottom: 0;
       left: 50%;
-      transform: translateX(-50%) translateZ(0);
-      backface-visibility: hidden;
+      transform: translateX(-50%);
       width: 100%;
       max-width: 600px;
       background-color: var(--parchment-bg);
       border-top: 1px solid rgba(212, 175, 55, 0.6);
-      padding: 10px 16px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
       box-shadow: 0 -6px 18px rgba(23, 10, 40, 0.14);
       z-index: 30;
     }
@@ -1252,7 +1257,7 @@
 </head>
 <body>
 
-  <div class="app-shell">
+  <div id="app-shell" class="app-shell">
 
     <!-- ==================== 1. バビルス生徒会長室ヘッダー ==================== -->
     <header class="ameri-header">
@@ -2713,7 +2718,7 @@
           : "";
 
         var listBodyHtml = filteredEntries.length === 0
-          ? "<div class=\"kb-empty-inline\" style=\"padding:16px 6px;\">該当する明細はまだありません。<br>下の「＋ 収支を記帳する」から記録できます。</div>"
+          ? "<div class=\"kb-empty-inline\" style=\"padding:16px 6px;\">該当する明細はまだありません。<br>上の「＋ 収支を記帳する」から記録できます。</div>"
           : "<div class=\"kb-entry-list\">" + filteredEntries.map(function (e) {
               var isInc = (e.type === "income");
               var cls = isInc ? "inc" : "exp";
@@ -2746,7 +2751,13 @@
             listBodyHtml +
           "</section>";
 
-        return summaryCard + toolbar + expCard + incCard + historyCard;
+        var recordBtnHtml =
+          "<button type=\"button\" class=\"btn-fab-add kakeibo-mode font-serif-jp\" data-action=\"kb-add-exp\">" +
+            "<span style=\"font-size:18px;color:#fde68a;\">＋</span>" +
+            "<span>収支を記帳する</span>" +
+          "</button>";
+
+        return summaryCard + toolbar + expCard + incCard + recordBtnHtml + historyCard;
       }
 
       function syncKbQuickDateButtons() {
@@ -3051,7 +3062,10 @@
         var summaryTitle = byId("view-main-date");
         var container = byId("task-container");
 
+        var appShell = byId("app-shell");
+
         if (state.currentFilter === "kakeibo") {
+          if (appShell) appShell.classList.add("is-kakeibo");
           fabBtn.classList.add("kakeibo-mode");
           fabLabel.textContent = "収支を記帳する";
           summaryDot.classList.add("gold-dot");
@@ -3061,6 +3075,7 @@
           return;
         }
 
+        if (appShell) appShell.classList.remove("is-kakeibo");
         fabBtn.classList.remove("kakeibo-mode");
         fabLabel.textContent = "予定を記す";
         summaryDot.classList.remove("gold-dot");
@@ -3199,6 +3214,7 @@
           else if (action === "kb-today") jumpKbToCurrentMonth();
           else if (action === "kb-open-balance") openBalanceModal();
           else if (action === "kb-open-cats") openKbCategoryModal("expense");
+          else if (action === "kb-add-exp") openKakeiboEntryModal("expense");
           else if (action === "kb-add-inc") openKakeiboEntryModal("income");
           else if (action === "kb-edit-entry" && id) openEditKbEntryModal(id);
           else if (action === "kb-type-filter") {
